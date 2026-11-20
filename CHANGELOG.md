@@ -13,6 +13,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **A Server item in the sidebar** for the server's admin, last of the main lists, with the count of requests waiting
   in To do: no need to go through Settings any more.
 - **A plugin's server section can show a count** beside its name, as To do does (Diagnostic: reports not read yet).
+- **Two new topics in the catalogue: Manga/Anime and Cyber & Cybersecurity**, with 13 French and English sources.
 
 ### Changed
 
