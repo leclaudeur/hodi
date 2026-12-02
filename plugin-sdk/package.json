@@ -64,7 +64,7 @@
     "node-sqlite3-wasm": "0.8.61",
     "quickjs-emscripten": "0.32.0",
     "sharp": "0.35.5",
-    "tar": "^7.5.22",
+    "tar": "^8.0.5",
     "undici": "8.12.3",
     "vite": "^8.3.5"
   },
