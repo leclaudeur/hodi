@@ -15,6 +15,11 @@
   gap: 24px;
 }
 
+/* A new child: only its type and the notice until its interface comes. */
+.layout[hidden] {
+  display: none;
+}
+
 .photo {
   display: flex;
   flex-direction: column;
@@ -107,6 +112,12 @@
 
 .field input:focus {
   border-color: var(--rust-border);
+}
+
+/* Chosen by someone else (a teen's name and @identifier): greyed, as a disabled button. */
+.field input:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .colors {
@@ -276,7 +287,8 @@ dialog .actions::before {
   padding-left: 42px;
 }
 
-.handle input[readonly] {
+.handle input[readonly],
+.handle input:disabled {
   color: var(--text-2);
 }
 

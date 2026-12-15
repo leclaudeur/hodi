@@ -36,10 +36,10 @@ export const PART_ICONS: Record<AccountPart, LucideIcon> = {
 }
 
 // The sections this account has. A young profile open on another's device: this device, its display and its stats. A
-// teen's or a child's own account: its parents run it, so only its display and its stats.
+// teen's or a child's own account: its parents run the rest, so its profile, its display and its stats.
 export const partsOf = (account: AccountView | null): AccountPart[] => {
   if (account === null) return ['sign-in', 'display', 'stats']
-  if (account.young) return ['display', 'stats']
+  if (account.young) return ['profile', 'display', 'stats']
   return ['profile', 'display', 'children', 'sign-in', 'region', 'ai', 'stats', 'data']
 }
 

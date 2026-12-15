@@ -81,9 +81,18 @@ const dayOf = (at: number) =>
 
 // The line under the field: free in green, taken in red with a free one, else what an identifier may hold (in red
 // once it holds a character it cannot).
-const HandleStatusLine = ({ handle, lockedUntil }: { handle: Handle; lockedUntil: number | null }) => {
+const HandleStatusLine = ({
+  handle,
+  lockedUntil,
+  fixed
+}: {
+  handle: Handle
+  lockedUntil: number | null
+  fixed: boolean
+}) => {
   const { t } = useTranslation()
   const { value, status, suggestion } = handle
+  if (fixed) return <StatusLine tone="info">{t('profileForm.byParents')}</StatusLine>
   if (lockedUntil !== null)
     return <StatusLine tone="info">{t('profileForm.handleLocked', { date: dayOf(lockedUntil) })}</StatusLine>
   if (status === 'own') return <StatusLine tone="info">{t('profileForm.handleEvery')}</StatusLine>
@@ -97,10 +106,12 @@ interface HandleFieldProps {
   handle: Handle
   // Changed less than 30 days ago: when it can change again.
   lockedUntil?: number | null
+  // A teen's own: its parents choose it.
+  fixed?: boolean
 }
 
 // « Identifiant »: unique on the server, for friends and mentions. Its "@" sits where the other fields have their icon.
-const HandleField = ({ handle, lockedUntil = null }: HandleFieldProps) => {
+const HandleField = ({ handle, lockedUntil = null, fixed = false }: HandleFieldProps) => {
   const { t } = useTranslation()
   const id = useId()
   return (
@@ -115,6 +126,7 @@ const HandleField = ({ handle, lockedUntil = null }: HandleFieldProps) => {
           type="text"
           value={handle.value}
           readOnly={lockedUntil !== null}
+          disabled={fixed}
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -123,7 +135,7 @@ const HandleField = ({ handle, lockedUntil = null }: HandleFieldProps) => {
           onChange={event => handle.onHandle(event.target.value.trim().replace(/^@/, '').toLowerCase())}
         />
       </span>
-      <HandleStatusLine handle={handle} lockedUntil={lockedUntil} />
+      <HandleStatusLine handle={handle} lockedUntil={lockedUntil} fixed={fixed} />
     </div>
   )
 }
