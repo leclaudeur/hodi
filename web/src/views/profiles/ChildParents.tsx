@@ -166,21 +166,24 @@ const InviteForm = ({ child, onCancel, onSent }: InviteFormProps) => {
   }
   return (
     <form className={householdStyles.form} onSubmit={submit}>
-      <TextField
-        icon={AtSign}
-        aria-label={t('children.parents.handle')}
-        placeholder={t('children.parents.handlePlaceholder')}
-        value={handle}
-        aria-invalid={error !== null}
-        onChange={event => {
-          setHandle(event.target.value)
-          setError(null)
-        }}
-        autoCapitalize="none"
-        autoComplete="off"
-        autoFocus
-      />
-      {error && <StatusLine tone="error">{t(error as 'children.parents.failed')}</StatusLine>}
+      {/* Its refusal right under it, as under every field. */}
+      <div className={householdStyles.field}>
+        <TextField
+          icon={AtSign}
+          aria-label={t('children.parents.handle')}
+          placeholder={t('children.parents.handlePlaceholder')}
+          value={handle}
+          aria-invalid={error !== null}
+          onChange={event => {
+            setHandle(event.target.value)
+            setError(null)
+          }}
+          autoCapitalize="none"
+          autoComplete="off"
+          autoFocus
+        />
+        {error && <StatusLine tone="error">{t(error as 'children.parents.failed')}</StatusLine>}
+      </div>
       <DialogActions>
         <Button onClick={onCancel}>{t('common.cancel')}</Button>
         <Button type="submit" look="primary" busy={busy} disabled={handle.trim() === ''}>
