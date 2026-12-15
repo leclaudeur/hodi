@@ -2657,7 +2657,6 @@
     "parentalCode": {
       "section": "On a shared device",
       "title": "Parental code",
-      "hintOff": "Not chosen yet",
       "hintOn": "Asked to open this profile on a shared device",
       "code": "Code",
       "codeValue": "Forgotten? The account’s password stands in",

@@ -2657,7 +2657,6 @@
     "parentalCode": {
       "section": "Sur un appareil partagé",
       "title": "Code parental",
-      "hintOff": "Pas encore choisi",
       "hintOn": "Demandé pour ouvrir ce profil sur un appareil partagé",
       "code": "Code",
       "codeValue": "Oublié ? Le mot de passe du compte le remplace",
