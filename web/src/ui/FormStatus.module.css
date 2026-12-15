@@ -1,0 +1,51 @@
+/* A box above a form's button for what happened to the whole form: a refusal, a success, a warning. */
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--status-border);
+  border-radius: 14px;
+  background: var(--status-surface);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mark {
+  display: flex;
+  flex-shrink: 0;
+  height: 1lh;
+  align-items: center;
+  color: var(--status-icon);
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  --status-surface: color-mix(in srgb, var(--destructive) 55%, var(--column));
+  --status-border: var(--destructive-border);
+  --status-icon: var(--destructive-text);
+}
+
+.success {
+  --status-surface: color-mix(in srgb, var(--approve) 55%, var(--column));
+  --status-border: var(--approve-border);
+  --status-icon: var(--approve-text);
+}
+
+.warning {
+  --status-surface: var(--topic-belgium-surface);
+  --status-border: var(--topic-belgium-border);
+  --status-icon: var(--topic-belgium);
+}
+
+.info {
+  --status-surface: var(--info-surface);
+  --status-border: var(--info-border);
+  --status-icon: var(--info-icon);
+}

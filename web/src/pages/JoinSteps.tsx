@@ -9,6 +9,7 @@ import NewPasswordFields from '../ui/NewPasswordFields.tsx'
 import PinField from '../ui/PinField.tsx'
 import ProfileAvatar from '../ui/ProfileAvatar.tsx'
 import RichText from '../ui/RichText.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import StatusLine from '../ui/StatusLine.tsx'
 import { rich } from '../ui/rich.tsx'
 import TextField from '../ui/TextField.tsx'
@@ -37,6 +38,9 @@ const MemberRow = ({ use }: { use: Profiled }) => (
 )
 
 const ErrorLine = ({ error }: { error: string | null }) => error && <StatusLine tone="error">{rich(error)}</StatusLine>
+
+// The whole step failed (a refusal, a throttle): a box above its button, not under one field.
+const FormError = ({ error }: { error: string | null }) => error && <FormStatus tone="error">{rich(error)}</FormStatus>
 
 const NewPassword = ({ join }: { join: Join }) => (
   <NewPasswordFields
@@ -92,7 +96,7 @@ export const CodeStep = ({ join, onBack }: { join: Join; onBack: () => void }) =
           }}
           onComplete={typed => void join.check(typed)}
         />
-        <ErrorLine error={join.error} />
+        <FormError error={join.error} />
       </div>
       <Actions onBack={onBack}>
         <Next busy={busy} disabled={code.length !== SIGN_IN_CODE_LENGTH}>
@@ -121,7 +125,7 @@ export const ResetStep = ({ join, use }: { join: Join; use: Profiled }) => {
       />
       <MemberRow use={use} />
       <NewPassword join={join} />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
       <Actions onBack={join.back}>
         <Next busy={join.busy} disabled={!ready}>
           {t('join.reset.button')}
@@ -202,7 +206,7 @@ export const AccountStep = ({ join, use }: { join: Join; use: AccountUse }) => {
       />
       {use.kind === 'profile' && <MemberRow use={use} />}
       <AccountFields join={join} />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
       <Actions onBack={join.back}>
         <Next busy={join.busy} disabled={!accountReady || join.fields.emailError !== null}>
           {t('common.continue')}
@@ -248,7 +252,7 @@ export const WhoStep = ({ join }: { join: Join }) => {
         }}
         onColor={showAccent}
       />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
     </div>
   )
 }
