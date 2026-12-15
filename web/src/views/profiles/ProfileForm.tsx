@@ -1,6 +1,6 @@
 import { typesAtOnce } from '../../lib/use-media.ts'
 import { Trash2 } from 'lucide-react'
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
+import { type FormEvent, type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   MAX_PROFILE_NAME_LENGTH,
@@ -51,7 +51,7 @@ interface ProfileFormProps {
   onDelete?: () => void
   // An account's own form: its identifier under the name; lockedUntil: changed less than 30 days ago.
   withHandle?: { value?: string; lockedUntil?: number | null; code?: string }
-  // The colour picked, as it changes: a first profile shows it as the app's at once.
+  // A colour picked by hand, as it is picked: a first profile shows it as the app's at once, and the default one until.
   onColor?: (color: ProfileColor) => void
 }
 
@@ -201,7 +201,6 @@ const ProfileForm = ({
   const { t } = useTranslation()
   const [name, setName] = useState(profile?.name ?? initial?.name ?? '')
   const [color, setColor] = useState<ProfileColor>(profile?.color ?? initial?.color ?? defaultColor)
-  useEffect(() => onColor?.(color), [color, onColor])
   const { kind, setKind, soon, child } = useKind(profile, kinds)
   const others = useProfiles()?.profiles.filter(other => other.id !== profile?.id) ?? []
   const [avatar, setAvatar] = useState<ProfileAvatarName>(() => firstAvatar(profile, others))
@@ -237,7 +236,13 @@ const ProfileForm = ({
           {withHandle && <HandleField handle={handle} lockedUntil={withHandle.lockedUntil} />}
           {kinds.length > 1 && <KindField kinds={kinds} kind={kind} color={color} soon={soon} onKind={setKind} />}
           {child && <AvatarPicker avatar={avatar} color={color} onAvatar={setAvatar} />}
-          <ColorField color={color} onColor={setColor} />
+          <ColorField
+            color={color}
+            onColor={next => {
+              setColor(next)
+              onColor?.(next)
+            }}
+          />
         </div>
       </div>
       {error && <StatusLine tone="error">{error}</StatusLine>}
