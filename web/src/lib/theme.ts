@@ -22,12 +22,18 @@ export const keepAccent = (accent: ProfileColor | null) => {
   }
 }
 
+// The colour shown, without keeping it: the first-run screens show the one being picked, and none before.
+export const showAccent = (accent: ProfileColor | null) => {
+  const root = document.documentElement
+  if (accent) root.dataset.accent = accent
+  else delete root.dataset.accent
+}
+
 export const applyLook = (theme: Theme, accent: ProfileColor | null) => {
   const root = document.documentElement
   if (theme === 'system') delete root.dataset.theme
   else root.dataset.theme = theme
-  if (accent) root.dataset.accent = accent
-  else delete root.dataset.accent
+  showAccent(accent)
   keepAccent(accent)
 
   // Each tag answers its own media query; a chosen theme sets both.

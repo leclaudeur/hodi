@@ -12,7 +12,7 @@ import { usePreferences } from './lib/preferences.ts'
 import { startLimits, useLimits, useLimitsReady } from './lib/limits.ts'
 import { PROFILE_SWITCHING } from './lib/profiles.ts'
 import { anotherTabOpen, answerOtherTabs } from './lib/other-tabs.ts'
-import { useTheme } from './lib/theme.ts'
+import { keepAccent, showAccent, useTheme } from './lib/theme.ts'
 import { useHashRoute } from './lib/use-hash-route.ts'
 import { loadedPlugins, loadPlugins, loadPublicPlugins } from './plugins/registry.ts'
 import SignedOut from './app/SignedOut.tsx'
@@ -228,6 +228,13 @@ const App = () => {
   // A young profile reads within its parents' time and hours.
   useEffect(() => {
     if (status === 'authenticated') startLimits()
+  }, [status])
+
+  // Signed out, nobody's profile is open: the colour a profile left on this device goes.
+  useEffect(() => {
+    if (status !== 'anonymous') return
+    showAccent(null)
+    keepAccent(null)
   }, [status])
 
   usePluginLoading(status)

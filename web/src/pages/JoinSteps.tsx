@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import { ArrowLeft, ArrowRight, Mail } from 'lucide-react'
-import type { FormEvent, ReactNode } from 'react'
+import { type FormEvent, type ReactNode, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type CodeUse, SIGN_IN_CODE_CHARACTERS, SIGN_IN_CODE_LENGTH } from '../api.ts'
 import AgeCheckbox from '../plugins/AgeCheckbox.tsx'
@@ -13,6 +13,7 @@ import StatusLine from '../ui/StatusLine.tsx'
 import { rich } from '../ui/rich.tsx'
 import TextField from '../ui/TextField.tsx'
 import householdStyles from '../views/household/Household.module.css'
+import { showAccent } from '../lib/theme.ts'
 import ProfileForm from '../views/profiles/ProfileForm.tsx'
 import { Actions, StepHeader } from './SetupParts.tsx'
 import styles from './SetupPage.module.css'
@@ -209,6 +210,8 @@ export const AccountStep = ({ join, use }: { join: Join; use: AccountUse }) => {
 // An invitation's second step: the new adult's profile.
 export const WhoStep = ({ join }: { join: Join }) => {
   const { t } = useTranslation()
+  // The colour being picked is the app's at once; back to the account step, the default one again.
+  useEffect(() => () => showAccent(null), [])
   return (
     <div className={styles.form}>
       <StepHeader step={2} total={2} title={t('setup.profile.title')} intro={t('join.who.intro')} />
@@ -229,6 +232,7 @@ export const WhoStep = ({ join }: { join: Join }) => {
         }
         onCancel={() => join.setStep('account')}
         onSave={draft => join.join(draft)}
+        onColor={showAccent}
       />
       <ErrorLine error={join.error} />
     </div>

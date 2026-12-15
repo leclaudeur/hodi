@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLanguage } from '../../lib/i18n.ts'
 import { loadSetupDraft } from '../../lib/setup-draft.ts'
+import { keepAccent, showAccent } from '../../lib/theme.ts'
 import { useTwoFactorSetup } from '../../views/account/TwoFactorSetup.tsx'
 import LoginPage from '../LoginPage.tsx'
 import { SetupFrame } from '../SetupParts.tsx'
@@ -28,6 +29,12 @@ const SetupPage = ({ onDone }: SetupPageProps) => {
   const plugins = useSetupPlugins(setup, flow, draft)
   useDraftSaving(flow, answers, plugins.pluginStep)
   usePluginStepsLoading(setup, flow, plugins)
+  // The default colour until the admin's profile has one: never the one a wiped server's last profile left here.
+  const chosenColor = answers.profile?.color ?? null
+  useEffect(() => {
+    keepAccent(null)
+    showAccent(chosenColor)
+  }, [chosenColor])
 
   const code = codeActions(flow, setup)
   // Past the account, the session stands for the code.
