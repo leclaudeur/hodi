@@ -61,8 +61,7 @@
   line-height: 1.5;
 }
 
-.thumb,
-.cover {
+.thumb {
   position: relative;
   display: block;
   flex-shrink: 0;
@@ -70,8 +69,7 @@
   background: linear-gradient(150deg, var(--raised), var(--control) 60%, var(--card));
 }
 
-.thumb img,
-.cover img {
+.thumb img {
   /* Positioned, so the picture paints over its preview, which comes first. */
   position: relative;
   width: 100%;
@@ -81,8 +79,7 @@
 
 /* The 16-pixel preview, stretched: the browser's smoothing blurs it, without a filter to paint. The picture fades in
    over it. */
-.thumb .preview,
-.cover .preview {
+.thumb .preview {
   position: absolute;
   inset: 0;
 }
@@ -335,51 +332,6 @@
   height: 12px;
 }
 
-.coverButton {
-  position: absolute;
-  z-index: 1;
-  top: 10px;
-  right: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* The mobile home's sliders. */
-.slide {
-  width: 236px;
-  flex-shrink: 0;
-  gap: 10px;
-  scroll-snap-align: start;
-}
-
-.slide .cover {
-  height: 132px;
-  border-radius: 12px;
-}
-
-.slide .coverButton {
-  top: 8px;
-  right: 8px;
-}
-
-.slide .body {
-  display: flex;
-  flex-grow: 1;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Side by side, the slides' source and age line up at the bottom, however long their titles. */
-.slide .meta {
-  margin-top: auto;
-}
-
-/* The capsules reach a little below the row (see Chip): the slider would clip them. */
-.slide {
-  padding-bottom: 4px;
-}
-
 /* A searched word in a title. */
 .title mark {
   padding: 0 3px;
@@ -392,17 +344,6 @@
 .compact .title,
 .compact .summary {
   max-width: 42ch;
-}
-
-/* Tablets held upright: the sliders' cards grow. */
-@media (min-width: 700px) {
-  .slide {
-    width: 300px;
-  }
-
-  .slide .cover {
-    height: 168px;
-  }
 }
 
 /* The age follows the source's name, which gives way first on a narrow card. */

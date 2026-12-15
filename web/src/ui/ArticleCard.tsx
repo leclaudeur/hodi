@@ -18,8 +18,8 @@ import SourceAvatar from './SourceAvatar.tsx'
 import LanguageChip from './LanguageChip.tsx'
 import AlsoOn from './AlsoOn.tsx'
 
-// row: the desktop lists. compact: a mobile row with its square picture. slide: a card in a horizontal slider.
-export type CardVariant = 'row' | 'compact' | 'slide'
+// row: the desktop lists. compact: a mobile row with its square picture.
+export type CardVariant = 'row' | 'compact'
 
 interface ArticleCardProps {
   item: TopicItem
@@ -269,24 +269,6 @@ const ArticleCard = ({
   const markers = <Markers item={item} read={read} offline={offline} compact={compact} />
   const meta = <CardMeta {...{ item, variant, byline, age, markers, plain, offline, action, onDismiss }} />
   const faded = read && fadeRead ? styles.read : ''
-
-  if (variant === 'slide')
-    return (
-      <article className={[styles.card, styles[variant], faded].join(' ')} data-card={variant}>
-        <Picture item={item} sizes="236px" className={styles.cover} priority={priority}>
-          {playable && <PlayBadge item={item} />}
-          <span className={styles.coverButton}>
-            <BookmarkButton item={item} variant="image" size={44} />
-          </span>
-        </Picture>
-        <div className={styles.body}>
-          {title}
-          {related.length > 0 && <AlsoOn related={related} compact />}
-          {said}
-          {meta}
-        </div>
-      </article>
-    )
 
   return (
     <article

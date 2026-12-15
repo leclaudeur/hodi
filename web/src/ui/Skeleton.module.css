@@ -51,14 +51,6 @@
   background: var(--divider);
 }
 
-.slide {
-  display: flex;
-  width: 236px;
-  flex-shrink: 0;
-  flex-direction: column;
-  gap: 10px;
-}
-
 /* A phone's rows keep the cards' margins. */
 .phone .row {
   padding: 16px var(--gutter);

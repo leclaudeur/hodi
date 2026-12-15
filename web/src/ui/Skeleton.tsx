@@ -46,16 +46,3 @@ export const ListSkeleton = ({ rows = 4, layout = 'desktop' }: { rows?: number; 
     ))}
   </div>
 )
-
-// A card of the mobile home's sliders.
-export const SlideSkeleton = () => (
-  <span className={styles.slide} aria-hidden="true">
-    <Bar width="100%" height={132} radius={12} />
-    <Bar width="95%" height={13} />
-    <Bar width="70%" height={13} />
-    <span className={styles.source}>
-      <Bar width={18} height={18} radius={5} />
-      <Bar width={70} height={10} radius={5} />
-    </span>
-  </span>
-)
