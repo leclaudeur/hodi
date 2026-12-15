@@ -115,7 +115,8 @@ export const DATA_CACHE = 'hodi-data-v1'
 
 export const logout = async () => {
   await fetch('/api/logout', { method: 'POST' })
-  clearUserState()
+  // The page reloads right after: the screen stays as it is meanwhile.
+  clearUserState(false)
   rememberSession(false)
 
   // Nothing read here stays on the device after logging out.

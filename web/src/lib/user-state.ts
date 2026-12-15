@@ -297,9 +297,11 @@ export const startUserStateSync = () => {
 }
 
 // Logging out leaves nothing of the reader's state on the device.
-export const clearUserState = () => {
+// shown false: only the device's copy goes, the screen keeps what it shows until the page reloads, so nothing moves
+// under the closing dialog.
+export const clearUserState = (shown = true) => {
   outbox = []
-  commit(EMPTY)
+  if (shown) commit(EMPTY)
   ;[CACHE_KEY, OUTBOX_KEY, 'hodi:saved-texts'].forEach(key => {
     try {
       localStorage.removeItem(key)
