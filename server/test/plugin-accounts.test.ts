@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { before, describe, it } from 'node:test'
-import { LoginThrottle } from '../auth/login-throttle.ts'
+import { LoginThrottle, signInKey } from '../auth/login-throttle.ts'
 import { hashPassword } from '../auth/password.ts'
 import { AccountLoginStore } from '../db/account-login-store.ts'
 import { openDatabase } from '../db/database.ts'
@@ -73,9 +73,12 @@ describe('accounts as a plugin sees them', () => {
     assert.equal(await check('marie@example.test', 'faux', 'a'), null)
     assert.equal(await check('nobody@example.test', 'faux', 'a'), null)
     assert.equal(await check('marie@example.test', 42, 'a'), null)
-    // Three failures for this address: refused before any hashing, even the right password.
+    assert.equal(await check('marie@example.test', 'encore faux', 'a'), null)
+    // Three failures on this account from this address: refused before any hashing, even the right password.
     await assert.rejects(check('marie@example.test', 'une phrase solide', 'a'), /throttled/)
-    assert.equal(throttle.check(5, 'a').allowed, false)
+    assert.equal(throttle.check(5, 'a', signInKey({ id: 2 })).allowed, false)
+    // Counted against Marie's account: someone else signs in from the same address.
+    assert.equal(throttle.check(5, 'a', signInKey(null, 'nobody@example.test')).allowed, true)
     // Another address still gets in.
     assert.deepEqual(await check('marie@example.test', 'une phrase solide', 'b'), accounts.get(2, 'p'))
   })

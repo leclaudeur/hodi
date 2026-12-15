@@ -34,9 +34,14 @@
 
 # Signing in: how many failed tries before waiting, and how long a session lasts.
 sign_in:
-  # Failed sign-ins from one device within the window, then from all devices together, before they must wait.
+  # Failed sign-ins on one account from one device within the window, before that device must wait for it.
   failures_per_client: 10
   failure_window: 15m
+  # Failed sign-ins from one network on any account, then on one account from every network: above one device's
+  # allowance, so a household behind one address is not locked out by one of its own.
+  failures_per_network: 30
+  failures_per_account: 100
+  # Tries that name no account (a code, a taken address), from every device together. They never block a sign-in.
   failures_server_wide: 100
   # Devices whose failures are remembered at once; the oldest is forgotten past this.
   tracked_clients: 10000

@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { cleanHandle } from '../handle.ts'
 import express from 'express'
-import type { LoginThrottle } from '../auth/login-throttle.ts'
+import { type LoginThrottle, signInKey } from '../auth/login-throttle.ts'
 import { NO_PASSWORD, hashPassword, needsRehash, verifyPassword } from '../auth/password.ts'
 import { SecondStepTickets } from '../auth/second-step-tickets.ts'
 import { clearedProfileCookie, clearedSessionCookie, profileCookie, profileToken } from '../auth/session.ts'
@@ -73,7 +73,7 @@ const signInHelpers = ({
       return false
     }
     if (twoFactor.verify(account.id, code, now())) return true
-    throttle.recordFailure(now(), client)
+    throttle.recordFailure(now(), client, signInKey(account))
     response.status(403).json({ error: 'invalid_code' })
     return false
   }
@@ -135,18 +135,19 @@ const mountLoginRoute = (
       return
     }
 
-    const client = clientAddressOf(request)
-    const decision = throttle.check(now(), client)
-
-    if (!decision.allowed) {
-      response.set('Retry-After', String(decision.retryAfterSeconds))
-      response.status(429).json({ error: 'too_many_attempts', retryAfterSeconds: decision.retryAfterSeconds })
-      return
-    }
-
     const account = accounts ? accountOf(accounts, typedEmail) : undefined
     if (account === undefined) {
       response.status(400).json({ error: 'invalid_request' })
+      return
+    }
+
+    // Counted against the account typed, so that one person's mistakes never lock another out of the same network.
+    const client = clientAddressOf(request)
+    const who = signInKey(account, typedEmail)
+    const decision = throttle.check(now(), client, who)
+    if (!decision.allowed) {
+      response.set('Retry-After', String(decision.retryAfterSeconds))
+      response.status(429).json({ error: 'too_many_attempts', retryAfterSeconds: decision.retryAfterSeconds })
       return
     }
     decoyHash ??= hashPassword(randomBytes(16).toString('hex'))
@@ -155,12 +156,12 @@ const mountLoginRoute = (
     const valid = (await verifyPassword(password, hash)) && account?.passwordHash !== NO_PASSWORD
     if (!account && isBlocked(accounts, typedEmail)) {
       // Counted as a wrong password: nobody tries addresses at full speed to learn who was blocked.
-      throttle.recordFailure(now(), client)
+      throttle.recordFailure(now(), client, who)
       response.status(403).json({ error: 'blocked' })
       return
     }
     if (!account || !valid) {
-      throttle.recordFailure(now(), client)
+      throttle.recordFailure(now(), client, who)
       response.status(401).json({ error: 'invalid_credentials' })
       return
     }
@@ -203,13 +204,6 @@ const mountSecondStepRoute = (
   // the first step. A wrong code counts as a wrong password at Connexion.
   if (accounts && twoFactor)
     router.post('/login/second-step', async (request, response) => {
-      const client = clientAddressOf(request)
-      const decision = throttle.check(now(), client)
-      if (!decision.allowed) {
-        response.set('Retry-After', String(decision.retryAfterSeconds))
-        response.status(429).json({ error: 'too_many_attempts', retryAfterSeconds: decision.retryAfterSeconds })
-        return
-      }
       const ticket: unknown = request.body?.ticket
       const accountId = secondStepTickets.accountOf(ticket, now())
       const account = accountId === null ? undefined : accounts.get(accountId)
@@ -217,8 +211,15 @@ const mountSecondStepRoute = (
         response.status(403).json({ error: 'second_step_expired' })
         return
       }
+      const client = clientAddressOf(request)
+      const decision = throttle.check(now(), client, signInKey(account))
+      if (!decision.allowed) {
+        response.set('Retry-After', String(decision.retryAfterSeconds))
+        response.status(429).json({ error: 'too_many_attempts', retryAfterSeconds: decision.retryAfterSeconds })
+        return
+      }
       if (!twoFactor.verify(account.id, request.body?.code, now())) {
-        throttle.recordFailure(now(), client)
+        throttle.recordFailure(now(), client, signInKey(account))
         secondStepTickets.failed(ticket)
         response.status(403).json({ error: 'invalid_code' })
         return

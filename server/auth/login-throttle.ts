@@ -1,12 +1,15 @@
 import ipaddr from 'ipaddr.js'
 import { CONFIG } from '../fixed-config.ts'
 
-// Limits on failed logins. Each client has its own small allowance, so bots trying passwords from the internet
-// do not lock the household out of signing in on a new device; a much larger limit shared by every client still
-// caps a guessing attempt spread over many addresses. Existing sessions keep working either way.
+// Limits on failed tries. A sign-in names its account, and counts three ways: one device on one account, one network
+// on every account (a bot trying many people), one account from every network (a guess spread over many addresses).
+// None of them is shared by the whole server, so nobody can lock everyone out by failing on purpose. A try that names
+// no account (a code, a taken address) counts per device and server-wide, apart from sign-ins: it never blocks one.
 export const DEFAULT_MAX_FAILURES = CONFIG.signIn.failuresPerClient
 export const DEFAULT_WINDOW_MS = CONFIG.signIn.failureWindow
 export const DEFAULT_GLOBAL_MAX_FAILURES = CONFIG.signIn.failuresServerWide
+const DEFAULT_NETWORK_MAX_FAILURES = CONFIG.signIn.failuresPerNetwork
+const DEFAULT_ACCOUNT_MAX_FAILURES = CONFIG.signIn.failuresPerAccount
 // Past this many clients with recent failures, the oldest are forgotten (their failures still count globally).
 const MAX_CLIENTS = CONFIG.signIn.trackedClients
 
@@ -22,49 +25,91 @@ export const clientKey = (client: string) => {
     .join(':')}::/64`
 }
 
+// The account a sign-in counts against: its id, or else the login typed, so that guesses at an unknown address still
+// add up.
+export const signInKey = (account: { id: number } | null | undefined, typed?: unknown) =>
+  account
+    ? `id ${account.id}`
+    : `login ${String(typed ?? '')
+        .trim()
+        .toLowerCase()}`
+
 export type ThrottleDecision = { allowed: true } | { allowed: false; retryAfterSeconds: number }
+
+export interface AccountLimits {
+  // Failed sign-ins from one network on any account, and on one account from any network.
+  perNetwork?: number
+  perAccount?: number
+}
 
 export class LoginThrottle {
   readonly #maxFailures: number
   readonly #windowMs: number
   readonly #globalMaxFailures: number
+  readonly #networkMaxFailures: number
+  readonly #accountMaxFailures: number
   #failures = new Map<string, number[]>()
   #global: number[] = []
 
   constructor(
     maxFailures = DEFAULT_MAX_FAILURES,
     windowMs = DEFAULT_WINDOW_MS,
-    globalMaxFailures = DEFAULT_GLOBAL_MAX_FAILURES
+    globalMaxFailures = DEFAULT_GLOBAL_MAX_FAILURES,
+    { perNetwork = DEFAULT_NETWORK_MAX_FAILURES, perAccount = DEFAULT_ACCOUNT_MAX_FAILURES }: AccountLimits = {}
   ) {
     this.#maxFailures = maxFailures
     this.#windowMs = windowMs
     this.#globalMaxFailures = Math.max(globalMaxFailures, maxFailures)
+    this.#networkMaxFailures = Math.max(perNetwork, maxFailures)
+    this.#accountMaxFailures = Math.max(perAccount, maxFailures)
   }
 
   // client: the address the attempt comes from; without one, every attempt shares a single allowance.
-  check(nowMs: number, client = ''): ThrottleDecision {
+  // account: the account a sign-in names (its id, or the login typed when none has it).
+  check(nowMs: number, client = '', account?: string): ThrottleDecision {
     this.#prune(nowMs)
-    return (
-      this.#refusal(this.#failures.get(clientKey(client)) ?? [], this.#maxFailures, nowMs) ??
-      this.#refusal(this.#global, this.#globalMaxFailures, nowMs) ?? { allowed: true }
-    )
+    const limits = this.#limitsOf(clientKey(client), account)
+    for (const [key, max] of limits) {
+      const failures = key === null ? this.#global : (this.#failures.get(key) ?? [])
+      const refusal = this.#refusal(failures, max, nowMs)
+      if (refusal) return refusal
+    }
+    return { allowed: true }
   }
 
   // Failures are never cleared by a successful login, so a correct guess
   // does not hand an attacker a fresh set of attempts.
-  recordFailure(nowMs: number, rawClient = '') {
+  recordFailure(nowMs: number, rawClient = '', account?: string) {
     this.#prune(nowMs)
-    const client = clientKey(rawClient)
-    const failures = this.#failures.get(client) ?? []
-    failures.push(nowMs)
-    // Re-inserted, so the map stays ordered from the least to the most recently failing client.
-    this.#failures.delete(client)
-    this.#failures.set(client, failures)
-    this.#global.push(nowMs)
+    for (const [key] of this.#limitsOf(clientKey(rawClient), account)) {
+      if (key === null) {
+        this.#global.push(nowMs)
+        continue
+      }
+      const failures = this.#failures.get(key) ?? []
+      failures.push(nowMs)
+      // Re-inserted, so the map stays ordered from the least to the most recently failing key.
+      this.#failures.delete(key)
+      this.#failures.set(key, failures)
+    }
     for (const oldest of this.#failures.keys()) {
       if (this.#failures.size <= MAX_CLIENTS) break
       this.#failures.delete(oldest)
     }
+  }
+
+  // The counters a try reads and adds to, each with its limit; null is the server-wide one.
+  #limitsOf(client: string, account: string | undefined): [string | null, number][] {
+    if (account === undefined)
+      return [
+        [client, this.#maxFailures],
+        [null, this.#globalMaxFailures]
+      ]
+    return [
+      [`sign-in ${client} ${account}`, this.#maxFailures],
+      [`network ${client}`, this.#networkMaxFailures],
+      [`account ${account}`, this.#accountMaxFailures]
+    ]
   }
 
   #refusal(failures: number[], max: number, nowMs: number): ThrottleDecision | null {

@@ -1,5 +1,5 @@
 import type express from 'express'
-import type { LoginThrottle } from '../auth/login-throttle.ts'
+import { type LoginThrottle, signInKey } from '../auth/login-throttle.ts'
 import { verifyPassword } from '../auth/password.ts'
 import type { UserAccount, UserAccountStore } from '../db/user-account-store.ts'
 import type { TwoFactorStore } from '../db/two-factor-store.ts'
@@ -65,7 +65,7 @@ export const proofCheck = ({
       return false
     }
     const client = clientAddressOf(request)
-    const decision = throttle.check(now(), client)
+    const decision = throttle.check(now(), client, signInKey(account))
     if (!decision.allowed) {
       response.set('Retry-After', String(decision.retryAfterSeconds))
       response.status(429).json({ error: 'too_many_attempts', retryAfterSeconds: decision.retryAfterSeconds })
@@ -74,7 +74,7 @@ export const proofCheck = ({
     if (password.length <= MAX_PASSWORD_LENGTH && (await verifyPassword(password, account.passwordHash))) {
       return true
     }
-    throttle.recordFailure(now(), client)
+    throttle.recordFailure(now(), client, signInKey(account))
     // Not 401: this device's session is fine, only the password typed is wrong.
     response.status(403).json({ error: 'invalid_password' })
     return false
@@ -85,7 +85,7 @@ export const proofCheck = ({
     if (twoFactor.verify(account.id, code, now())) return true
     // A wrong code counts as a wrong password: the password was right, so this is the last thing between a guess and
     // the account.
-    throttle.recordFailure(now(), clientAddressOf(request))
+    throttle.recordFailure(now(), clientAddressOf(request), signInKey(account))
     response.status(403).json({ error: 'invalid_code' })
     return false
   }

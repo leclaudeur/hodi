@@ -19,6 +19,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **Mon compte › Profil for a teen**: their photo, colour, language and time format. Their name and @username show
   greyed, their parents' to change.
 - **Code parental shows once there is a child** in Mon compte › Mes enfants.
+- **A parent's invitation is counted on Mon compte › Mes enfants**, in the sidebar, the phone's menu and the page's
+  own sections: anything waiting for an answer shows on its menu item.
+- **A form's own refusal shows in a box above its button** (a wrong code, too many tries, a failed save), red, green,
+  yellow or blue; a field's message stays under its field. « Cette adresse a déjà un compte. » fits on one line.
 - **The setup stays in rust until the profile's colour is picked**, and the colour picked shows at once.
 - **Mon compte › Affichage.** The theme, the text's size and hiding what was read move from Réglages to Mon compte,
   with the rest of the account. Réglages opens on Sources, then Thèmes and Historique, and its group « Toi » is now
@@ -44,6 +48,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **The screen stays still while signing out**, Sources included.
+- **The invite-a-parent refusal shows right under its field.**
+- **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.
 - **A refused sign-in speaks the language shown**, even when it changed after the refusal. It now says « Identifiants
   incorrects », for an e-mail as for a @username.
 - **Partages, Envoyer à… and their setting show for an account alone on its server**: it shares by @username.
@@ -64,6 +71,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   file.
 - **Downloading a backup.** In Server › Backups, the browser downloads the copy itself, with its own progress,
   instead of a button that spun with no sign of progress until the whole copy was in the page.
+
+### Security
+
+- **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one
+  device, on one network across accounts (`sign_in.failures_per_network`), and on one account across networks
+  (`sign_in.failures_per_account`). There is no longer a limit shared by the whole server for sign-ins, which anyone
+  could fill on purpose. Codes and taken addresses keep their own count, which never blocks a sign-in.
 
 ## [1.0.0-beta.14] - 2026-11-24
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { startHousehold } from './helpers/household-env.ts'
+import { SAM_PASSWORD, startHousehold } from './helpers/household-env.ts'
 
 type Env = Awaited<ReturnType<typeof startHousehold>>
 
@@ -93,7 +93,7 @@ describe('joining with a code, its last steps', () => {
     }
   })
 
-  it('says at the account step whether an address already has an account, and counts each taken one', async () => {
+  it('says at the account step whether an address already has an account, and counts each taken one apart from sign-ins', async () => {
     const env = await startHousehold()
     try {
       const code = await invite(env)
@@ -105,6 +105,9 @@ describe('joining with a code, its last steps', () => {
       for (let tries = 0; tries < 4; tries++) await check('sam@example.com')
       const waiting = await check('zoe@example.com')
       assert.equal(waiting.status, 429)
+      // Those checks name no account: Sam still signs in from the same device.
+      const signIn = await env.call('/login', '', 'POST', { email: 'sam@example.com', password: SAM_PASSWORD })
+      assert.equal(signIn.status, 204)
     } finally {
       env.close()
     }

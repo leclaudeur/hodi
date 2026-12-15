@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import type { LoginThrottle } from '../auth/login-throttle.ts'
+import { type LoginThrottle, signInKey } from '../auth/login-throttle.ts'
 import { hashPassword, verifyPassword } from '../auth/password.ts'
 import { type AccountLoginStore, isLogin } from '../db/account-login-store.ts'
 import type { PluginAccountStore } from '../db/plugin-account-store.ts'
@@ -201,18 +201,19 @@ export const pluginAccounts = ({
       return logins.add(pluginId, login, accountId, now())
     },
     checkPassword: async (email, password, client, pluginId) => {
-      // Refused before any hashing: a plugin cannot turn its calls into a free guessing machine.
-      if (!throttle.check(now(), client).allowed) throw new Error('throttled')
       const clean = cleanEmail(email)
+      const account = clean ? accounts.byEmail(clean) : null
+      const who = signInKey(account, email)
+      // Refused before any hashing: a plugin cannot turn its calls into a free guessing machine.
+      if (!throttle.check(now(), client, who).allowed) throw new Error('throttled')
       if (!clean || typeof password !== 'string' || password.length === 0 || password.length > MAX_PASSWORD_LENGTH) {
-        throttle.recordFailure(now(), client)
+        throttle.recordFailure(now(), client, who)
         return null
       }
-      const account = accounts.byEmail(clean)
       decoyHash ??= hashPassword(randomBytes(16).toString('hex'))
       const valid = await verifyPassword(password, account?.passwordHash ?? (await decoyHash))
       if (!account || !valid) {
-        throttle.recordFailure(now(), client)
+        throttle.recordFailure(now(), client, who)
         return null
       }
       return view(account, pluginId)
