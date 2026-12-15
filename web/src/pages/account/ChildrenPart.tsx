@@ -76,7 +76,10 @@ const ChildrenPart = ({ account, onAccount }: ChildrenPartProps) => {
       <ParentInvitations
         invitations={invitations}
         onAnswered={(childId, child) => {
-          setInvitations(invitations.filter(invitation => invitation.childId !== childId))
+          const left = invitations.filter(invitation => invitation.childId !== childId)
+          setInvitations(left)
+          // The count on Mes enfants follows.
+          onAccount({ ...account, parentInvitations: left.length })
           if (child) setChildren([...children, child])
         }}
       />

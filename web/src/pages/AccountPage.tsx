@@ -39,7 +39,16 @@ export const Header = ({ back }: { back: string }) => {
   )
 }
 
-const Side = ({ parts, current }: { parts: AccountPart[]; current: AccountPart }) => {
+// What waits in a section (Mes enfants: a parent's invitation), counted on its menu item.
+type Counts = Partial<Record<AccountPart, number>>
+
+interface NavProps {
+  parts: AccountPart[]
+  current: AccountPart
+  counts: Counts
+}
+
+const Side = ({ parts, current, counts }: NavProps) => {
   const { t } = useTranslation()
   return (
     <nav className={styles.side} aria-label={t('accountPage.title')}>
@@ -52,6 +61,7 @@ const Side = ({ parts, current }: { parts: AccountPart[]; current: AccountPart }
               <Icon size={14} aria-hidden="true" />
             </span>
             {t(`accountPage.sections.${part}`)}
+            {Boolean(counts[part]) && <span className={styles.count}>{counts[part]}</span>}
           </a>
         )
       })}
@@ -60,15 +70,17 @@ const Side = ({ parts, current }: { parts: AccountPart[]; current: AccountPart }
 }
 
 // Phone and tablet: the sections in a menu, under the header, as the legal pages' tabs.
-const Crumb = ({ parts, current }: { parts: AccountPart[]; current: AccountPart }) => {
+const Crumb = ({ parts, current, counts }: NavProps) => {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const waiting = parts.some(part => Boolean(counts[part]))
   return (
     <div className={styles.crumb}>
       <span className={styles.group}>{t('accountPage.title')}</span>
       <span className={styles.sections}>
         <Button compact icon={ListTree} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           {t('accountPage.sectionsButton')}
+          {waiting && <span className={styles.waiting} aria-hidden="true" />}
         </Button>
         <Menu open={open} onClose={() => setOpen(false)} label={t('accountPage.sectionsButton')} align="end">
           {parts.map(part => (
@@ -76,6 +88,7 @@ const Crumb = ({ parts, current }: { parts: AccountPart[]; current: AccountPart 
               key={part}
               icon={PART_ICONS[part]}
               checked={part === current}
+              count={counts[part] || undefined}
               onClick={() => {
                 setOpen(false)
                 window.location.hash = accountHref(part)
@@ -151,15 +164,16 @@ const AccountPage = () => {
   const youngId = current === 'children' && item && /^\d+$/.test(item) ? Number(item) : null
   const young = youngId === null ? null : household?.profiles.find(profile => profile.id === youngId)
   const meta = [own?.name, account?.email].filter(Boolean).join(' · ')
+  const counts: Counts = { children: account?.parentInvitations ?? 0 }
   return (
     <div className={styles.page}>
       <Header back={youngId === null ? backTo('#/account', SETTINGS_HREF) : accountHref('children')} />
       <div className={styles.frame}>
         <div className={styles.view}>
           <div className={styles.wrap}>
-            <Side parts={parts} current={current} />
+            <Side parts={parts} current={current} counts={counts} />
             <main className={styles.main}>
-              <Crumb parts={parts} current={current} />
+              <Crumb parts={parts} current={current} counts={counts} />
               {youngId === null ? (
                 <PartView
                   part={current}

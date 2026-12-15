@@ -133,6 +133,8 @@ const accountHelpers = ({
       privateProfile: account.privateProfile,
       // Its own Code parental is set; Mes enfants offers it while it is not.
       parentalCode: account.parentalCode !== null,
+      // A parent's invitations it has to answer: a count on Mes enfants.
+      parentInvitations: accounts.young.invitations.to(account.id).length,
       // Its own, else the server's, as the account's days run in it.
       timeZone: account.timeZone ?? install.get().timeZone ?? defaultTimeZone,
       country: account.country,

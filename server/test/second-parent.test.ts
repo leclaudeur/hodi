@@ -56,6 +56,10 @@ describe('Mon compte › Mes enfants › Parents', () => {
       (await listOf(household.sam)).invitations.map(entry => [entry.childName, entry.from]),
       [['Zoé', 'Antho']]
     )
+    // Counted on Mes enfants, for Sam only.
+    const countOf = async (cookie: string) =>
+      ((await (await household.call('/account', cookie)).json()) as { parentInvitations: number }).parentInvitations
+    assert.deepEqual([await countOf(household.sam), await countOf(household.admin)], [1, 0])
   })
 
   it('changes nothing when the invited adult refuses, and makes them a parent when they accept', async () => {

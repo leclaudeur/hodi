@@ -91,6 +91,31 @@
   text-decoration: none;
   white-space: nowrap;
 }
+/* Something waits in the section: the sidebar's count, at the row's end. */
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 5px;
+  border: 1px solid var(--rust-border);
+  border-radius: var(--radius-pill);
+  background: var(--rust-surface-2);
+  color: var(--rust-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* On the sections' button, on a phone or a tablet: a section has something waiting. */
+.waiting {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+
 .side a:hover {
   color: var(--text);
 }
