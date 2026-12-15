@@ -32,7 +32,7 @@ const MAIN_LINKS: NavLink[] = [
   { id: 'watch', href: LISTEN_HREF, icon: CirclePlay }
 ]
 
-// "Partages" only once the household has another profile, and while this one shares.
+// "Partages" while this profile shares.
 export const useMainLinks = () => {
   const sharing = useSharingShown()
   return MAIN_LINKS.filter(link => link.id !== 'shares' || sharing)

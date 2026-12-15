@@ -11,7 +11,6 @@ import {
   reactToShare
 } from '../api.ts'
 import { usePreferences } from './preferences.ts'
-import { useProfiles } from './profiles.ts'
 import { isRead, useReadState } from './read-state.ts'
 import { sendPendingChanges } from './user-state.ts'
 
@@ -129,12 +128,8 @@ export const useLastReaction = () => {
   return shown ? (last?.reaction ?? null) : null
 }
 
-// "Partages" shows once the household has another profile, unless this one turned sharing off.
-export const useSharingShown = () => {
-  const preferences = usePreferences()
-  const profiles = useProfiles({ onError: () => {} })
-  return preferences.sharing && (profiles?.profiles.length ?? 0) > 1
-}
+// "Partages" shows unless this profile turned sharing off: an account alone on its server still shares by @username.
+export const useSharingShown = () => usePreferences().sharing
 
 export const useShares = (onUnauthorized?: () => void) => {
   const shown = useSharingShown()

@@ -125,7 +125,7 @@ const readingGroups = ({ t, sources, failing, asked, preferences }: GroupData): 
 
 // The profile's own: itself, its stats, its account and its sharing.
 const yourGroups = (data: GroupData): Group[] => {
-  const { t, preferences, young, household } = data
+  const { t, preferences, young } = data
   return [
     {
       id: 'you',
@@ -166,8 +166,7 @@ const yourGroups = (data: GroupData): Group[] => {
           id: 'sharing',
           label: t('settings.nav.sharing'),
           hint: t(preferences.sharing ? 'settings.hints.on' : 'settings.hints.off'),
-          icon: Send,
-          hidden: (household?.profiles.length ?? 0) < 2
+          icon: Send
         },
         aiEntry(data)
       ]
