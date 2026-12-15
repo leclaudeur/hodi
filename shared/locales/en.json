@@ -68,7 +68,7 @@
       "intro": "Your name and colour, which others will see. You can change them in <i>My account</i>."
     },
     "age": "I am at least 13 years old",
-    "emailTaken": "This address already has an account: sign in with it.",
+    "emailTaken": "This address has an account.",
     "handleTaken": "This username was just taken: pick another one.",
     "failed": "Your account could not be created. Try again in a moment.",
     "reset": {

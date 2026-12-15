@@ -68,7 +68,7 @@
       "intro": "Un prénom et une couleur, que les autres verront. Tu pourras les changer dans <i>Mon compte</i>."
     },
     "age": "J’ai au moins 13 ans",
-    "emailTaken": "Cette adresse a déjà un compte : connecte-toi avec elle.",
+    "emailTaken": "Cette adresse a déjà un compte.",
     "handleTaken": "Cet identifiant vient d’être pris : choisis-en un autre.",
     "failed": "Le compte n’a pas pu être créé. Réessaie dans un instant.",
     "reset": {
