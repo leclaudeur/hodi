@@ -1,21 +1,24 @@
 import type { TFunction } from 'i18next'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   type CodeUse,
   RequestError,
   SIGN_IN_CODE_LENGTH,
+  checkJoinEmail,
   checkSignInCode,
   joinWithCode,
   resetWithCode,
   uploadProfilePhoto
 } from '../api.ts'
 import { EMAIL_PATTERN } from '../lib/email.ts'
+import { getLanguage } from '../lib/i18n.ts'
 import { passwordStrength } from '../lib/password-strength.ts'
 import { refusalText } from '../lib/sign-in-refusal.ts'
-import type { ProfileDraft } from '../views/profiles/ProfileForm.tsx'
+import { type JoinAnswers, useJoinAnswers } from './join-answers.ts'
 
-export type JoinStep = 'code' | 'account' | 'who'
+// An invitation: account, who, AI, then the recap; a profile's code skips "who".
+export type JoinStep = 'code' | 'account' | 'who' | 'ai' | 'done'
 
 // What the server refused, in words.
 const refusalOf = (failure: unknown, t: TFunction) => {
@@ -25,41 +28,84 @@ const refusalOf = (failure: unknown, t: TFunction) => {
     return t('common.tooManyAttempts', { minutes: Math.ceil(failure.retryAfterSeconds / 60) })
   }
   if (failure.code === 'email_taken') return t('join.emailTaken')
+  if (failure.code === 'handle_taken') return t('join.handleTaken')
   if (failure.code === 'blocked') return t('login.blocked')
   if (failure.code === 'invalid_code') return t('join.code.wrong')
   return t('join.failed')
 }
 
-// A taken address is fixed on the account's screen.
-const fixedOnAccount = (failure: unknown) => failure instanceof RequestError && failure.code === 'email_taken'
+// An address that cannot make an account: said under the e-mail field, on the account's screen.
+const isEmailRefusal = (failure: unknown) =>
+  failure instanceof RequestError && (failure.code === 'email_taken' || failure.code === 'blocked')
+
+// A taken address is fixed on the account's screen, a taken identifier on "who"; the rest stays on the last step.
+const stepToFix = (failure: unknown): JoinStep | null => {
+  if (!(failure instanceof RequestError)) return null
+  if (isEmailRefusal(failure)) return 'account'
+  return failure.code === 'handle_taken' ? 'who' : null
+}
 
 // The fields the person fills in along the way.
-const useJoinFields = () => {
+const useJoinFields = (t: TFunction) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [age, setAge] = useState(false)
+  // Why the address cannot make an account, under its field: the server's refusal, put in words as shown.
+  const [emailRefusal, setEmailError] = useState<unknown>(null)
   const passwordReady = passwordStrength(password).score > 0 && password === confirm
   const accountReady = EMAIL_PATTERN.test(email.trim()) && passwordReady && age
   return {
-    ...{ email, setEmail, password, setPassword, confirm, setConfirm, age, setAge },
+    ...{ email, setEmail, password, setPassword, confirm, setConfirm, age, setAge, setEmailError },
+    emailError: emailRefusal === null ? null : refusalOf(emailRefusal, t),
     ...{ passwordReady, accountReady }
+  }
+}
+
+// The last steps' answers, as the server keeps them.
+const settingsOf = ({ timeZone, country, provider, key }: JoinAnswers) => ({
+  language: getLanguage(),
+  timeZone,
+  country: provider ? country : null,
+  ai: provider ? { provider: provider.id, key: key.trim() } : null
+})
+
+type Send = (request: () => Promise<void>) => Promise<void>
+
+// The address as the account step is left, then on Continuer: a taken one is said there, not at the end. One found
+// free is not asked again, so leaving the field then Continuer make one request.
+const useEmailCheck = (code: string, typed: string, send: Send) => {
+  const freeEmail = useRef<string | null>(null)
+  return (then?: () => void) => {
+    const email = typed.trim()
+    if (freeEmail.current === email) {
+      then?.()
+      return Promise.resolve()
+    }
+    return send(async () => {
+      await checkJoinEmail(code, email)
+      freeEmail.current = email
+      then?.()
+    })
   }
 }
 
 // The steps of "J'ai un code" and what each one sends.
 export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void) => {
   const { t } = useTranslation()
-  const fields = useJoinFields()
+  const fields = useJoinFields(t)
   const [step, setStep] = useState<JoinStep>('code')
   const [code, setCode] = useState(initialCode)
   const [use, setUse] = useState<CodeUse | null>(null)
   const [busy, setBusy] = useState(false)
   const [codeWrong, setCodeWrong] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  // The last refusal, put in words as shown: the language switched after it, the text follows.
+  const [refusal, setError] = useState<unknown>(null)
+  const error = refusal === null ? null : refusalOf(refusal, t)
   const [checkedInitial, setCheckedInitial] = useState(false)
+  const answers = useJoinAnswers(use)
 
-  // Sends one request: busy meanwhile, and its refusal in words.
+  // Sends one request: busy meanwhile, and its refusal in words, under the e-mail field when it is about the address.
   const send = async (request: () => Promise<void>, onRefused?: (failure: unknown) => void) => {
     setBusy(true)
     setError(null)
@@ -67,10 +113,19 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
       await request()
     } catch (failure) {
       onRefused?.(failure)
-      setError(refusalOf(failure, t))
+      if (isEmailRefusal(failure)) fields.setEmailError(failure)
+      else setError(failure)
       setBusy(false)
     }
   }
+
+  // Busy only while it waits: the step stays.
+  const checkEmail = useEmailCheck(code, fields.email, request =>
+    send(async () => {
+      await request()
+      setBusy(false)
+    })
+  )
 
   const check = async (typed: string) => {
     await send(
@@ -89,23 +144,29 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
     void check(initialCode)
   }
 
-  // An invitation code always makes a new account, with the profile it was invited for or the one drafted ("who").
-  const join = (profile?: ProfileDraft) =>
+  // An invitation code always makes a new account, with the profile it was invited for or the one drafted ("who"),
+  // in the language shown on the last step.
+  const join = () =>
     send(
       async () => {
+        const { profile } = answers
         const joined = await joinWithCode({
           code,
           email: fields.email.trim(),
           password: fields.password,
           ageConfirmed: true,
-          ...(profile ? { profile: { name: profile.name, color: profile.color, handle: profile.handle } } : {})
+          ...(profile ? { profile: { name: profile.name, color: profile.color, handle: profile.handle } } : {}),
+          ...settingsOf(answers)
         })
         const { profileId, signIn } = joined
         // The photo once the profile is open; the account is made whatever happens to it.
         if (profile?.photo && signIn !== false) await uploadProfilePhoto(profileId, profile.photo).catch(() => {})
         onDone(signIn !== false)
       },
-      failure => fixedOnAccount(failure) && setStep('account')
+      failure => {
+        const fix = stepToFix(failure)
+        if (fix) setStep(fix)
+      }
     )
 
   const reset = () =>
@@ -121,8 +182,8 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
   }
 
   return {
-    ...{ fields, step, setStep, code, setCode, use, busy, codeWrong, setCodeWrong, error, setError },
-    ...{ check, join, reset, back }
+    ...{ fields, answers, step, setStep, code, setCode, use, busy, codeWrong, setCodeWrong, error, setError },
+    ...{ check, checkEmail, join, reset, back }
   }
 }
 

@@ -8,9 +8,10 @@ import { type UserAccount, type UserAccountStore, cleanEmail } from '../db/user-
 import type { CookieFor } from './account-session.ts'
 import { clientAddressOf } from './client-address.ts'
 import type { CheckSignIn } from './sign-in-check.ts'
+import type { JoinSettingsOptions } from './code-join-settings.ts'
 import { isPassword } from './household-input.ts'
 
-export interface CodeJoinOptions {
+export interface CodeJoinOptions extends JoinSettingsOptions {
   codes: SignInCodeStore
   accounts: UserAccountStore
   profiles: ProfileStore

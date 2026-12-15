@@ -10,6 +10,16 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Changed
 
+- **Joining with a code takes the same steps as the setup.** After the account and the profile come the account's own
+  AI and the last screen with the language and the time zone: the new account opens Hodi in the language it picked.
+- **A taken address is said on the account's screen** when joining with a code, under the e-mail field, as soon as
+  the field is left.
+- **A profile's type comes first** when adding a child: choosing Enfant shows only its notice, before any field is
+  filled in.
+- **Mon compte › Profil for a teen**: their photo, colour, language and time format. Their name and @username show
+  greyed, their parents' to change.
+- **Code parental shows once there is a child** in Mon compte › Mes enfants.
+- **The setup stays in rust until the profile's colour is picked**, and the colour picked shows at once.
 - **Mon compte › Affichage.** The theme, the text's size and hiding what was read move from Réglages to Mon compte,
   with the rest of the account. Réglages opens on Sources, then Thèmes and Historique, and its group « Toi » is now
   « Compte ».
@@ -34,6 +44,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A refused sign-in speaks the language shown**, even when it changed after the refusal. It now says « Identifiants
+  incorrects », for an e-mail as for a @username.
+- **Partages, Envoyer à… and their setting show for an account alone on its server**: it shares by @username.
+- **A message's icon sits on the middle of its text**, no longer a pixel low.
 - Mon compte and the catalogue’s back button returns to the screen they were opened from, not always to Réglages.
 - The dashed cards that add something (a source, a child) open with a click anywhere on them, not only on their button.
 - **Add a source › For a topic** works without AI: the topic’s first sources in the catalogue (most read, or A to Z), the AI’s below when it is set, and a link to all of them in the catalogue.

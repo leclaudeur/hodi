@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { type AiProviderInfo, checkSetupKey } from '../../api.ts'
 import { dataUrlOf } from '../../lib/profiles.ts'
+import { t } from '../../lib/i18n.ts'
 import StatusLine from '../../ui/StatusLine.tsx'
 import type { useTwoFactorSetup } from '../../views/account/TwoFactorSetup.tsx'
 import SetupPluginStep from '../SetupPluginStep.tsx'
@@ -184,7 +185,7 @@ const lastContent = (s: Setup): ReactNode => {
       total={total}
       timeZone={answers.timeZone}
       onTimeZone={answers.setTimeZone}
-      email={answers.email}
+      account={t('setup.done.serverAdmin', { email: answers.email })}
       profile={answers.profile?.name ?? ''}
       provider={provider}
       busy={flow.busy}

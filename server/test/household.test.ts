@@ -329,9 +329,11 @@ describe('joining the household with a code', () => {
     assert.equal(expiresAt, clock + SIGN_IN_CODE_LIFETIME)
 
     const checked = await post('/codes/check', { code })
+    // With the providers of the AI step: the new account brings its own key.
     assert.deepEqual(await checked.json(), {
       kind: 'invite',
-      invitedBy: { id: profiles.list()[0]!.id, name: 'Antho', color: 'tech', kind: 'adult', avatar: null }
+      invitedBy: { id: profiles.list()[0]!.id, name: 'Antho', color: 'tech', kind: 'adult', avatar: null },
+      providers: [{ id: 'fake', name: 'Fausse IA', keysUrl: 'https://example.com/keys' }]
     })
 
     // The age is the person's word, the profile's name and colour theirs to choose.

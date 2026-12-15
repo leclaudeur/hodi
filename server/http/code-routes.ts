@@ -13,6 +13,14 @@ import {
   joinRequestOf,
   withProfileCookie
 } from './code-join.ts'
+import {
+  type JoinSettings,
+  joinProviders,
+  joinSettingsOf,
+  keepJoinSettings,
+  mountJoinAiCheck,
+  mountJoinEmailCheck
+} from './code-join-settings.ts'
 import { ANYONE_IN, refuseSignIn } from './sign-in-check.ts'
 import { clientAddressOf } from './client-address.ts'
 import { isPassword } from './household-input.ts'
@@ -32,13 +40,14 @@ interface JoinChecked {
   color: ReturnType<typeof profileColorOf>
   // The new account's identifier, as typed; null: one made from its e-mail.
   handle: string | null
+  settings: JoinSettings
 }
 
 // The account, its profile, and this device signed in with both, once every check passed.
 // From here on nothing waits: no other request runs between the checks and the writes.
 const completeJoin = (
   options: ResolvedJoinOptions,
-  { valid, email, passwordHash, name, color, handle }: JoinChecked,
+  { valid, email, passwordHash, name, color, handle, settings }: JoinChecked,
   request: express.Request,
   response: express.Response
 ) => {
@@ -60,6 +69,7 @@ const completeJoin = (
     onProfileCreated?.(profileId)
   }
   accounts.linkProfile(account.id, profileId)
+  keepJoinSettings(options, { accountId: account.id, profileId }, settings)
   if (!signsInHere(account)) {
     response.json({ profileId, signIn: false })
     return
@@ -89,8 +99,10 @@ const draftIsWhole = (
 // already has an account signs in on Connexion: every account has its own profile.
 const mountJoinRoute = (router: express.Router, options: ResolvedJoinOptions, { validCode }: CodeHelpers) => {
   router.post('/join', async (request, response) => {
-    const asked = joinRequestOf((request.body ?? {}) as Record<string, unknown>)
-    if (!asked) {
+    const body = (request.body ?? {}) as Record<string, unknown>
+    const asked = joinRequestOf(body)
+    const settings = joinSettingsOf(options.providers ?? [], body)
+    if (!asked || !settings) {
       response.status(400).json({ error: 'bad_request' })
       return
     }
@@ -116,7 +128,7 @@ const mountJoinRoute = (router: express.Router, options: ResolvedJoinOptions, { 
     }
     const passwordHash = await hashPassword(asked.password)
     const checked = {
-      ...{ valid, email: asked.email, passwordHash, handle },
+      ...{ valid, email: asked.email, passwordHash, handle, settings },
       ...{ name: cleanName(asked.draft.name), color: profileColorOf(asked.draft.color) }
     }
     completeJoin(options, checked, request, response)
@@ -171,8 +183,13 @@ export const codeJoinRoutes = ({ checkSignIn = ANYONE_IN, signsInHere = () => tr
   // "Entre le code": what it opens, so the next screen says whose household and, for a profile, whose.
   router.post('/check', (request, response) => {
     const valid = helpers.validCode(request, response)
-    if (valid) response.json(helpers.describe(valid.found))
+    if (!valid) return
+    // The AI step's providers too: the person's new account brings its own key.
+    const described = helpers.describe(valid.found)
+    response.json(described.kind === 'reset' ? described : { ...described, providers: joinProviders(options) })
   })
+  mountJoinAiCheck(router, options, helpers)
+  mountJoinEmailCheck(router, options, helpers)
   mountJoinRoute(router, options, helpers)
   mountResetRoute(router, options, helpers)
   return router

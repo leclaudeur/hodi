@@ -43,8 +43,9 @@ export const FAKE_AI: AiProvider = {
   }
 }
 
-// « Chez nous »: Antho, its admin and the server's, Sam, an adult with an account, and Léa, a child.
-export const startHousehold = async () => {
+// « Chez nous »: Antho, its admin and the server's, Sam, an adult with an account, and Léa, a child. withUsers: each
+// profile's own data too (preferences, reading), for the tests that read them through the app.
+export const startHousehold = async ({ withUsers = false } = {}) => {
   const db = openDatabase(':memory:')
   const webDir = mkdtempSync(path.join(tmpdir(), 'hodi-web-'))
   writeFileSync(path.join(webDir, 'index.html'), '<!doctype html><title>Hodi</title>')
@@ -75,7 +76,8 @@ export const startHousehold = async () => {
     devices: new UserDeviceStore(db),
     accountData: new AccountDataStore(db),
     codes: new SignInCodeStore(db, config.sessionSecret),
-    throttle: new LoginThrottle(5, 60_000)
+    throttle: new LoginThrottle(5, 60_000),
+    ...(withUsers ? { users: (id: number) => new UserStore(db, id) } : {})
   }).listen(0)
   await new Promise(resolve => server.once('listening', resolve))
   const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`

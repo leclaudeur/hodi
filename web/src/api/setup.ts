@@ -101,6 +101,8 @@ export interface AccountView {
   privateProfile?: boolean
   // Its own « Code parental » is set: asked to open its profile where one of its children is signed in.
   parentalCode?: boolean
+  // The invitations to become a child's parent it has to answer, counted on Mes enfants.
+  parentInvitations?: number
   // « Identifiant », and when it can change again (null: now).
   handle: string | null
   handleChangeableFrom: number | null
@@ -200,9 +202,10 @@ export const createSignInCode = (profileId?: number, proof?: AdminProof) =>
 // What "Rejoins <foyer>" and "Ton profil t'attend" show of a profile, before any session.
 export type CodeProfile = Pick<Profile, 'id' | 'name' | 'color' | 'kind' | 'avatar'>
 
+// A new account brings its own AI: the providers its AI step offers.
 export type CodeUse =
-  | { kind: 'invite'; invitedBy: CodeProfile | null }
-  | { kind: 'profile'; profile: CodeProfile }
+  | { kind: 'invite'; invitedBy: CodeProfile | null; providers: AiProviderInfo[] }
+  | { kind: 'profile'; profile: CodeProfile; providers: AiProviderInfo[] }
   | { kind: 'reset'; profile: CodeProfile }
 
 export const checkSignInCode = (code: string) => sendJson<CodeUse>('POST', '/codes/check', { code })
@@ -214,8 +217,20 @@ export const joinWithCode = (join: {
   password: string
   ageConfirmed: true
   profile?: { name: string; color: ProfileColor; handle?: string }
+  // The last steps, as the first install's: the interface's language, the region and the account's own AI.
+  language: InterfaceLanguage
+  timeZone: string
+  country: string | null
+  ai: { provider: string; key: string } | null
   // signIn false: the account has « Validation en deux étapes », so this device signs in on Connexion with its code.
 }) => sendJson<{ profileId: number; signIn?: false }>('POST', '/codes/join', join)
+
+// The account step's address: refused at once when it already has an account (email_taken) or is blocked.
+export const checkJoinEmail = (code: string, email: string) => sendJson<null>('POST', '/codes/email', { code, email })
+
+// "Vérifier la clé" before the account exists, with the code that will make it: a request that costs no credits.
+export const checkJoinKey = async (code: string, provider: string, key: string) =>
+  (await sendJson<{ result: KeyCheck }>('POST', '/codes/ai-check', { code, provider, key })).result
 
 // "Mot de passe oublié": the account's new password; its other devices sign in again, this one is signed in.
 export const resetWithCode = (code: string, password: string) =>

@@ -210,7 +210,13 @@ test('invites someone from Serveur › Comptes, who joins with the code and make
   await device.getByRole('checkbox', { name: 'J’ai au moins 13 ans' }).click()
   await next.click()
   await device.getByRole('textbox', { name: 'Prénom' }).fill('Sam')
-  await device.getByRole('button', { name: 'Créer mon compte' }).click()
+  await device.getByRole('button', { name: 'Continuer' }).click()
+  // The same last steps as the first install: Sam's own AI, then the language and the region.
+  await expect(device.getByRole('heading', { name: 'L’IA, si tu veux' })).toBeVisible()
+  await device.getByRole('radio', { name: /Sans IA/ }).check()
+  await device.getByRole('button', { name: 'Continuer' }).click()
+  await expect(device.getByText('sam@example.com', { exact: true })).toBeVisible()
+  await device.getByRole('button', { name: 'Entrer dans Hodi' }).click()
   // In, on Sam's own profile, which starts with its tour.
   await skipTour(device)
   await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
@@ -679,7 +685,7 @@ test('adds another account to « Qui lit ? » with its password, then signs each
   await other.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(PASSWORD)
   await other.getByRole('button', { name: 'Se connecter' }).click()
-  await expect(other.getByText('E-mail ou mot de passe incorrect, réessaie.')).toBeVisible()
+  await expect(other.getByText('Identifiants incorrects, réessaie.')).toBeVisible()
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
   await other.getByRole('button', { name: 'Se connecter' }).click()
   await expect(other.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()

@@ -77,7 +77,11 @@ const mountCodeJoin = (api: express.Router, wiring: Wiring, login: Login) => {
       resetPassword: devices ? login.resetAccountPassword : undefined,
       signsInHere: account => !twoFactor?.isOn(account.id),
       checkSignIn: login.checkSignIn,
-      onProfileCreated: id => wiring.profileHooks.created(id)
+      onProfileCreated: id => wiring.profileHooks.created(id),
+      providers: wiring.options.aiProviders,
+      accountAi: wiring.options.accountAi,
+      // The language picked on the last step, as the first install's admin keeps theirs.
+      onJoined: (profileId, language) => wiring.options.users?.(profileId).setPreferences({ language }, now())
     })
   )
 }

@@ -61,7 +61,7 @@ export type Flow = ReturnType<typeof useFlow>
 
 // A first install guesses the country from the device's time zone, once its table has loaded, unless a country was
 // already picked by then.
-const useCountryGuess = (guess: boolean, setCountry: Dispatch<SetStateAction<string | null>>) => {
+export const useCountryGuess = (guess: boolean, setCountry: Dispatch<SetStateAction<string | null>>) => {
   useEffect(() => {
     if (!guess) return
     const spoken = deviceCountry()

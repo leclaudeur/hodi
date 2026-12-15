@@ -18,7 +18,8 @@ interface DoneStepProps {
   total: number
   timeZone: string
   onTimeZone: (timeZone: string) => void
-  email: string
+  // The account's line: its e-mail, and for the first install that it runs the server.
+  account: string
   profile: string
   provider: AiProviderInfo | null
   busy: boolean
@@ -27,7 +28,8 @@ interface DoneStepProps {
   onBack: () => void
 }
 
-// The recap, with the language and the time zone, before the profile reaches the server.
+// The recap, with the language and the time zone, before the profile reaches the server: the first install's last
+// step, and the one of "J'ai un code".
 const DoneStep = (props: DoneStepProps) => {
   const { t } = useTranslation()
   const [picking, setPicking] = useState(false)
@@ -58,7 +60,7 @@ const DoneStep = (props: DoneStepProps) => {
           value={`${props.timeZone} · ${timeZoneOffset(props.timeZone)}`}
           action={{ label: t('common.change'), icon: Clock, onClick: () => setPicking(true) }}
         />
-        <SettingRow label={t('setup.done.account')} hint={t('setup.done.serverAdmin', { email: props.email })} />
+        <SettingRow label={t('setup.done.account')} hint={props.account} />
         <SettingRow label={t('setup.done.household')} hint={props.profile} />
         <SettingRow
           label={t('setup.done.ai')}

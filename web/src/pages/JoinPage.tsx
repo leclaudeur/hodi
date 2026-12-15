@@ -1,6 +1,9 @@
+import { useEffect } from 'react'
+import { showAccent } from '../lib/theme.ts'
+import { JoinAiStep, JoinDoneStep } from './JoinLastSteps.tsx'
 import { SetupFrame } from './SetupParts.tsx'
 import { AccountStep, CodeStep, ResetStep, WhoStep } from './JoinSteps.tsx'
-import { useJoin } from './use-join.ts'
+import { type Join, useJoin } from './use-join.ts'
 
 interface JoinPageProps {
   // From a link (#/code/<digits>): the code typed already, checked at once.
@@ -15,19 +18,26 @@ interface JoinPageProps {
 // The link a code comes with: the Connexion page opens on "Entre le code", filled in.
 export const CODE_LINK = /^#\/code\/([A-HJKMNP-Z2-9]{8})$/
 
-// "J'ai un code": the code an adult of the household gave, then the person's own account. An invitation adds them
-// as a new adult ("Rejoins <foyer>", then "Et toi, c'est qui ?"); a code for a profile hands them that profile
-// ("Dernière étape : le profil"). A young profile's code makes no account: "Relier cet appareil" links the device to it.
-// The admin's code for an adult who forgot their password opens "Nouveau mot de passe".
+// The step shown, once the code is known.
+const stepContent = (join: Join, onBack: () => void) => {
+  const { step, use } = join
+  if (step === 'code' || !use) return <CodeStep join={join} onBack={onBack} />
+  if (use.kind === 'reset') return <ResetStep join={join} use={use} />
+  if (step === 'account') return <AccountStep join={join} use={use} />
+  if (step === 'who') return <WhoStep join={join} />
+  if (step === 'ai') return <JoinAiStep join={join} use={use} />
+  return <JoinDoneStep join={join} use={use} />
+}
+
+// "J'ai un code": the code an adult gave, then the person's own account, the same steps as the first install. An
+// invitation adds them as a new adult (account, "Et toi, c'est qui ?", AI, "Tout est prêt"); a code for a profile hands
+// them that profile ("Ton profil t'attend", AI, "Tout est prêt"). The admin's code for an adult who forgot their
+// password opens "Nouveau mot de passe".
 const JoinPage = ({ initialCode = '', onBack, onDone }: JoinPageProps) => {
   const join = useJoin(initialCode, onDone)
-  const { step, use } = join
-  let content
-  if (step === 'code' || !use) content = <CodeStep join={join} onBack={onBack} />
-  else if (use.kind === 'reset') content = <ResetStep join={join} use={use} />
-  else if (step === 'account') content = <AccountStep join={join} use={use} />
-  else content = <WhoStep join={join} />
-  return <SetupFrame>{content}</SetupFrame>
+  // Back on Connexion, or in the app with the profile's own colour: the default one meanwhile.
+  useEffect(() => () => showAccent(null), [])
+  return <SetupFrame>{stepContent(join, onBack)}</SetupFrame>
 }
 
 export default JoinPage

@@ -37,7 +37,7 @@
     "email": "E-mail",
     "emailOrHandle": "E-mail or username",
     "password": "Password",
-    "wrongCredentials": "Wrong e-mail or password, try again.",
+    "wrongCredentials": "Wrong sign-in details, try again.",
     "failed": "Something went wrong. Try again in a moment.",
     "signingIn": "Opening…",
     "enter": "Enter",
@@ -61,15 +61,15 @@
       "introNoName": "Create your account: your e-mail and password will sign you in on each of your devices."
     },
     "profile": {
-      "title": "Last step: the profile",
+      "title": "Your profile awaits",
       "intro": "Create your account: this profile becomes yours, with its reading."
     },
     "who": {
       "intro": "Your name and colour, which others will see. You can change them in <i>My account</i>."
     },
     "age": "I am at least 13 years old",
-    "create": "Create my account",
     "emailTaken": "This address already has an account: sign in with it.",
+    "handleTaken": "This username was just taken: pick another one.",
     "failed": "Your account could not be created. Try again in a moment.",
     "reset": {
       "title": "New password",
@@ -172,9 +172,10 @@
       "reporter": "Reporter",
       "scientist": "Scientist"
     },
+    "byParents": "Your parents choose your name and username.",
     "childSoon": {
       "title": "Soon, an app just for them",
-      "text": "The Child profile is on its way. Until then, choose Teen or Adult."
+      "text": "The Child profile is on its way. Until then, choose Teen."
     },
     "connect": "Connect a device",
     "handle": "Username",
