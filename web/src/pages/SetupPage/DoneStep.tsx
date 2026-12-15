@@ -6,7 +6,7 @@ import { LANGUAGES, LANGUAGE_NAMES, setChosenLanguage, useLanguage } from '../..
 import { timeZoneOffset } from '../../lib/regions.ts'
 import Button from '../../ui/Button.tsx'
 import Segmented from '../../ui/Segmented.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import { TimeZonePicker } from '../../views/household/RegionPickers.tsx'
 import SettingRow from '../../views/settings/SettingRow.tsx'
 import settingsStyles from '../../views/settings/Settings.module.css'
@@ -67,7 +67,7 @@ const DoneStep = (props: DoneStepProps) => {
           hint={provider ? t('setup.done.keyChecked', { provider: provider.name }) : t('setup.ai.none')}
         />
       </div>
-      {props.error && <StatusLine tone="error">{props.error}</StatusLine>}
+      {props.error && <FormStatus tone="error">{props.error}</FormStatus>}
       <Actions onBack={props.onBack}>
         <Button look="primary" busy={props.busy} onClick={props.onFinish}>
           {t('setup.done.enter')}

@@ -9,7 +9,7 @@ import styles from '../../pages/SetupPage.module.css'
 import Button from '../../ui/Button.tsx'
 import PasswordField from '../../ui/PasswordField.tsx'
 import RichText from '../../ui/RichText.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import householdStyles from '../household/Household.module.css'
 import { CodesStage, ScanStage, type TwoFactorSecret, useTwoFactorSetup } from '../account/TwoFactorSetup.tsx'
 
@@ -61,7 +61,7 @@ const ServerTwoFactor = () => {
               onChange={event => setPassword(event.target.value)}
             />
           </div>
-          {error && <StatusLine tone="error">{error}</StatusLine>}
+          {error && <FormStatus tone="error">{error}</FormStatus>}
           <Actions
             start={
               <Button icon={House} href={FRONT_PAGE_HREF}>

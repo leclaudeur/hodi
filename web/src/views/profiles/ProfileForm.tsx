@@ -13,7 +13,7 @@ import {
 import { useProfiles } from '../../lib/profiles.ts'
 import Button from '../../ui/Button.tsx'
 import ProfileAvatar from '../../ui/ProfileAvatar.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import HandleField, { useHandle } from './HandleField.tsx'
 import styles from './ProfileForm.module.css'
 import { AvatarPicker, ColorField, KindField, PhotoPicker, useProfilePhoto } from './ProfileFormParts.tsx'
@@ -246,7 +246,7 @@ const ProfileForm = ({
           />
         </div>
       </div>
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <FormActions
         saving={saving}
         disabled={!name.trim() || soon || !handle.ready}

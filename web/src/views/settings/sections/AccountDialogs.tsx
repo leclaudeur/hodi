@@ -13,6 +13,7 @@ import Dialog from '../../../ui/Dialog.tsx'
 import DialogActions from '../../../ui/DialogActions.tsx'
 import PasswordField from '../../../ui/PasswordField.tsx'
 import { PasswordHint, PasswordRing } from '../../../ui/PasswordGauge.tsx'
+import FormStatus from '../../../ui/FormStatus.tsx'
 import StatusLine from '../../../ui/StatusLine.tsx'
 import TextField from '../../../ui/TextField.tsx'
 import householdStyles from '../../household/Household.module.css'
@@ -119,7 +120,7 @@ export const EmailDialog = ({ account, layout, onSaved, onClose }: DialogProps) 
             />
           </div>
         ) : null}
-        {error && <StatusLine tone="error">{error}</StatusLine>}
+        {error && <FormStatus tone="error">{error}</FormStatus>}
         <DialogActions>
           <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button
@@ -233,7 +234,7 @@ export const PasswordDialog = ({ account, layout, onSaved, onClose }: DialogProp
           </div>
         ) : null}
         <NewPasswordFields next={next} onNext={setNext} confirm={confirm} onConfirm={setConfirm} />
-        {error && <StatusLine tone="error">{error}</StatusLine>}
+        {error && <FormStatus tone="error">{error}</FormStatus>}
         <DialogActions>
           <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button

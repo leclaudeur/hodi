@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { type SharePerson, findShareTarget } from '../../api.ts'
 import Button from '../../ui/Button.tsx'
 import ProfileAvatar from '../../ui/ProfileAvatar.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import TextField from '../../ui/TextField.tsx'
 import styles from './ShareToButton.module.css'
 
@@ -86,7 +86,7 @@ export const HandleAdder = ({ onFound }: { onFound: (person: SharePerson) => voi
       <Button type="submit" busy={busy} disabled={!typed}>
         {t('shareTo.add')}
       </Button>
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
     </form>
   )
 }

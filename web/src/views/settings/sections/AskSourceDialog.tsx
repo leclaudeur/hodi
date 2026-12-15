@@ -8,7 +8,7 @@ import { showSaved } from '../../../lib/toast.ts'
 import Button from '../../../ui/Button.tsx'
 import Dialog from '../../../ui/Dialog.tsx'
 import DialogActions from '../../../ui/DialogActions.tsx'
-import StatusLine from '../../../ui/StatusLine.tsx'
+import FormStatus from '../../../ui/FormStatus.tsx'
 import TextField from '../../../ui/TextField.tsx'
 import styles from './AskSourceDialog.module.css'
 import RichText from '../../../ui/RichText.tsx'
@@ -79,7 +79,7 @@ const AskSourceDialog = ({ open, onClose }: { open: boolean; onClose: () => void
           }}
           autoFocus={typesAtOnce()}
         />
-        {(error || full) && <StatusLine tone="error">{error ?? t('requests.errors.full')}</StatusLine>}
+        {(error || full) && <FormStatus tone="error">{error ?? t('requests.errors.full')}</FormStatus>}
         <DialogActions>
           <Button type="button" onClick={close}>
             {t('common.cancel')}

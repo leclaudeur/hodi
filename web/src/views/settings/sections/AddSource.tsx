@@ -14,6 +14,7 @@ import {
 import { readingLine } from '../../../lib/found-source.ts'
 import Button from '../../../ui/Button.tsx'
 import Chip from '../../../ui/Chip.tsx'
+import FormStatus from '../../../ui/FormStatus.tsx'
 import StatusLine from '../../../ui/StatusLine.tsx'
 import TextField from '../../../ui/TextField.tsx'
 import TopicCapsule from '../../../ui/TopicCapsule.tsx'
@@ -203,7 +204,7 @@ const AddSource = ({ topics, ...props }: AddSourceProps) => {
 
       {found?.status === 'ok' && <FoundSource found={found} topics={topics} state={state} />}
 
-      {state.error && <StatusLine tone="error">{state.error}</StatusLine>}
+      {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
     </div>
   )
 }

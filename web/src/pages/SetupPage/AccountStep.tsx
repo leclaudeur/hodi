@@ -2,7 +2,7 @@ import { ArrowRight, Mail } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import Button from '../../ui/Button.tsx'
 import NewPasswordFields from '../../ui/NewPasswordFields.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import TextField from '../../ui/TextField.tsx'
 import householdStyles from '../../views/household/Household.module.css'
 import { Actions, StepHeader } from '../SetupParts.tsx'
@@ -61,7 +61,7 @@ const AccountStep = (props: AccountStepProps) => {
         onPassword={props.onPassword}
         onConfirm={props.onConfirm}
       />
-      {props.error && <StatusLine tone="error">{props.error}</StatusLine>}
+      {props.error && <FormStatus tone="error">{props.error}</FormStatus>}
       <Actions onBack={props.onBack}>
         <Button type="submit" look="primary" busy={props.busy} disabled={!props.ready}>
           {t('common.continue')}

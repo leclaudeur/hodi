@@ -6,7 +6,7 @@ import { RequestError } from '../../api/http.ts'
 import Button from '../../ui/Button.tsx'
 import Dialog from '../../ui/Dialog.tsx'
 import DialogActions from '../../ui/DialogActions.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import NewPasswordFields from '../../ui/NewPasswordFields.tsx'
 import householdStyles from '../household/Household.module.css'
 import ProfileForm, { type ProfileDraft } from './ProfileForm.tsx'
@@ -98,7 +98,7 @@ const PasswordStep = ({ draft, onBack, onCreated }: PasswordStepProps) => {
   return (
     <form className={householdStyles.form} onSubmit={submit}>
       <NewPasswordFields password={password} confirm={again} onPassword={setPassword} onConfirm={setAgain} autoFocus />
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <DialogActions>
         <Button onClick={onBack}>{t('common.back')}</Button>
         <Button type="submit" look="primary" busy={busy} disabled={password === '' || password !== again}>

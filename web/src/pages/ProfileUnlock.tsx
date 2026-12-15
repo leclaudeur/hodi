@@ -10,6 +10,7 @@ import PasswordField from '../ui/PasswordField.tsx'
 import PinField from '../ui/PinField.tsx'
 import ProfileAvatar from '../ui/ProfileAvatar.tsx'
 import QuietLink from '../ui/QuietLink.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import StatusLine from '../ui/StatusLine.tsx'
 import type { Opening } from './ProfilePickerParts.tsx'
 import styles from './ProfilePicker.module.css'
@@ -89,7 +90,7 @@ const PasswordForm = ({ opening, profile }: { opening: Opening; profile: Profile
           {t('profiles.trustDevice')}
         </Checkbox>
       )}
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <div className={styles.unlockActions}>
         <BackButton opening={opening} />
         <Button type="submit" look="primary" busy={opening.opening !== null} disabled={!password}>
@@ -122,7 +123,7 @@ const CodeForm = ({ opening, profile, onForgot }: { opening: Opening; profile: P
         }}
         onComplete={full => void opening.open(profile.id, { code: full }).then(() => setCode(''))}
       />
-      {opening.error && <StatusLine tone="error">{opening.error}</StatusLine>}
+      {opening.error && <FormStatus tone="error">{opening.error}</FormStatus>}
       <QuietLink
         icon={LockKeyhole}
         onClick={() => {

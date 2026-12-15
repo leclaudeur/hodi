@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Button from '../ui/Button.tsx'
 import PasswordField from '../ui/PasswordField.tsx'
 import RichText from '../ui/RichText.tsx'
-import StatusLine from '../ui/StatusLine.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import TextField from '../ui/TextField.tsx'
 import householdStyles from '../views/household/Household.module.css'
 import { TWO_FACTOR_CODE_LENGTH } from '../views/account/TwoFactorSetup.tsx'
@@ -66,7 +66,7 @@ const SecondStep = ({ login, onBack }: { login: Login; onBack: () => void }) => 
       <div className={householdStyles.field}>
         <SecondField login={login} recovery={recovery} />
       </div>
-      {login.error && <StatusLine tone="error">{login.error}</StatusLine>}
+      {login.error && <FormStatus tone="error">{login.error}</FormStatus>}
       <Actions
         onBack={onBack}
         start={
@@ -110,7 +110,7 @@ const AddAccountPage = ({ onBack }: { onBack: () => void }) => {
               intro={<RichText i18nKey="profiles.addAccount.intro" />}
             />
             <Fields login={login} />
-            {login.error && <StatusLine tone="error">{login.error}</StatusLine>}
+            {login.error && <FormStatus tone="error">{login.error}</FormStatus>}
             <Actions onBack={onBack}>
               <Button type="submit" look="primary" busy={login.submitting}>
                 {t('profiles.addAccount.submit')}

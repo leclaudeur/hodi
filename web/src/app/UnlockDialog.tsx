@@ -12,7 +12,7 @@ import PinField from '../ui/PinField.tsx'
 import ProfileAvatar from '../ui/ProfileAvatar.tsx'
 import QuietLink from '../ui/QuietLink.tsx'
 import RichText from '../ui/RichText.tsx'
-import StatusLine from '../ui/StatusLine.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import styles from './ProfileSwitcher.module.css'
 
 // Opening a profile from the menu, with what it asks; the refusal stays in the dialog.
@@ -95,7 +95,7 @@ const PasswordForm = ({ profile, state, trustable }: PasswordFormProps) => {
           {t('profiles.trustDevice')}
         </Checkbox>
       )}
-      {state.error && <StatusLine tone="error">{state.error}</StatusLine>}
+      {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
     </form>
   )
 }
@@ -119,7 +119,7 @@ const CodeForm = ({ profile, state, onForgot }: { profile: Profile; state: Unloc
         }}
         onComplete={full => void state.unlock({ code: full }).then(opened => opened || setCode(''))}
       />
-      {state.error && <StatusLine tone="error">{state.error}</StatusLine>}
+      {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
       <QuietLink
         icon={LockKeyhole}
         onClick={() => {

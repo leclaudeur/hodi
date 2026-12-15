@@ -8,7 +8,7 @@ import Dialog from '../../ui/Dialog.tsx'
 import DialogActions from '../../ui/DialogActions.tsx'
 import PasswordField from '../../ui/PasswordField.tsx'
 import Segmented from '../../ui/Segmented.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import TextField from '../../ui/TextField.tsx'
 import householdStyles from '../household/Household.module.css'
 import serverStyles from './Server.module.css'
@@ -221,7 +221,7 @@ const MailDialog = ({
         {(part === 'all' || part === 'server') && <ServerFields form={form} />}
         {(part === 'all' || part === 'login') && <LoginFields form={form} mail={mail} />}
         {(part === 'all' || part === 'sender') && <SenderField form={form} />}
-        {form.error && <StatusLine tone="error">{form.error}</StatusLine>}
+        {form.error && <FormStatus tone="error">{form.error}</FormStatus>}
         <DialogActions>
           <Button type="button" onClick={onClose}>
             {t('common.cancel')}

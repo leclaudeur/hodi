@@ -6,6 +6,7 @@ import Button from '../../ui/Button.tsx'
 import Notice from '../../ui/Notice.tsx'
 import PinField from '../../ui/PinField.tsx'
 import RichText from '../../ui/RichText.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import StatusLine from '../../ui/StatusLine.tsx'
 import styles from './Welcome.module.css'
 
@@ -66,7 +67,7 @@ const CodeStep = (props: CodeStepProps) => {
         </div>
       )}
       {notice && !error && <StatusLine tone="info">{notice}</StatusLine>}
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <Button type="submit" look="primary" busy={busy} disabled={codeRequired && code.length !== SETUP_CODE_LENGTH}>
         {t('setup.start.button')}
         <ArrowRight size={16} aria-hidden="true" />

@@ -9,7 +9,7 @@ import Dialog from './Dialog.tsx'
 import DialogActions from './DialogActions.tsx'
 import PasswordField from './PasswordField.tsx'
 import PinField from './PinField.tsx'
-import StatusLine from './StatusLine.tsx'
+import FormStatus from './FormStatus.tsx'
 import { rich } from './rich.tsx'
 
 // The question asked by askToConfirm, once for the app. Escape, the cross, "Annuler" or a click outside say no.
@@ -130,7 +130,7 @@ const Question = ({ confirmation }: { confirmation: Confirmation }) => {
           }}
         />
       )}
-      {error && <StatusLine tone="error">{t(`confirm.proof.${error}`)}</StatusLine>}
+      {error && <FormStatus tone="error">{t(`confirm.proof.${error}`)}</FormStatus>}
       <DialogActions>
         <Button type="button" onClick={cancelConfirmation}>
           {t('common.cancel')}

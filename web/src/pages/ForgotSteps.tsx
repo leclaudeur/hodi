@@ -10,7 +10,7 @@ import NewPasswordFields from '../ui/NewPasswordFields.tsx'
 import Notice from '../ui/Notice.tsx'
 import PinField from '../ui/PinField.tsx'
 import RichText from '../ui/RichText.tsx'
-import StatusLine from '../ui/StatusLine.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import TextField from '../ui/TextField.tsx'
 import householdStyles from '../views/household/Household.module.css'
 import { Actions, StepHeader } from './SetupParts.tsx'
@@ -58,7 +58,7 @@ export const AskForm = ({ byMail, email, setEmail, error, busy, onAsk, onHaveCod
           value={email}
           onChange={event => setEmail(event.target.value)}
         />
-        {error && <StatusLine tone="error">{error}</StatusLine>}
+        {error && <FormStatus tone="error">{error}</FormStatus>}
       </div>
       <Actions onBack={onBack} start={<Button onClick={onHaveCode}>{t('forgot.haveCode')}</Button>}>
         <Button type="submit" look="primary" icon={phone ? undefined : Send} busy={busy} disabled={!valid}>
@@ -112,7 +112,7 @@ export const CodeForm = (props: CodeFormProps) => {
         align="start"
         autoFocus
       />
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <Actions
         onBack={resend ? undefined : onBack}
         start={
@@ -166,7 +166,7 @@ export const NewPasswordForm = (props: NewPasswordFormProps) => {
         onConfirm={props.setConfirm}
         autoFocus
       />
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <Actions start={<Button onClick={props.onBack}>{t('common.cancel')}</Button>}>
         <Button type="submit" look="primary" icon={KeyRound} busy={busy} disabled={!ready}>
           {t('forgot.save')}

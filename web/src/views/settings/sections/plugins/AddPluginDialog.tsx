@@ -9,7 +9,7 @@ import Chip from '../../../../ui/Chip.tsx'
 import Dialog from '../../../../ui/Dialog.tsx'
 import DialogActions from '../../../../ui/DialogActions.tsx'
 import RichText from '../../../../ui/RichText.tsx'
-import StatusLine from '../../../../ui/StatusLine.tsx'
+import FormStatus from '../../../../ui/FormStatus.tsx'
 import SettingRow from '../../SettingRow.tsx'
 import styles from '../../Settings.module.css'
 import PluginPermissions from './PluginPermissions.tsx'
@@ -208,7 +208,7 @@ const DropZone = ({ state, onPick }: { state: AddPlugin; onPick: () => void }) =
         <span className={own.dropLabel}>{t(dropLabel(busy, over))}</span>
         <span className={own.dropHint}>{t('plugins.add.dropHint')}</span>
       </button>
-      {state.error && <StatusLine tone="error">{state.error}</StatusLine>}
+      {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
     </>
   )
 }
@@ -221,7 +221,7 @@ const StagedPackage = ({ staged, state }: { staged: StagedPlugin; state: AddPlug
     <>
       <StagedAbout staged={staged} blocked={blocked} />
       <PluginPermissions permissions={staged.permissions} feeds={staged.feeds ?? []} />
-      {state.error && <StatusLine tone="error">{state.error}</StatusLine>}
+      {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
       <DialogActions>
         <Button onClick={state.close} disabled={state.busy}>
           {t('common.cancel')}

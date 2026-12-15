@@ -10,7 +10,7 @@ import DialogActions from '../../ui/DialogActions.tsx'
 import PasswordField from '../../ui/PasswordField.tsx'
 import PinField from '../../ui/PinField.tsx'
 import RichText from '../../ui/RichText.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import householdStyles from '../household/Household.module.css'
 import { whenOf } from './backup-time.ts'
 
@@ -135,7 +135,7 @@ const BackupPasswordDialog = ({
             }}
           />
         )}
-        {error && <StatusLine tone="error">{error}</StatusLine>}
+        {error && <FormStatus tone="error">{error}</FormStatus>}
         <DialogActions>
           <Button type="button" onClick={onClose}>
             {t('common.cancel')}

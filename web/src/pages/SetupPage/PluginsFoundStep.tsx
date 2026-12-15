@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import type { SetupPlugin } from '../../api.ts'
 import Button from '../../ui/Button.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import Toggle from '../../ui/Toggle.tsx'
 import SettingRow from '../../views/settings/SettingRow.tsx'
 import settingsStyles from '../../views/settings/Settings.module.css'
@@ -51,7 +51,7 @@ const PluginsFoundStep = ({ plugins, on, busy, error, onChange, onContinue }: Pl
           </SettingRow>
         ))}
       </ul>
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <Actions>
         <Button look="primary" busy={busy} onClick={onContinue}>
           {t('common.continue')}
