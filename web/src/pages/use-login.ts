@@ -45,7 +45,10 @@ export const useLogin = (onLoggedIn: () => void) => {
   const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<ReactNode>(null)
+  // Kept as the server said it and put in words as shown: the language switched after it, the text follows.
+  const [refusal, setRefusal] = useState<Refused | 'unreachable' | null>(null)
+  const error: ReactNode = refusal === 'unreachable' ? t('common.unreachable') : refusal && refusalOf(refusal, t)
+  const setError = (next: null) => setRefusal(next)
   const [submitting, setSubmitting] = useState(false)
   const [secondStep, setSecondStep] = useState<'app' | 'recovery' | null>(null)
   const [code, setCode] = useState('')
@@ -61,9 +64,9 @@ export const useLogin = (onLoggedIn: () => void) => {
         return
       }
       if (result.reason === 'two_factor') setSecondStep('app')
-      else setError(refusalOf(result, t))
+      else setRefusal(result)
     } catch {
-      setError(t('common.unreachable'))
+      setRefusal('unreachable')
     } finally {
       setSubmitting(false)
     }
