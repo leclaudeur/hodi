@@ -7,13 +7,17 @@
   line-height: 1.5;
 }
 
-/* As tall as the first line, so the icon sits on the middle of its capitals, whatever the text's size: the font's
-   metrics put capitals in the middle of the line. */
+/* As tall as the first line, its icon on the line's middle, then raised to the middle of the capitals and digits:
+   Geist's ascent is taller than its descent, so they sit a little above the line's middle. In em, at any size. */
 .mark {
   display: flex;
   flex-shrink: 0;
   height: 1lh;
   align-items: center;
+}
+
+.mark > svg {
+  translate: 0 -0.055em;
 }
 
 .info {
