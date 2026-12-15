@@ -19,11 +19,14 @@ describe('preferences body', () => {
       { mutedWords: [''] },
       { mutedWords: null },
       { hideRead: 'yes' },
-      { accent: 'noir' },
       [],
       null
     ]) {
       assert.equal(parsePreferences(body), null, JSON.stringify(body))
     }
+  })
+
+  it('drops the accent an older device still sends: the profile’s colour is the accent now', () => {
+    assert.deepEqual(parsePreferences({ accent: 'noir', hideRead: true }), { hideRead: true })
   })
 })

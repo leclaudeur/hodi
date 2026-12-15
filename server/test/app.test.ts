@@ -608,15 +608,17 @@ describe('reader state', () => {
       read: string[]
     }
     assert.equal(state.revision, revision)
-    assert.deepEqual(state.preferences, { theme: 'powder', accent: 'bleu', mutedWords: ['foot'] })
+    assert.deepEqual(state.preferences, { theme: 'powder', mutedWords: ['foot'] })
     assert.equal(state.saved[0]?.item.title, 'Sommet')
     assert.deepEqual(state.read, [ID])
 
     // Nothing changed since: nothing to send.
     assert.equal((await call('GET', `/?since=${revision}`)).status, 204)
 
-    // A device from before the topics' ids were English still sends its accent by the old name.
+    // A device from before the profile's colour became the accent still sends one: taken, and not kept.
     assert.equal((await call('PUT', '/preferences', { preferences: { accent: 'monde' } })).status, 200)
+    const withoutAccent = (await (await call('GET', '/')).json()) as { preferences: Record<string, unknown> }
+    assert.equal('accent' in withoutAccent.preferences, false)
 
     // A device from before every id was English sends Poudré by its old name: it is kept under the new one.
     assert.equal((await call('PUT', '/preferences', { preferences: { theme: 'poudre' } })).status, 200)
@@ -695,9 +697,6 @@ describe('reader state', () => {
 
   it('rejects malformed state', async () => {
     assert.equal((await call('PUT', '/preferences', { preferences: { theme: 'pink' } })).status, 400)
-    assert.equal((await call('PUT', '/preferences', { preferences: { accent: 'fuchsia' } })).status, 400)
-    // The accent colours are the profile colours.
-    assert.equal((await call('PUT', '/preferences', { preferences: { accent: 'sport' } })).status, 200)
     assert.equal((await call('PUT', `/saved/${ID}`, { item: { id: 'other-id-1234567' } })).status, 400)
     assert.equal((await call('POST', '/read', { ids: ['../etc'] })).status, 400)
   })

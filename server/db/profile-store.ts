@@ -37,7 +37,6 @@ const OLD_PROFILE_COLORS: Record<string, ProfileColor> = {
   ia: 'ai',
   musique: 'music'
 }
-export const OLD_PROFILE_COLOR_NAMES = Object.keys(OLD_PROFILE_COLORS)
 
 // A profile colour, from its name or its name before; null for anything else.
 export const profileColorOf = (value: unknown): ProfileColor | null =>

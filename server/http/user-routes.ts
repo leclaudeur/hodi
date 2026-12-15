@@ -1,7 +1,6 @@
 import express from 'express'
 import { z } from 'zod'
 import { LANGUAGES } from '../../shared/i18n.ts'
-import { OLD_PROFILE_COLOR_NAMES, PROFILE_COLORS } from '../db/profile-store.ts'
 import {
   READING_KINDS,
   type Reading,
@@ -24,20 +23,6 @@ const MAX_IMPORT_READINGS = CONFIG.myData.importReadings
 const MAX_ARTICLE_HTML = CONFIG.myData.importArticleSize
 // Poudré was named poudre before every id was English: devices that have not updated yet still send it.
 const THEMES = ['system', 'light', 'dark', 'powder', 'poudre'] as const
-// The accent colour: the theme's own, or one of the profile colours. The names before them (and before the topics'
-// ids were English) are still taken, from devices that have not updated yet.
-const ACCENTS = [
-  'auto',
-  ...PROFILE_COLORS,
-  ...OLD_PROFILE_COLOR_NAMES,
-  'rose',
-  'corail',
-  'ocre',
-  'vert',
-  'turquoise',
-  'bleu',
-  'lavande'
-] as [string, ...string[]]
 const TEXT_SIZES = 5
 
 // Body size per route: an import brings a whole device's state, the rest is small.
@@ -74,7 +59,6 @@ const preferencesSchema = z.object({
     .enum(THEMES)
     .transform(theme => (theme === 'poudre' ? 'powder' : theme))
     .optional(),
-  accent: z.enum(ACCENTS).optional(),
   // "Partages": on unless turned off; the profiles whose shares are not wanted, by id.
   sharing: z.boolean().optional(),
   mutedSharers: z.array(z.int().positive()).max(MAX_LIST).optional(),
