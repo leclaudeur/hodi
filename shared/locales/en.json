@@ -2550,7 +2550,7 @@
     },
     "login": {
       "title": "Your app’s code",
-      "intro": "Open your authenticator app and type Hodi’s 6-digit code.",
+      "intro": "Open the authenticator app on the phone and type the 6-digit code it shows for Hodi.",
       "code": "Code",
       "recovery": "Use a recovery code",
       "recoveryLabel": "Recovery code",

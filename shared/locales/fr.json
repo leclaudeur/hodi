@@ -2550,7 +2550,7 @@
     },
     "login": {
       "title": "Code de l’app",
-      "intro": "Ouvre l’app d’authentification et tape le code à 6 chiffres de Hodi.",
+      "intro": "Ouvre l’app d’authentification sur le téléphone et tape le code à 6 chiffres qu’elle affiche pour Hodi.",
       "code": "Code",
       "recovery": "Utiliser un code de secours",
       "recoveryLabel": "Code de secours",
