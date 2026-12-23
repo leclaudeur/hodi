@@ -9,7 +9,7 @@
     "retry": "Try again",
     "none": "None",
     "tryAgainSoon": "Try again in a moment.",
-    "tooManyAttempts": "Too many attempts. Try again in {{minutes}} min.",
+    "tooManyAttempts": "Too many attempts. Try again in {{minutes}} min.",
     "unreachable": "Hodi can’t be reached right now.",
     "help": "Help: {{title}}",
     "licence": "Free software (AGPL-3.0)",
@@ -52,8 +52,8 @@
       "intro": "The 8 characters the server’s admin gave you, or the link that came with them.",
       "label": "Code",
       "helpTitle": "Where does this code come from?",
-      "help": "The server’s admin makes it in <i>Server › Accounts</i>, to invite someone or for a forgotten password. It works once, for 24 hours.",
-      "wrong": "This code doesn’t work: it may have been used already, or its 24 hours are over. Ask for a new one."
+      "help": "The server’s admin makes it in <i>Server › Accounts</i>, to invite someone or for a forgotten password. It works once, for 24 hours.",
+      "wrong": "This code doesn’t work: it may have been used already, or its 24 hours are over. Ask for a new one."
     },
     "invite": {
       "title": "Welcome to Hodi",
@@ -131,13 +131,13 @@
       "sport": "Orange",
       "music": "Violet"
     },
-    "photoTooBig": "This photo is over 20 MB. Pick a lighter one.",
+    "photoTooBig": "This photo is over 20 MB. Pick a lighter one.",
     "photoUnreadable": "This image can’t be read. Try another photo.",
     "saveFailed": "The profile couldn’t be saved. Try again in a moment.",
     "changePhoto": "Change the photo",
     "addPhoto": "Add a photo",
     "photoFormats": "JPEG, PNG or WebP",
-    "photoMax": "20 MB max",
+    "photoMax": "20 MB max",
     "editPhoto": "Edit",
     "removePhoto": "Remove",
     "name": "Name",
@@ -180,11 +180,11 @@
     "connect": "Connect a device",
     "handle": "Username",
     "handleFree": "@{{handle}} is free.",
-    "handleFreeOnce": "@{{handle}} is free. Once saved, it stays for 30 days.",
+    "handleFreeOnce": "@{{handle}} is free. Once saved, it stays for 30 days.",
     "handleTaken": "@{{handle}} is taken. Try @{{other}}.",
     "handleRules": "3 to 20 letters, digits, dots or _",
     "handleLocked": "You can change it on {{date}}.",
-    "handleEvery": "You can change it once every 30 days."
+    "handleEvery": "You can change it once every 30 days."
   },
   "setup": {
     "step": "Step {{step}} of {{total}}",
@@ -206,7 +206,7 @@
       "title": "Account",
       "intro": "It’s yours alone: everyone you invite will have their own. You become this server’s admin.",
       "helpTitle": "E-mail and password",
-      "help": "You sign in with them on each of your devices, which remember them for 90 days. 8 characters minimum: the longer the password is and the more it mixes capitals, digits and symbols, the stronger it is.",
+      "help": "You sign in with them on each of your devices, which remember them for 90 days. 8 characters minimum: the longer the password is and the more it mixes capitals, digits and symbols, the stronger it is.",
       "email": "E-mail",
       "emailPlaceholder": "E.g. you@example.com",
       "password": "Password",
@@ -303,7 +303,7 @@
       "connectIntro": "With this code, {{name}} signs in to their profile with their own account. On their device, {{name}} opens Hodi, chooses <i>I have a code</i> on the sign-in page, types these 8 characters, then chooses an e-mail and password. <b>The profile becomes theirs</b>, with all its reading.",
       "label": "Code",
       "qr": "QR code of the invitation link",
-      "scan": "Or scan this QR with the phone’s camera: Hodi opens with the code filled in. Valid for 24 h, once.",
+      "scan": "Or scan this QR with the phone’s camera: Hodi opens with the code filled in. Valid for 24 h, once.",
       "copy": "Copy the link",
       "copied": "Link copied",
       "copiedButton": "Copied",
@@ -357,7 +357,7 @@
     "edit": "Edit",
     "perDay": "{{time}} a day",
     "noLimit": "Unlimited time",
-    "hm": "{{h}} h {{m}}",
+    "hm": "{{h}} h {{m}}",
     "range": "{{start}} – {{end}}",
     "notFound": "This profile no longer exists.",
     "loadFailed": "Its settings could not be loaded. Try again in a moment.",
@@ -618,7 +618,7 @@
   "notFound": {
     "title": "This page doesn’t exist",
     "text_one": "The link may be broken, or the article left the feed after {{count}} day.",
-    "text_other": "The link may be broken, or the article left the feed after {{count}} days.",
+    "text_other": "The link may be broken, or the article left the feed after {{count}} days.",
     "error": "ERROR 404"
   },
   "time": {
@@ -640,7 +640,7 @@
     "episode_one": "{{count}} episode",
     "episode_other": "{{count}} episodes",
     "day_one": "{{count}} day",
-    "day_other": "{{count}} days",
+    "day_other": "{{count}} days",
     "item_one": "{{count}} item",
     "item_other": "{{count}} items",
     "source_one": "{{count}} source",
@@ -711,8 +711,8 @@
   },
   "resume": {
     "title": "Pick up",
-    "left_one": "{{count}} min left",
-    "left_other": "{{count}} min left",
+    "left_one": "{{count}} min left",
+    "left_other": "{{count}} min left",
     "remove": "Remove from Pick up"
   },
   "saved": {
@@ -730,7 +730,7 @@
     "cleared": "History cleared",
     "clear": "Clear history",
     "loadFailed": "Couldn’t load the history",
-    "empty": "Nothing read or seen in 7 days",
+    "empty": "Nothing read or seen in 7 days",
     "emptyText": "What you read and watch lands here.",
     "noMatch": "Nothing read or watched matches.",
     "search": "Search your history"
@@ -748,10 +748,10 @@
     "shares": {
       "title": "Shared",
       "desktop": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: <i>Hide</i> removes it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: <i>Hide</i> removes it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ],
       "phone": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: swipe it left to remove it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: swipe it left to remove it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ]
     },
     "videos": {
@@ -878,7 +878,7 @@
     "loadPreviousWeek": "Load the previous week",
     "gone": "This video is gone",
     "goneText_one": "It’s older than {{count}} day, or its channel is no longer one of your sources.",
-    "goneText_other": "It’s older than {{count}} days, or its channel is no longer one of your sources.",
+    "goneText_other": "It’s older than {{count}} days, or its channel is no longer one of your sources.",
     "openYouTube": "Open on YouTube",
     "openSite": "Open the site",
     "backToList": "Back to the list",
@@ -966,7 +966,7 @@
     "nothing": "None {{period}}.",
     "period": {
       "week": "this week",
-      "month": "in 30 days",
+      "month": "in 30 days",
       "label": "Period"
     },
     "split": {
@@ -1108,7 +1108,7 @@
     "newGrade": "New rank",
     "newBadge": "New badge",
     "levelN": "Level {{level}}",
-    "gradeText": "You're now <b>{{name}}</b>. Next up, <b>{{next}}</b>, in {{points}} pts.",
+    "gradeText": "You're now <b>{{name}}</b>. Next up, <b>{{next}}</b>, in {{points}} pts.",
     "gradeTop": "You reach <b>{{name}}</b>, the top rank.",
     "next": "Next",
     "great": "Great!",
@@ -1148,7 +1148,7 @@
       "general": "General"
     },
     "hints": {
-      "history": "Read and watched, 7 days",
+      "history": "Read and watched, 7 days",
       "themes": "Order, visibility",
       "sources": "Feed status",
       "failing": "{{count}} failing",
@@ -1156,8 +1156,8 @@
       "stats": "Reading and videos",
       "on": "On",
       "off": "Off",
-      "callsUsed_one": "{{count}} call in 24 hours",
-      "callsUsed_other": "{{count}} calls in 24 hours",
+      "callsUsed_one": "{{count}} call in 24 hours",
+      "callsUsed_other": "{{count}} calls in 24 hours",
       "aiOff": "Off",
       "ai": "Today’s calls",
       "onPlural": "On",
@@ -1211,7 +1211,7 @@
       "history": "History"
     },
     "followed": {
-      "intro": "A word or a phrase. Articles and videos about it get a star and go to <i>Followed</i>. With its alert, a subject sends you a notification when a new article mentions it, at most one every 3 hours.",
+      "intro": "A word or a phrase. Articles and videos about it get a star and go to <i>Followed</i>. With its alert, a subject sends you a notification when a new article mentions it, at most one every 3 hours.",
       "placeholder": "Add a subject, e.g. “Silksong”",
       "field": "Subject to add",
       "add": "Follow",
@@ -1250,14 +1250,14 @@
     },
     "account": {
       "browser": "Browser",
-      "sessionHint": "Signed in for 90 days, then the password is asked again",
+      "sessionHint": "Signed in for 90 days, then the password is asked again",
       "thisDevice": "This device",
       "offline": "Offline",
       "offlineReading": "Offline reading",
       "ready_one": "{{count}} here",
       "ready_other": "{{count}} here",
       "offlineHint": "The text of the feed’s unread articles, kept while the app is open",
-      "deviceIntro": "What this device keeps of Hodi, and for how long. Your sign-in lasts 90 days, then the password is asked again. The text of articles not read yet is kept here, to read them offline.",
+      "deviceIntro": "What this device keeps of Hodi, and for how long. Your sign-in lasts 90 days, then the password is asked again. The text of articles not read yet is kept here, to read them offline.",
       "timeZone": "Time zone",
       "timeZoneValue": "{{zone}} · {{offset}}",
       "regionFailed": "The time zone could not be saved. Try again in a moment.",
@@ -1296,7 +1296,7 @@
       "choosePasswordIntro": "You will be able to sign in with your e-mail and this password, besides your other way.",
       "signInAgain": "To confirm it is you, sign in again just before (less than 5 minutes ago), then come back here.",
       "noWayIn": "To confirm it is you, you must have signed in less than 5 minutes ago, but your way to sign in is gone. Use <i>Forgot password</i> or ask the server’s admin for a code.",
-      "sessionHintNoPassword": "Signed in for 90 days, then you sign in again",
+      "sessionHintNoPassword": "Signed in for 90 days, then you sign in again",
       "moreDevices_one": "See the other one",
       "moreDevices_other": "See the {{count}} others",
       "private": "Private profile",
@@ -1361,7 +1361,7 @@
       "testAction": "Test",
       "triggers": "What sends a notification",
       "noSubject": "You follow no subject yet.",
-      "subjects": "A new article on a subject with an alert: {{alerts}} of {{total}}. One per subject every 3 hours, 12 a day at most.",
+      "subjects": "A new article on a subject with an alert: {{alerts}} of {{total}}. One per subject every 3 hours, 12 a day at most.",
       "shares": "Shared articles",
       "sharesHint": "When someone sends you an article or video with <i>For…</i>.",
       "reactions": "Reactions to your shares",
@@ -1380,7 +1380,7 @@
     },
     "data": {
       "kb": "{{value}} kB",
-      "mb": "{{value}} MB",
+      "mb": "{{value}} MB",
       "clearedFreed": "Texts cleared ({{size}} freed)",
       "cleared": "Cleared",
       "server": "Server",
@@ -1391,7 +1391,7 @@
       "texts": "Article text",
       "textsHint": "Kept to read again outside the feeds; after that, title and link remain",
       "days_one": "{{count}} day",
-      "days_other": "{{count}} days",
+      "days_other": "{{count}} days",
       "kept": "Kept texts",
       "keptHint": "Except Saved ones; an article opened again is re-read from its site",
       "clearTitle": "Clear the texts?",
@@ -1596,11 +1596,11 @@
     "off": "AI not on",
     "offAdmin": "Add an API key for summaries, questions and the Daily summary.",
     "addKey": "Add a key",
-    "yours": "Calls · 24 hours",
+    "yours": "Calls · 24 hours",
     "plugins": {
       "title": "Plugins",
-      "calls_one": "{{count}} call in 24 hours",
-      "calls_other": "{{count}} calls in 24 hours",
+      "calls_one": "{{count}} call in 24 hours",
+      "calls_other": "{{count}} calls in 24 hours",
       "toggle": "AI for {{name}}",
       "failed": "The change wasn’t saved. Try again in a moment."
     },
@@ -1623,8 +1623,8 @@
   "hourCycle": {
     "label": "Time format",
     "hint": "Settings, notifications, times",
-    "option24": "24 h",
-    "option12": "12 h",
+    "option24": "24 h",
+    "option12": "12 h",
     "example24": "21:00",
     "example12": "9:00 PM"
   },
@@ -1752,7 +1752,7 @@
     "window": "The hours when the app opens. Outside them it stays shut and says <b>when it reopens</b>.",
     "quiet": "During these hours <b>no notification</b> reaches their devices. The app stays open.",
     "explain": "Each time <b>{{name}}</b> asks the AI to explain an article or a word. Counted on <b>their account’s credits</b>.",
-    "week": "Their screen time and reading over the last 7 days, <b>never the titles</b>.",
+    "week": "Their screen time and reading over the last 7 days, <b>never the titles</b>.",
     "topics": "Pick the themes shown in their feed. A theme turned off leaves <b>with its sources</b>, nothing is deleted: turn it back on any time.",
     "sources": "The kids’ catalogue, by theme. Base sources start on: keep the ones that suit them. <b>Only sources that are on</b> reach their feed.",
     "shareTo": "Pick one or more people. The article lands in their <i>Shares</i>, with your note if you write one.",
@@ -1785,7 +1785,7 @@
     "loadFailed": "The plugin list could not be loaded.",
     "confirmRemove": {
       "title": "Remove this plugin?",
-      "message": "Hodi restarts to remove <b>{{name}}</b>. <b>Its settings and data stay for 30 days</b>, in case you reinstall it.",
+      "message": "Hodi restarts to remove <b>{{name}}</b>. <b>Its settings and data stay for 30 days</b>, in case you reinstall it.",
       "button": "Remove"
     },
     "confirmRemoveAll": {
@@ -1810,7 +1810,7 @@
       "install": "Allow and install",
       "installAnyway": "Install anyway",
       "errors": {
-        "too_big": "This file is too big (50 MB at most).",
+        "too_big": "This file is too big (50 MB at most).",
         "not_a_package": "This file is not a Hodi plugin.",
         "invalid_manifest": "This plugin is badly described and cannot be installed.",
         "outdated_api": "This plugin was made for an older version of Hodi: install its new version.",
@@ -1822,7 +1822,7 @@
       "forAllHint": "Every profile can use it",
       "forAdminHint": "Other profiles don’t see it",
       "dropHere": "Drop the file here",
-      "dropHint": ".hodi-plugin · 50 MB max",
+      "dropHint": ".hodi-plugin · 50 MB max",
       "update": "Update",
       "fromFile": "Install from a file"
     },
@@ -2000,9 +2000,9 @@
       "byDay": "{{metric}}, day by day",
       "legend": {
         "days_one": "This day",
-        "days_other": "These {{count}} days",
+        "days_other": "These {{count}} days",
         "daysBefore_one": "The day before",
-        "daysBefore_other": "The {{count}} days before",
+        "daysBefore_other": "The {{count}} days before",
         "year": "These 12 months",
         "yearBefore": "The 12 months before",
         "all": "Since the start"
@@ -2051,7 +2051,7 @@
         "previous": "Previous month",
         "next": "Next month",
         "apply": "Apply",
-        "clear": "Back to 7 days"
+        "clear": "Back to 7 days"
       },
       "pluginFailed": "This plugin could not be shown."
     },
@@ -2137,7 +2137,7 @@
       "saved": "Setting saved",
       "failed": "The setting could not be saved.",
       "loadFailed": "The settings could not be loaded.",
-      "bounds": "From {{min}} to {{max}} days, {{byDefault}} by default.",
+      "bounds": "From {{min}} to {{max}} days, {{byDefault}} by default.",
       "articleDays": {
         "label": "Articles",
         "title": "How long articles stay",
@@ -2199,7 +2199,7 @@
       "restore": "Restore",
       "restoreLabel": "Restore the copy of {{date}}",
       "restoreTitle": "Restore the copy",
-      "restoreIntro": "The whole server goes back to <b>{{date}} at {{time}}</b>: accounts, profiles, reading, the plugins’ data. What changed since is lost, but Hodi first keeps a copy of how things are now. What was deleted since stays deleted: an account, a profile. A plugin removed since does not come back: its data stays 30 days, time to install it again. Then Hodi restarts, and people sign in again if needed.",
+      "restoreIntro": "The whole server goes back to <b>{{date}} at {{time}}</b>: accounts, profiles, reading, the plugins’ data. What changed since is lost, but Hodi first keeps a copy of how things are now. What was deleted since stays deleted: an account, a profile. A plugin removed since does not come back: its data stays 30 days, time to install it again. Then Hodi restarts, and people sign in again if needed.",
       "restoreFailed": "The copy could not be restored.",
       "restoring": "Restoring the copy of {{date}} at {{time}}"
     },
@@ -2287,11 +2287,11 @@
       }
     },
     "inbox": {
-      "intro": "What the server asks you to do. A request dealt with moves to <i>Handled</i>, where it stays 7 days.",
+      "intro": "What the server asks you to do. A request dealt with moves to <i>Handled</i>, where it stays 7 days.",
       "emptyTitle": "Nothing yet",
       "emptyHint": "What the server asks you to do lands here.",
       "handledEmptyTitle": "Nothing handled",
-      "handledEmptyHint": "A request dealt with stays here 7 days.",
+      "handledEmptyHint": "A request dealt with stays here 7 days.",
       "choose": "Choose how you’re told",
       "meta_one": "{{count}} to handle",
       "meta_other": "{{count}} to handle",
@@ -2324,7 +2324,7 @@
         "childHint": "Parents may give it to a child",
         "refuse": "Refuse",
         "refuseTitle": "Refuse {{name}}?",
-        "refuseText": "<b>{{name}}</b> doesn’t join the server’s catalogue. It can be asked for again in 30 days.",
+        "refuseText": "<b>{{name}}</b> doesn’t join the server’s catalogue. It can be asked for again in 30 days.",
         "accept": "Accept",
         "accepted": "{{name}} accepted into the catalogue",
         "refused": "{{name}} refused",
@@ -2445,7 +2445,7 @@
     "invite": {
       "subject": "{{name}} invites you to Hodi",
       "title": "Your invitation to Hodi",
-      "text": "{{name}} invites you to Hodi. With this code you make your own account. It works for 24 hours, once.",
+      "text": "{{name}} invites you to Hodi. With this code you make your own account. It works for 24 hours, once.",
       "code": "Your code: {{code}}",
       "button": "Create my account",
       "note": "If you don’t know this person, ignore this e-mail: without the code, nothing happens."
@@ -2490,8 +2490,8 @@
     "enter": "Enter Hodi",
     "askIntro": "This server sends no e-mail: its admin makes you an 8-character code. Enter your account’s e-mail and ask for it: the admin is told and passes the code on to you.",
     "ask": "Ask for it",
-    "askedIntro": "The server’s admin got your request. Once they pass you the code, enter it here. It works for 24 hours, and once.",
-    "askedIntroTyped": "The 8 characters the server’s admin passed you. The code works for 24 hours, and once."
+    "askedIntro": "The server’s admin got your request. Once they pass you the code, enter it here. It works for 24 hours, and once.",
+    "askedIntroTyped": "The 8 characters the server’s admin passed you. The code works for 24 hours, and once."
   },
   "twoFactor": {
     "failed": "Two-step verification couldn’t start. Try again in a moment.",
@@ -2594,7 +2594,7 @@
       "sign-in": "How you sign in, and the devices where the account is open.",
       "region": "The time zone says when a day starts: the statistics', the <i>Daily summary</i>'s and the badges'.",
       "data": "A copy of everything Hodi keeps about the account, or deleting it.",
-      "ai": "Each purple button is a call to the AI, paid with this account's API key: nothing goes without a click. Calls count over a rolling 24 hours, with no cap: the key is yours.",
+      "ai": "Each purple button is a call to the AI, paid with this account's API key: nothing goes without a click. Calls count over a rolling 24 hours, with no cap: the key is yours.",
       "children": "The teens’ and children’s accounts you run: each signs in with their username and the password you choose.",
       "display": "The theme and the size of the articles’ text. These settings follow you on every device. Hiding what you’ve read keeps the feed short: all of it stays in search, the stats and <i>History</i>."
     }

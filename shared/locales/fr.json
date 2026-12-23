@@ -9,7 +9,7 @@
     "retry": "Réessayer",
     "none": "Aucun",
     "tryAgainSoon": "Réessaie dans un instant.",
-    "tooManyAttempts": "Trop de tentatives. Réessaie dans {{minutes}} min.",
+    "tooManyAttempts": "Trop de tentatives. Réessaie dans {{minutes}} min.",
     "unreachable": "Impossible de joindre Hodi pour le moment.",
     "help": "Aide : {{title}}",
     "licence": "Logiciel libre (AGPL-3.0)",
@@ -52,8 +52,8 @@
       "intro": "Les 8 caractères que l’admin du serveur t’a donnés, ou le lien qui va avec.",
       "label": "Code",
       "helpTitle": "D’où vient ce code ?",
-      "help": "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24 h.",
-      "wrong": "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24 h sont passées. Demandes-en un nouveau."
+      "help": "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24 h.",
+      "wrong": "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24 h sont passées. Demandes-en un nouveau."
     },
     "invite": {
       "title": "Bienvenue sur Hodi",
@@ -131,13 +131,13 @@
       "sport": "Orange",
       "music": "Violet"
     },
-    "photoTooBig": "Cette photo dépasse 20 Mo. Choisis-en une plus légère.",
+    "photoTooBig": "Cette photo dépasse 20 Mo. Choisis-en une plus légère.",
     "photoUnreadable": "Cette image ne peut pas être lue. Essaie une autre photo.",
     "saveFailed": "Le profil n’a pas pu être enregistré. Réessaie dans un instant.",
     "changePhoto": "Changer la photo",
     "addPhoto": "Ajouter une photo",
     "photoFormats": "JPEG, PNG ou WebP",
-    "photoMax": "20 Mo max",
+    "photoMax": "20 Mo max",
     "editPhoto": "Modifier",
     "removePhoto": "Retirer",
     "name": "Prénom",
@@ -303,7 +303,7 @@
       "connectIntro": "Avec ce code, {{name}} se connecte à son profil avec son propre compte. Sur son appareil, {{name}} ouvre Hodi, choisit <i>J’ai un code</i> sur la page Connexion et tape ces 8 caractères, puis choisit son e-mail et son mot de passe. <b>Le profil devient le sien</b>, avec toutes ses lectures.",
       "label": "Code",
       "qr": "QR du lien d’invitation",
-      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
+      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
       "copy": "Copier le lien",
       "copied": "Lien copié",
       "copiedButton": "Copié",
@@ -357,7 +357,7 @@
     "edit": "Modifier",
     "perDay": "{{time}} par jour",
     "noLimit": "Temps illimité",
-    "hm": "{{h}} h {{m}}",
+    "hm": "{{h}} h {{m}}",
     "range": "{{start}} – {{end}}",
     "notFound": "Ce profil n’existe plus.",
     "loadFailed": "Ses réglages n’ont pas pu être chargés. Réessaie dans un instant.",
@@ -711,8 +711,8 @@
   },
   "resume": {
     "title": "Reprendre",
-    "left_one": "Il reste {{count}} min",
-    "left_other": "Il reste {{count}} min",
+    "left_one": "Il reste {{count}} min",
+    "left_other": "Il reste {{count}} min",
     "remove": "Retirer de Reprendre"
   },
   "saved": {
@@ -1045,14 +1045,14 @@
     "stars_one": "{{count}} étoile sur 3",
     "badges": {
       "early-bird": {
-        "rule": "Lu avant 7 h",
-        "text": "Les articles que tu lis avant 7 h du matin.",
+        "rule": "Lu avant 7 h",
+        "text": "Les articles que tu lis avant 7 h du matin.",
         "unit_one": "lecture",
         "unit_other": "lectures"
       },
       "night-owl": {
-        "rule": "Lu après 23 h",
-        "text": "Les articles que tu lis après 23 h.",
+        "rule": "Lu après 23 h",
+        "text": "Les articles que tu lis après 23 h.",
         "unit_one": "lecture",
         "unit_other": "lectures"
       },
@@ -1108,7 +1108,7 @@
     "newGrade": "Nouveau grade",
     "newBadge": "Nouveau badge",
     "levelN": "Niveau {{level}}",
-    "gradeText": "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}} pts.",
+    "gradeText": "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}} pts.",
     "gradeTop": "Tu atteins <b>{{name}}</b>, le plus haut grade.",
     "next": "Suivant",
     "great": "Super !",
@@ -1379,8 +1379,8 @@
       "pluginsHint": "Ce que les plugins t’envoient, comme la réponse à une demande."
     },
     "data": {
-      "kb": "{{value}} Ko",
-      "mb": "{{value}} Mo",
+      "kb": "{{value}} Ko",
+      "mb": "{{value}} Mo",
       "clearedFreed": "Textes vidés ({{size}} libérés)",
       "cleared": "Textes vidés",
       "server": "Serveur",
@@ -1623,8 +1623,8 @@
   "hourCycle": {
     "label": "Format des heures",
     "hint": "Réglages, notifications, horaires",
-    "option24": "24 h",
-    "option12": "12 h",
+    "option24": "24 h",
+    "option12": "12 h",
     "example24": "21:00",
     "example12": "9:00 PM"
   },
@@ -1810,7 +1810,7 @@
       "install": "Autoriser et installer",
       "installAnyway": "Installer quand même",
       "errors": {
-        "too_big": "Ce fichier est trop gros (50 Mo au plus).",
+        "too_big": "Ce fichier est trop gros (50 Mo au plus).",
         "not_a_package": "Ce fichier n’est pas un plugin Hodi.",
         "invalid_manifest": "Ce plugin est mal décrit, il ne peut pas être installé.",
         "outdated_api": "Ce plugin a été fait pour une ancienne version de Hodi : installe sa nouvelle version.",
@@ -1822,7 +1822,7 @@
       "forAllHint": "Tous les profils peuvent s’en servir",
       "forAdminHint": "Les autres profils ne le voient pas",
       "dropHere": "Dépose le fichier ici",
-      "dropHint": ".hodi-plugin · 50 Mo max",
+      "dropHint": ".hodi-plugin · 50 Mo max",
       "update": "Mise à jour",
       "fromFile": "Installer depuis un fichier"
     },
@@ -1984,7 +1984,7 @@
       "intro": "Le serveur en totaux, comparé à la période d’avant. Le serveur compte, il ne regarde pas : jamais ce qu’une personne lit.",
       "period": "Période",
       "span": {
-        "days": "{{count}} j",
+        "days": "{{count}} j",
         "yearShort": "1 an",
         "all": "Tout",
         "year": "1 an"
