@@ -24,21 +24,23 @@ const MobileFilterRow = ({ topics, selected }: MobileFilterRowProps) => {
   }, [selected])
 
   return (
-    <nav ref={row} className={`${styles.row} no-scrollbar edge-fade`} aria-label={t('nav.topics')}>
-      <FilterChip selected={selected === null} href={FRONT_PAGE_HREF}>
-        {t('feed.allTopics')}
-      </FilterChip>
-      {shown.map(topic => (
-        <TopicCapsule
-          key={topic.id}
-          topicId={topic.id}
-          label={topic.label}
-          href={topicHref(topic.id)}
-          size="filter"
-          selected={topic.id === selected}
-        />
-      ))}
-    </nav>
+    <div className={styles.band}>
+      <nav ref={row} className={`${styles.row} no-scrollbar edge-fade`} aria-label={t('nav.topics')}>
+        <FilterChip selected={selected === null} href={FRONT_PAGE_HREF}>
+          {t('feed.allTopics')}
+        </FilterChip>
+        {shown.map(topic => (
+          <TopicCapsule
+            key={topic.id}
+            topicId={topic.id}
+            label={topic.label}
+            href={topicHref(topic.id)}
+            size="filter"
+            selected={topic.id === selected}
+          />
+        ))}
+      </nav>
+    </div>
   )
 }
 

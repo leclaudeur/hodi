@@ -1,10 +1,21 @@
+/* Held at the top while the list under it scrolls, on the page's band as the header's. The band carries it: the
+   row's edge fade would let the list show through its own background. */
+.band {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--column) var(--header-opacity), transparent);
+  -webkit-backdrop-filter: var(--header-blur);
+  backdrop-filter: var(--header-blur);
+}
+
 .row {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding: 14px var(--gutter);
-  border-top: 1px solid var(--divider);
-  border-bottom: 1px solid var(--divider);
   scroll-padding: 0 var(--gutter);
   scroll-snap-type: x mandatory;
 }

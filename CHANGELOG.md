@@ -24,6 +24,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **A form's own refusal shows in a box above its button** (a wrong code, too many tries, a failed save), red, green,
   yellow or blue; a field's message stays under its field. « Cette adresse a déjà un compte. » fits on one line.
 - **The setup stays in rust until the profile's colour is picked**, and the colour picked shows at once.
+- **The phone's home is one list.** Every article of the day, newest first, as in a topic, in place of a slider per
+  topic. The row of topics stays at the top while the list scrolls.
 - **Mon compte › Affichage.** The theme, the text's size and hiding what was read move from Réglages to Mon compte,
   with the rest of the account. Réglages opens on Sources, then Thèmes and Historique, and its group « Toi » is now
   « Compte ».
