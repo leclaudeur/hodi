@@ -16,13 +16,20 @@ export const useChildAccount = (profileId: number) => {
   const [child, setChild] = useState<ChildAccount | null>(null)
   useEffect(() => {
     let cancelled = false
-    getChildren()
-      .then(({ children }) => {
-        if (!cancelled) setChild(children.find(entry => entry.profileId === profileId) ?? null)
-      })
-      .catch(() => {})
+    const read = () => {
+      if (document.visibilityState !== 'visible') return
+      getChildren()
+        .then(({ children }) => {
+          if (!cancelled) setChild(children.find(entry => entry.profileId === profileId) ?? null)
+        })
+        .catch(() => {})
+    }
+    read()
+    // The other parent may answer the invitation meanwhile, on their own device.
+    document.addEventListener('visibilitychange', read)
     return () => {
       cancelled = true
+      document.removeEventListener('visibilitychange', read)
     }
   }, [profileId])
   return [child, setChild] as const
