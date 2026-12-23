@@ -72,6 +72,19 @@ const settingsOf = ({ timeZone, country, provider, key }: JoinAnswers) => ({
 
 type Send = (request: () => Promise<void>) => Promise<void>
 
+// « Trop de tentatives »: the server refuses everything until the wait is over, so Continuer waits as long.
+const useAttemptsWait = () => {
+  const [waiting, setWaiting] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const refused = (failure: unknown) => {
+    if (!(failure instanceof RequestError) || failure.code !== 'too_many_attempts') return
+    if (timer.current) clearTimeout(timer.current)
+    setWaiting(true)
+    timer.current = setTimeout(() => setWaiting(false), (failure.retryAfterSeconds ?? 60) * 1000)
+  }
+  return { waiting, refused }
+}
+
 // The address as the account step is left, then on Continuer: a taken one is said there, not at the end. One found
 // free is not asked again, so leaving the field then Continuer make one request.
 const useEmailCheck = (code: string, typed: string, send: Send) => {
@@ -90,6 +103,29 @@ const useEmailCheck = (code: string, typed: string, send: Send) => {
   }
 }
 
+// Sends one request: busy meanwhile, and its refusal in words, under the e-mail field when it is about the address.
+const useSender = (fields: ReturnType<typeof useJoinFields>, t: TFunction) => {
+  const [busy, setBusy] = useState(false)
+  // The last refusal, put in words as shown: the language switched after it, the text follows.
+  const [refusal, setError] = useState<unknown>(null)
+  const attempts = useAttemptsWait()
+  const send = async (request: () => Promise<void>, onRefused?: (failure: unknown) => void) => {
+    setBusy(true)
+    setError(null)
+    try {
+      await request()
+    } catch (failure) {
+      attempts.refused(failure)
+      onRefused?.(failure)
+      if (isEmailRefusal(failure)) fields.setEmailError(failure)
+      else setError(failure)
+      setBusy(false)
+    }
+  }
+  const error = refusal === null ? null : refusalOf(refusal, t)
+  return { send, busy, setBusy, error, setError, waiting: attempts.waiting }
+}
+
 // The steps of "J'ai un code" and what each one sends.
 export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void) => {
   const { t } = useTranslation()
@@ -97,27 +133,10 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
   const [step, setStep] = useState<JoinStep>('code')
   const [code, setCode] = useState(initialCode)
   const [use, setUse] = useState<CodeUse | null>(null)
-  const [busy, setBusy] = useState(false)
   const [codeWrong, setCodeWrong] = useState(false)
-  // The last refusal, put in words as shown: the language switched after it, the text follows.
-  const [refusal, setError] = useState<unknown>(null)
-  const error = refusal === null ? null : refusalOf(refusal, t)
   const [checkedInitial, setCheckedInitial] = useState(false)
   const answers = useJoinAnswers(use)
-
-  // Sends one request: busy meanwhile, and its refusal in words, under the e-mail field when it is about the address.
-  const send = async (request: () => Promise<void>, onRefused?: (failure: unknown) => void) => {
-    setBusy(true)
-    setError(null)
-    try {
-      await request()
-    } catch (failure) {
-      onRefused?.(failure)
-      if (isEmailRefusal(failure)) fields.setEmailError(failure)
-      else setError(failure)
-      setBusy(false)
-    }
-  }
+  const { send, busy, setBusy, error, setError, waiting } = useSender(fields, t)
 
   // Busy only while it waits: the step stays.
   const checkEmail = useEmailCheck(code, fields.email, request =>
@@ -183,7 +202,8 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
 
   return {
     ...{ fields, answers, step, setStep, code, setCode, use, busy, codeWrong, setCodeWrong, error, setError },
-    ...{ check, checkEmail, join, reset, back }
+    ...{ check, checkEmail, join, reset, back },
+    waiting
   }
 }
 

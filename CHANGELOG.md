@@ -57,6 +57,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **A parent who forgot their Parental code gives their authenticator app's code too**, after their password, when two-step verification is on. The password field no longer opens red after a wrong code, and it has its label.
 - **Blocking a site or an account says plainly that the account is erased**, and that _Unblock_ only lets the site or the address come back.
 - **A source report ignored by the admin comes back to To do when its reason gets more serious** (Illegal after Misleading), instead of staying quiet for 30 days.
+- **After "Too many attempts" when joining with a code, Continue stays off until the wait is over.**
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.

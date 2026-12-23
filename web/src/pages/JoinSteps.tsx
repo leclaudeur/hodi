@@ -208,7 +208,7 @@ export const AccountStep = ({ join, use }: { join: Join; use: AccountUse }) => {
       <AccountFields join={join} />
       <FormError error={join.error} />
       <Actions onBack={join.back}>
-        <Next busy={join.busy} disabled={!accountReady || join.fields.emailError !== null}>
+        <Next busy={join.busy} disabled={!accountReady || join.fields.emailError !== null || join.waiting}>
           {t('common.continue')}
         </Next>
       </Actions>
