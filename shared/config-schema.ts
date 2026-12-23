@@ -191,6 +191,7 @@ export const CONFIG_SCHEMA = {
   shares: {
     noteMaxLength: 'count',
     lookupsPerMinute: 'count',
+    maxRecipients: 'count',
     reportsPerDay: 'count',
     reportHandledKeptFor: 'duration'
   },

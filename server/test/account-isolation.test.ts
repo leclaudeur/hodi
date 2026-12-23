@@ -186,6 +186,20 @@ describe('two families on one server', () => {
     assert.deepEqual(await targets(dupont), [])
   })
 
+  it('sends a share only to someone offered or found by their @username, never to an id counted up', async () => {
+    const share = (to: unknown[]) => call('/me/shares', martin, 'POST', { articleId: 'nothing-yet', to })
+    // Claire's profile id, never offered to Marc nor found by him: refused before anything else.
+    assert.equal((await share([dupontAdmin])).status, 400)
+    assert.equal((await share([martinTeen, dupontAdmin])).status, 400)
+    // By her @username, as « Envoyer à… » finds her: reachable (the made-up article is what is missing then).
+    const handle = new UserAccountStore(db).byEmail(DUPONT)!.handle
+    assert.ok(handle)
+    assert.equal((await share([`@${handle}`])).status, 404)
+    assert.equal((await share([martinTeen])).status, 404)
+    // A long list of people in one share is refused too.
+    assert.equal((await share(Array.from({ length: 21 }, () => martinTeen))).status, 400)
+  })
+
   // Every screen Marc opens, signed in on his own device: nothing of Claire's in any answer, nothing of /server.
   it("shows Marc nothing of Claire's on any screen", async () => {
     const screens = [

@@ -58,7 +58,9 @@ const ShareToButton = ({ articleId, size }: ShareToButtonProps) => {
   const send = async () => {
     setSending(true)
     try {
-      await shareArticle(articleId, picked, note)
+      // Someone found by their @username goes by it: the server takes ids only for the people it offered.
+      const to = picked.map(id => found.find(person => person.id === id && person.handle)?.handle ?? id)
+      await shareArticle(articleId, to, note)
       showDone(
         t('shareTo.sent', { names: names(people.filter(person => picked.includes(person.id)).map(p => p.name)) })
       )

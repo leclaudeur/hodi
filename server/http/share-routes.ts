@@ -13,6 +13,9 @@ import { CONFIG } from '../fixed-config.ts'
 // How many @usernames a profile may look up in a minute: enough to type a few, too few to list the server's people.
 const LOOKUPS_PER_MINUTE = CONFIG.shares.lookupsPerMinute
 
+// People one share goes to at most.
+const MAX_RECIPIENTS = CONFIG.shares.maxRecipients
+
 // The word sent with a share.
 const MAX_SHARE_NOTE_LENGTH = CONFIG.shares.noteMaxLength
 // What the reader of a shared article can send back.
@@ -82,7 +85,7 @@ const mountPeopleRoutes = (router: express.Router, { users, profiles }: ShareRou
 const mountShareRoutes = (
   router: express.Router,
   { users, profiles, news, game, alerts, now }: ShareRoutesOptions,
-  { sharingOn, mutedBy, mayShare, personOf }: SharePeople
+  { sharingOn, mutedBy, receiversOf, personOf }: SharePeople
 ) => {
   router.get('/me/shares', (_request, response) => {
     const profileId = profileIdOf(response)
@@ -111,16 +114,12 @@ const mountShareRoutes = (
     const profileId = profileIdOf(response)
     const { articleId, to, note } = (request.body ?? {}) as { articleId?: unknown; to?: unknown; note?: unknown }
     const me = profiles?.get(profileId) ?? null
-    const reachable = (id: unknown) => {
-      const to = typeof id === 'number' ? profiles?.find(id) : null
-      return me !== null && !!to && mayShare(me, to)
-    }
+    const receivers = me && Array.isArray(to) && to.length <= MAX_RECIPIENTS ? receiversOf(me, to, request) : null
     if (
       typeof articleId !== 'string' ||
       (note !== undefined && note !== null && (typeof note !== 'string' || note.length > MAX_SHARE_NOTE_LENGTH)) ||
-      !Array.isArray(to) ||
-      to.length === 0 ||
-      !to.every(reachable)
+      !receivers ||
+      receivers.length === 0
     ) {
       response.status(400).json({ error: 'bad_request' })
       return
@@ -132,7 +131,7 @@ const mountShareRoutes = (
     }
     const sender = users(profileId)
     const word = typeof note === 'string' && note.trim() !== '' ? note.trim() : null
-    ;(to as number[]).forEach(id => sender.shareTo(id, item, now(), word))
+    receivers.forEach(id => sender.shareTo(id, item, now(), word))
     if (word) game?.recordShare(profileId, articleId, now())
     response.json({ ok: true })
 

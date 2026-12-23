@@ -437,6 +437,8 @@ shares:
   note_max_length: 140
   # @username lookups a minute in Envoyer à…
   lookups_per_minute: 60
+  # People one share goes to at most.
+  max_recipients: 20
   # Reports of received shares one account sends in a day, and how long a handled report keeps that share from being
   # reported again.
   reports_per_day: 5

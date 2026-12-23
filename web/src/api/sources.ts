@@ -159,7 +159,8 @@ export const findShareTarget = async (handle: string) =>
 // Réglages › Partages: the people whose shares can be turned off.
 export const getShareSenders = async () => (await getJson<{ people: SharePerson[] }>('/me/share-senders')).people
 
-export const shareArticle = (articleId: string, to: number[], note: string) =>
+// to: the ids offered, and the @usernames of the people found by them.
+export const shareArticle = (articleId: string, to: (number | string)[], note: string) =>
   sendJson<{ ok: true }>('POST', '/me/shares', { articleId, to, note })
 
 // « Signaler »: why a source should not be on the server. The admin never learns who said it.

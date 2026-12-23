@@ -79,6 +79,18 @@ export const sharePeople = ({ users, profiles, accounts, signedInHere }: SharePe
     return to && mayShare(from, to) ? to : null
   }
 
+  // Who a share goes to: an id among those "Envoyer à…" offers, or an adult's @username, as typed there. Any other id
+  // is refused, so nobody reaches every adult by counting ids. null when one of them is not reachable.
+  const receiversOf = (from: Profile, to: unknown[], request: express.Request) => {
+    const offeredIds = new Set(offered(from, request).map(profile => profile.id))
+    const ids = to.map(entry => {
+      if (typeof entry === 'number') return offeredIds.has(entry) ? entry : null
+      if (typeof entry !== 'string' || isYoung(from)) return null
+      return byHandle(from, entry)?.id ?? null
+    })
+    return ids.every(id => id !== null) ? [...new Set(ids as number[])] : null
+  }
+
   // A person as "Envoyer à…" and Réglages › Partages show them.
   const personOf = (profile: Profile) => ({
     id: profile.id,
@@ -89,7 +101,7 @@ export const sharePeople = ({ users, profiles, accounts, signedInHere }: SharePe
     handle: accountOf(profile.id)?.handle ?? null
   })
 
-  return { sharingOn, mutedBy, mayShare, offered, byHandle, personOf, knows }
+  return { sharingOn, mutedBy, mayShare, offered, byHandle, receiversOf, personOf, knows }
 }
 
 export type SharePeople = ReturnType<typeof sharePeople>
