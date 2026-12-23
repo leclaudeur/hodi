@@ -137,7 +137,7 @@ const mountShareRoutes = (
 
     // The other profiles' devices hear of it, each in its profile's language; the share itself is already kept.
     const from = profiles?.find(profileId)?.name
-    for (const id of to as number[]) {
+    for (const id of receivers) {
       const video = item.kind === 'video' || item.kind === 'podcast'
       const t = textsIn(news.languageOf(id))
       void alerts?.notifyShare(id, {
