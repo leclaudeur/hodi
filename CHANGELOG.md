@@ -8,8 +8,17 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Added
+
+- **A Server item in the sidebar** for the server's admin, last of the main lists, with the count of requests waiting
+  in To do: no need to go through Settings any more.
+- **A plugin's server section can show a count** beside its name, as To do does (Diagnostic: reports not read yet).
+
 ### Changed
 
+- **The two-step code's screen says where to look**: the authenticator app on the phone, and the code it shows for
+  Hodi.
+- **The sidebar's items have as much room left of their icon as above and below it.**
 - **Joining with a code takes the same steps as the setup.** After the account and the profile come the account's own
   AI and the last screen with the language and the time zone: the new account opens Hodi in the language it picked.
 - **A taken address is said on the account's screen** when joining with a code, under the e-mail field, as soon as
