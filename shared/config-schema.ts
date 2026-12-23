@@ -269,6 +269,7 @@ export const CONFIG_SCHEMA = {
     searchDebounce: 'duration',
     searchMinLength: 'count',
     userStateRefreshAfter: 'duration',
+    sharesRefreshEvery: 'duration',
     listenStaleAfter: 'duration',
     offlineKept: 'count',
     offlineStartDelay: 'duration',

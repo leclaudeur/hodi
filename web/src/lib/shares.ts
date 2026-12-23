@@ -13,11 +13,14 @@ import {
 import { usePreferences } from './preferences.ts'
 import { isRead, useReadState } from './read-state.ts'
 import { sendPendingChanges } from './user-state.ts'
+import { CONFIG } from './config.ts'
 
 type ShareTargets = Awaited<ReturnType<typeof getShareTargets>>
 
 // "Partages": the articles the household's other profiles sent here. The list and the counter beside
 // "Partages" share one result; it is fetched when the app opens and when it comes back to the foreground.
+
+const REFRESH_EVERY_MS = CONFIG.app.sharesRefreshEvery
 
 let entries: ShareEntry[] | null = null
 // The reactions to what this profile sent, not seen in "Partages" yet; and up to when they were seen here.
@@ -145,7 +148,12 @@ export const useShares = (onUnauthorized?: () => void) => {
       if (document.visibilityState === 'visible') void refreshShares(onUnauthorized)
     }
     document.addEventListener('visibilitychange', visible)
-    return () => document.removeEventListener('visibilitychange', visible)
+    // A share sent while the app stays open: its badge shows without a reload.
+    const timer = window.setInterval(visible, REFRESH_EVERY_MS)
+    return () => {
+      document.removeEventListener('visibilitychange', visible)
+      window.clearInterval(timer)
+    }
   }, [shown, muted, onUnauthorized])
 
   return { entries: shown ? value : [], error: shown && error }

@@ -701,6 +701,8 @@ app:
   search_poll_every: 2500ms
   search_polls: 8
   user_state_refresh_after: 1m
+  # While the app is on screen, « Partages » and its badge ask for new shares this often.
+  shares_refresh_every: 2m
   listen_stale_after: 10m
   # The day's summary is not asked again within this time.
   daily_summary_fresh_for: 30s
