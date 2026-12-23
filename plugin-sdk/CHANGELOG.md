@@ -10,6 +10,13 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+### Added
+
+- **A server section can show a count in the sidebar.** `serverSections[].useCount` is a hook that returns how many
+  things wait on the section's page (reports nobody has looked at yet); Hodi shows the number in orange beside the
+  section's name, in the sidebar and in the phone's list, as for « To do ». It runs in the plugin's slot, so it can
+  use `usePluginServerApi()`; 0 shows nothing.
+
 ## [1.0.0-beta.7] - 2026-11-25
 
 Needs Hodi 1.0.0-beta.14 or later, which runs only plugins built with this version or a later one.

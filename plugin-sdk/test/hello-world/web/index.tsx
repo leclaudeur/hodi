@@ -89,6 +89,21 @@ const SaidCard = ({ from, to }: { from: string; to: string }) => {
   )
 }
 
+// The hellos said so far, beside the section's name in the server's sidebar.
+const useSaidCount = () => {
+  const serverApi = usePluginServerApi()
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    serverApi('/said')
+      .then(response => response.json() as Promise<{ count: number }>)
+      .then(said => setCount(said.count))
+      .catch(() => setCount(0))
+  }, [serverApi])
+
+  return count
+}
+
 const SaidHint = () => {
   const { t } = usePluginTranslation()
   return <>{t('server.hint')}</>
@@ -96,6 +111,6 @@ const SaidHint = () => {
 
 definePlugin({
   settingsPage: HelloCard,
-  serverSections: [{ id: 'said', label: 'server.said', hint: SaidHint, page: SaidPage }],
+  serverSections: [{ id: 'said', label: 'server.said', hint: SaidHint, useCount: useSaidCount, page: SaidPage }],
   overviewCards: [{ id: 'said', size: 'narrow', component: SaidCard }]
 })

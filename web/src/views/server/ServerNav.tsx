@@ -13,10 +13,10 @@ import {
   Puzzle,
   UserRound
 } from 'lucide-react'
-import { type ComponentType, type ReactNode, useCallback, useState } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import { SUPPORT_URL, getServerInbox } from '../../api.ts'
+import { SUPPORT_URL } from '../../api.ts'
 import sidebarStyles from '../../app/Sidebar.module.css'
 import { type ServerSection, SERVER_HREF, serverHref, serverPluginPageHref } from '../../lib/use-hash-route.ts'
 import { serverPluginGroups } from '../../plugins/menu.ts'
@@ -30,7 +30,7 @@ import navStyles from '../settings/SettingsNav.module.css'
 import styles from './Server.module.css'
 import inboxStyles from './ServerInbox.module.css'
 import { pluginName, pluginDescription } from '../../plugins/plugin-texts.ts'
-import { useInboxRefresh } from './inbox/use-inbox.ts'
+import { useInboxWaiting } from './inbox/use-inbox.ts'
 
 interface Entry {
   // What the sidebar marks as open: a section's id, or plugin/<id>/<section> (serverPluginKey).
@@ -43,26 +43,19 @@ interface Entry {
   external?: true
   // Requests to handle, counted in orange beside its name.
   count?: number
+  // A plugin's own count, drawn in its slot.
+  pluginCount?: ReactNode
 }
+
+const Count = ({ count }: { count: number }) => (count > 0 ? <span className={inboxStyles.count}>{count}</span> : null)
+
+// A plugin section's count, from the hook the plugin gave.
+const PluginCount = ({ useCount }: { useCount: () => number }) => <Count count={useCount()} />
 
 // A plugin's section, as the sidebar knows it.
 export const serverPluginKey = (plugin: string, section: string) => `plugin/${plugin}/${section}`
 
 // The server's sections, in groups, as Réglages lists its own; each plugin's own group under them, named after it.
-// How many requests wait in À traiter, read again as its list is (one may have just been handled).
-const useWaiting = () => {
-  const [waiting, setWaiting] = useState(0)
-  const read = useCallback(
-    () =>
-      void getServerInbox()
-        .then(answer => setWaiting(answer.waiting))
-        .catch(() => {}),
-    []
-  )
-  useInboxRefresh(read)
-  return waiting
-}
-
 type CoreGroup = { id: string; label: string; entries: (Omit<Entry, 'href' | 'id'> & { id: ServerSection })[] }
 
 // The server at a glance, first and with no heading, as Réglages opens on the profile.
@@ -86,7 +79,7 @@ const serverGroup = (t: TFunction, waiting: number): CoreGroup => ({
 const useGroups = (): { id: string; label: string; entries: Entry[] }[] => {
   const { t, i18n } = useTranslation()
   const { plugins, web } = usePlugins()
-  const waiting = useWaiting()
+  const waiting = useInboxWaiting()
   const core: CoreGroup[] = [
     serverGroup(t, waiting),
     {
@@ -115,7 +108,7 @@ const useGroups = (): { id: string; label: string; entries: Entry[] }[] => {
   const own = serverPluginGroups(plugins, web).map(({ plugin, sections }) => ({
     id: `plugin:${plugin.id}`,
     label: pluginName(plugin),
-    entries: sections.map(({ id, label, hint: Hint, icon }) => ({
+    entries: sections.map(({ id, label, hint: Hint, icon, useCount }) => ({
       id: serverPluginKey(plugin.id, id),
       href: serverPluginPageHref(plugin.id, id),
       label: String(i18n.t(label as never, { ns: pluginNamespace(plugin.id) } as never)),
@@ -125,7 +118,11 @@ const useGroups = (): { id: string; label: string; entries: Entry[] }[] => {
       ) : (
         pluginDescription(plugin)
       ),
-      icon: icon ?? Puzzle
+      icon: icon ?? Puzzle,
+      pluginCount:
+        typeof useCount === 'function' ? (
+          <PluginSlot id={plugin.id} component={PluginCount} props={{ useCount }} />
+        ) : null
     }))
   }))
   return [
@@ -182,7 +179,7 @@ export const ServerSidebar = ({ active }: { active: string }) => {
             {index > 0 && <div className={sidebarStyles.divider} />}
             {group.label && <span className={sidebarStyles.heading}>{group.label}</span>}
             <ul className={sidebarStyles.links}>
-              {group.entries.map(({ id, href, label, icon: Icon, external, count }) => (
+              {group.entries.map(({ id, href, label, icon: Icon, external, count, pluginCount }) => (
                 <li key={id}>
                   <a
                     className={sidebarStyles.link}
@@ -194,7 +191,8 @@ export const ServerSidebar = ({ active }: { active: string }) => {
                       <Icon size={14} aria-hidden="true" />
                     </span>
                     <span className={sidebarStyles.label}>{label}</span>
-                    {count ? <span className={inboxStyles.count}>{count}</span> : null}
+                    <Count count={count ?? 0} />
+                    {pluginCount}
                   </a>
                 </li>
               ))}
@@ -218,7 +216,7 @@ export const ServerHome = () => {
           <section key={group.id} className={navStyles.group} aria-label={group.label || undefined}>
             {group.label && <h2 className={navStyles.groupLabel}>{group.label}</h2>}
             <ul className={navStyles.entries}>
-              {group.entries.map(({ id, href, label, hint, icon: Icon, external }) => (
+              {group.entries.map(({ id, href, label, hint, icon: Icon, external, count, pluginCount }) => (
                 <li key={id}>
                   <a className={navStyles.entry} href={href} {...target(external)}>
                     <span className={navStyles.icon} aria-hidden="true">
@@ -228,6 +226,8 @@ export const ServerHome = () => {
                       <span className={navStyles.label}>{label}</span>
                       <span className={navStyles.hint}>{hint}</span>
                     </span>
+                    <Count count={count ?? 0} />
+                    {pluginCount}
                     <ChevronRight size={16} aria-hidden="true" className={navStyles.chevron} />
                   </a>
                 </li>

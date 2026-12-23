@@ -58,6 +58,9 @@ export interface ServerSection {
   hint?: ComponentType
   // Its icon, drawn at 14 and 18 px (a Lucide icon the plugin bundles); a puzzle piece without one.
   icon?: ComponentType<{ size?: number }>
+  // How many things wait on its page (reports nobody has looked at yet): a hook, called in the plugin's slot, whose
+  // number shows beside its name in orange, as À traiter's. 0 shows nothing.
+  useCount?: () => number
   // Its page: SectionPage, as Hodi's own sections of the space.
   page: ComponentType<{ layout: 'desktop' | 'phone' }>
 }
