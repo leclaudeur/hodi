@@ -149,14 +149,21 @@ interface UserRoutesOptions {
   onRead?: (response: express.Response, ids: string[], readAt: (id: string) => number | undefined) => void
   // What stays hidden whatever the profile sends: a young profile's sources and themes its parents did not turn on.
   lock?: (response: express.Response) => { hiddenTopics: string[] } | null
+  // Whether this reader may know of a source: one waiting in À traiter is its adder's alone, even as a hidden id.
+  visible?: (response: express.Response, sourceId: string) => boolean
 }
 
 type ResolvedOptions = Required<UserRoutesOptions>
 
 // users: the store of the profile the request is for.
-export const userRoutes = ({ onRead = () => {}, lock = () => null, ...options }: UserRoutesOptions) => {
+export const userRoutes = ({
+  onRead = () => {},
+  lock = () => null,
+  visible = () => true,
+  ...options
+}: UserRoutesOptions) => {
   const router = express.Router()
-  const resolved = { ...options, onRead, lock }
+  const resolved = { ...options, onRead, lock, visible }
   mountStateRoutes(router, resolved)
   mountSavedRoutes(router, resolved)
   mountReadingRoutes(router, resolved)
@@ -164,7 +171,7 @@ export const userRoutes = ({ onRead = () => {}, lock = () => null, ...options }:
 }
 
 // The whole state, the preferences, and a device's state from before the database.
-const mountStateRoutes = (router: express.Router, { users, now, lock }: ResolvedOptions) => {
+const mountStateRoutes = (router: express.Router, { users, now, lock, visible }: ResolvedOptions) => {
   // The themes sent, with what the parents keep off added back. Sources are « Mes sources », never these preferences.
   const locked = (response: express.Response, preferences: Record<string, unknown>) => {
     const kept = lock(response)
@@ -182,7 +189,12 @@ const mountStateRoutes = (router: express.Router, { users, now, lock }: Resolved
       response.status(204).end()
       return
     }
-    response.json(users(response).getState())
+    const state = users(response).getState()
+    const hidden = state.preferences?.hiddenSources
+    const preferences = Array.isArray(hidden)
+      ? { ...state.preferences, hiddenSources: hidden.filter(id => visible(response, String(id))) }
+      : state.preferences
+    response.json({ ...state, preferences })
   })
 
   // « Réinitialiser » sends the defaults the same way, on a path of its own that asks for the password first.

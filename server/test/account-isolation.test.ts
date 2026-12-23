@@ -10,6 +10,7 @@ import type { Config } from '../config.ts'
 import { openDatabase } from '../db/database.ts'
 import { InstallStore } from '../db/install-store.ts'
 import { ProfileStore } from '../db/profile-store.ts'
+import { SourceReviewStore } from '../db/source-review-store.ts'
 import { SourceStore } from '../db/source-store.ts'
 import { SignInCodeStore } from '../db/sign-in-code-store.ts'
 import { UserAccountStore } from '../db/user-account-store.ts'
@@ -41,6 +42,7 @@ describe('two families on one server', () => {
   let martinAdmin = 0
   let martinTeen = 0
   let dupontAdmin = 0
+  let news: NewsService
 
   const call = (url: string, cookie: string, method = 'GET', body?: unknown) =>
     fetch(`${baseUrl}/api${url}`, {
@@ -68,8 +70,9 @@ describe('two families on one server', () => {
     }
     const catalog = parseCatalog('topics:\n  - id: monde\n    label: Monde\n    sources: []\n')
     const accounts = new UserAccountStore(db)
+    news = new NewsService(catalog, { fetchText: fakeFetch({}).fetchText, log: () => {} })
     const server = createApp(config, {
-      news: new NewsService(catalog, { fetchText: fakeFetch({}).fetchText, log: () => {} }),
+      news,
       profiles: new ProfileStore(db),
       install: new InstallStore(db),
       accounts,
@@ -77,7 +80,12 @@ describe('two families on one server', () => {
       codes: new SignInCodeStore(db, config.sessionSecret),
       users: id => new UserStore(db, id),
       youth: new YouthStore(db, () => 'UTC'),
-      sources: { store: new SourceStore(db), file: catalog, find: async () => ({ status: 'none' }) }
+      sources: {
+        store: new SourceStore(db),
+        file: catalog,
+        find: async () => ({ status: 'none' }),
+        reviews: new SourceReviewStore(db)
+      }
     }).listen(0)
     await new Promise(resolve => server.once('listening', resolve))
     baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
@@ -186,6 +194,30 @@ describe('two families on one server', () => {
       const refused = await call(screen, martin)
       assert.ok(refused.status >= 400 && refused.status < 500, `${screen}: ${refused.status}`)
     }
+  })
+
+  // A source Marc added waits in À traiter: until the admin accepts it, it is his alone, its name and its id included.
+  it("keeps a source waiting in À traiter out of Claire's lists and preferences", async () => {
+    const source = {
+      id: 'p9-secret',
+      name: 'Le site secret',
+      url: 'https://secret.example/feed',
+      kind: 'article' as const,
+      lang: 'fr' as const,
+      domains: ['secret.example'],
+      reader: true,
+      skip: [],
+      addedBy: martinAdmin
+    }
+    const now = Date.now()
+    new SourceStore(db).add(source, 'topic', ['monde'], now)
+    news.addSource(source, 'topic', ['monde'])
+    new SourceReviewStore(db).ask(source.id, now)
+    new UserStore(db, martinAdmin).sources.add([source.id], now)
+    for (const screen of ['/topics', '/me', '/sources']) {
+      assert.doesNotMatch(await (await call(screen, dupont)).text(), /secret/, screen)
+    }
+    assert.match(await (await call('/topics', martin)).text(), /Le site secret/)
   })
 
   // Each parent sees the requests of their own teens in Demandes, never another family's.

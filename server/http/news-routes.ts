@@ -13,6 +13,8 @@ interface NewsRoutesOptions {
   news: NewsService
   users?: (profileId: number) => UserStore
   reader: ReaderContext
+  // Whether this reader may know of a source: one waiting in À traiter is listed for its adder alone.
+  visible?: (response: express.Response, sourceId: string) => boolean
   now: () => number
 }
 
@@ -27,7 +29,13 @@ export const newsRoutes = (options: NewsRoutesOptions) => {
 // The themes, À la une and Résumé du jour.
 const mountTopicRoutes = (
   router: express.Router,
-  { news, users, reader: { youthFilterOf, filterOf, languageOf, adultsOnly }, now }: NewsRoutesOptions
+  {
+    news,
+    users,
+    reader: { youthFilterOf, filterOf, languageOf, adultsOnly },
+    visible = () => true,
+    now
+  }: NewsRoutesOptions
 ) => {
   router.get('/topics', (_request, response) => {
     response.json({
@@ -35,11 +43,13 @@ const mountTopicRoutes = (
         id: topic.id,
         label: labelIn(topic, languageOf(response)),
         // Listed in the app's settings, where each source can be hidden.
-        sources: topic.sources.map(source => ({
-          id: source.id,
-          name: source.name,
-          ...(source.addedBy === undefined ? {} : { addedBy: source.addedBy })
-        }))
+        sources: topic.sources
+          .filter(source => visible(response, source.id))
+          .map(source => ({
+            id: source.id,
+            name: source.name,
+            ...(source.addedBy === undefined ? {} : { addedBy: source.addedBy })
+          }))
       }))
     })
   })
