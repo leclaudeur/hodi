@@ -143,7 +143,15 @@ const AddSourceDialog = ({ topics, request, onClose, onAdded, onUnauthorized }: 
             picked={picked}
             onPick={setPicked}
             withAi={withAi}
-            onAdded={onAdded}
+            // A link is one source: the dialog closes on its card. A topic's picks stay open for more.
+            onAdded={
+              way === 'link'
+                ? id => {
+                    onAdded(id)
+                    onClose()
+                  }
+                : onAdded
+            }
             onUnauthorized={onUnauthorized}
           />
         </>
