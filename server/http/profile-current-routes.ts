@@ -28,6 +28,8 @@ export interface CurrentRoutesOptions {
   trust?: TrustedDevices
   // A teen or a child reads on this device, or did (youngHereOf): the adults' Codes parentaux are asked here.
   youngHere?: (request: express.Request) => boolean
+  // A young profile was opened on this device from an adult's session: the device counts as one a young one reads on.
+  youngOpened?: (request: express.Request) => void
   // A parent who forgot their Code parental gives their app's code too, with « Validation en deux étapes » on.
   twoFactor?: TwoFactorStore
 }
@@ -100,7 +102,7 @@ const openingCheck = (options: CurrentRoutesOptions) => {
   }
   const codeOk = async (parent: UserAccount, code: unknown) => {
     const hash = parent.parentalCode
-    return !hash || (typeof code === 'string' && /^\d{6}$/.test(code) && (await verifyPassword(code, hash)))
+    return hash !== null && typeof code === 'string' && /^\d{6}$/.test(code) && (await verifyPassword(code, hash))
   }
 
   // true when what the guard asks for is right, or there is nothing to give; else the refusal is sent.
@@ -147,6 +149,7 @@ export const mountCurrentRoutes = (router: express.Router, options: CurrentRoute
     const trusted = isAccountGuard(guard) && trust ? trust.trustedFor(request, guard) : null
     if (!trusted && !(await checkOpening(guard, request, response))) return
     if (isAccountGuard(guard) && request.body?.trust === true) trust?.trustHere(request, guard)
+    if (isYoung(profile)) options.youngOpened?.(request)
     response.set('Set-Cookie', cookieFor(profile.id))
     response.json({ current: profile.id })
   })

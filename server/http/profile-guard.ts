@@ -9,8 +9,8 @@ export interface CodeGuard {
 }
 
 // What this device types before it opens a profile in "Qui lit ?". A private profile: its account's password, on any
-// device. Any other adult: its own Code parental, when it has one and a young account is signed in on this device;
-// else nothing. An adult without an account yet stays closed until its person makes one with a code. A young profile
+// device. Any other adult, on a device where a young one reads or did: its own Code parental, or its password when it
+// has no code yet, so a teen never opens an adult's profile for free; elsewhere nothing. An adult without an account yet stays closed until its person makes one with a code. A young profile
 // opens without anything: its parents open it.
 export type Guard = UserAccount | CodeGuard | 'no_account' | null
 
@@ -19,7 +19,8 @@ export const guardOf = (profile: Profile, accounts: UserAccountStore | undefined
   const owner = profile.hasAccount ? accounts.ofProfile(profile.id) : null
   if (!owner) return 'no_account'
   if (owner.privateProfile) return owner
-  return youngHere && owner.parentalCode !== null ? { codeOf: owner } : null
+  if (!youngHere) return null
+  return owner.parentalCode !== null ? { codeOf: owner } : owner
 }
 
 export const isCodeGuard = (guard: Guard): guard is CodeGuard =>
