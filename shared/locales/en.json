@@ -2101,7 +2101,7 @@
         "blockButton": "Block",
         "confirmBlock": {
           "title": "Block this account?",
-          "message": "<b>{{email}}</b> is erased at once, as with <i>Delete</i>, and this address can never make an account on this server again. At sign-in, the person reads <i>This account was blocked on this server</i>. <b>There is no going back.</b>"
+          "message": "<b>{{email}}</b> is erased at once, as with <i>Delete</i>, and this address can make no account on this server while it is blocked. At sign-in, the person reads <i>This account was blocked on this server</i>. <b>The erased account never comes back</b>: <i>Unblock</i> only lets the address make a new one."
         }
       }
     },
@@ -2392,8 +2392,8 @@
         "textFeed": "This feed of <b>{{host}}</b> is blocked alone: the rest of the site is untouched, and nobody can add it again.",
         "erased_one": "Its source leaves every account’s list, with everything read of it on the server.",
         "erased_other": "Its {{count}} sources leave every account’s list, with everything read of them on the server.",
-        "account": "The account that added it is blocked, without you knowing which.",
-        "final": "<b>There is no going back.</b>",
+        "account": "The account that added it is erased with all it holds, and its address blocked, without you knowing which.",
+        "final": "<b>What is erased never comes back</b>: <i>Unblock</i> only lets the site be added again later.",
         "failed": "The block could not be prepared. Try again in a moment."
       }
     }
