@@ -62,6 +62,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **A new share shows its count on Shared's menu item** while the app stays open, without a reload.
 - **Server › To do and its badge follow new requests and decisions** without a reload.
 - **On a narrow source card, Remove becomes a red round**, so it no longer covers the card's other buttons.
+- **Screen readers say the words a button shows**: the 24 h / 12 h choice and _Step back_ in a young one's parents.
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.

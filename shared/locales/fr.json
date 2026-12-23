@@ -2643,7 +2643,7 @@
       "leaveText": "Tu ne gères plus <b>{{name}}</b> : son autre parent garde tout. Pour redevenir parent, il faudra qu’il t’invite.",
       "left": "Tu n’es plus parent de {{name}}",
       "since": "parent depuis le {{date}}",
-      "leaveLabel": "Ne plus être parent de {{name}}"
+      "leaveLabel": "Me retirer comme parent de {{name}}"
     },
     "invitations": {
       "title": "{{from}} te demande d’être parent de {{name}}",

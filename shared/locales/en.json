@@ -2643,7 +2643,7 @@
       "leaveText": "You no longer run <b>{{name}}</b>: their other parent keeps everything. To be a parent again, they will have to invite you.",
       "left": "You’re no longer {{name}}’s parent",
       "since": "parent since {{date}}",
-      "leaveLabel": "Stop being {{name}}’s parent"
+      "leaveLabel": "Step back as {{name}}’s parent"
     },
     "invitations": {
       "title": "{{from}} asks you to be {{name}}’s parent",

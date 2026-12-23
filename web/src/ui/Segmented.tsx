@@ -19,7 +19,8 @@ const Segmented = <T extends string | number>({ label, value, options, onChange,
         type="button"
         role="radio"
         aria-checked={option.value === value}
-        aria-label={option.title}
+        // Its visible words name it; an icon alone takes its title as its name.
+        aria-label={typeof option.label === 'string' ? undefined : option.title}
         title={option.title}
         className={styles.option}
         onClick={() => onChange(option.value)}
