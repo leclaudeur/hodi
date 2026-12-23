@@ -3,7 +3,7 @@
 # ======================================================================================================================
 #
 # Every limit, duration, rate and size Hodi works with, except the ones an admin changes in Serveur (/server).
-# This file is for developers and forks: an install never needs to touch it, and every choice a household makes stays
+# This file is for developers and forks: an install never needs to touch it, and every choice a person makes stays
 # in the browser.
 #
 # How to change a value
@@ -38,7 +38,7 @@ sign_in:
   failures_per_client: 10
   failure_window: 15m
   # Failed sign-ins from one network on any account, then on one account from every network: above one device's
-  # allowance, so a household behind one address is not locked out by one of its own.
+  # allowance, so a family behind one address is not locked out by one of its own.
   failures_per_network: 30
   failures_per_account: 100
   # Tries that name no account (a code, a taken address), from every device together. They never block a sign-in.
@@ -463,7 +463,7 @@ young:
 # 4. AI and notifications
 # ======================================================================================================================
 
-# The household's AI. Every call answers a click; nothing here makes one on its own.
+# Each account's AI. Every call answers a click; nothing here makes one on its own.
 ai:
   # Used when an account's key names no model.
   default_model: claude-haiku-5-5

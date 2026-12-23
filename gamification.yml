@@ -1,4 +1,4 @@
-# Hodi's household game: points, levels and badges. Change a number here and restart Hodi: the new rules apply from
+# Hodi's reading game: points, levels and badges. Change a number here and restart Hodi: the new rules apply from
 # then on, and the points already earned stay as they are.
 # Names are the same in every language (Reporter), or one per language ({ fr: Lecteur, en: Reader }).
 
@@ -50,14 +50,15 @@ badges:
   - { id: sleuth, name: { fr: Fin limier, en: Sleuth }, tiers: [25, 100, 500] }
   # Articles read, in total.
   - { id: encyclopedia, name: { fr: Encyclopédie, en: Encyclopedia }, tiers: [1000, 5000, 15000] }
-  # Weekly household challenges won.
+  # Weekly family challenges won.
   - { id: team-player, name: { fr: Rédaction soudée, en: Team player }, tiers: [4, 26, 52] }
 
-# The household's common goal, from Monday to Sunday: the articles it read per week over the last weeks, raised.
+# A family's common goal (a parent and their young ones), from Monday to Sunday: the articles it read per week over
+# the last weeks, raised.
 weekly_challenge:
   lookback_weeks: 4
   raise: 0.1
-  # The goal of a household without enough history yet.
+  # The goal of a family without enough history yet.
   minimum: 30
   # Points for every profile when the goal is reached.
   bonus: 50
