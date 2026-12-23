@@ -13,6 +13,7 @@ export const createAlerts = ({
   news,
   profiles,
   users,
+  usersOf,
   youth
 }: {
   config: Config
@@ -20,6 +21,7 @@ export const createAlerts = ({
   news: NewsService
   profiles: ProfileStore
   users: UserStore
+  usersOf: (profileId: number) => UserStore
   youth: YouthStore
 }) =>
   new FollowedAlerts({
@@ -34,6 +36,7 @@ export const createAlerts = ({
       const profile = profiles.find(profileId)
       return !profile || profile.kind === 'adult' || youth.mayNotify(profileId, now)
     },
+    offSources: profileId => usersOf(profileId).hiddenSources(),
     subscriptions: {
       list: () => users.listPushSubscriptions(),
       save: settings => users.savePushSubscription(settings, Date.now()),

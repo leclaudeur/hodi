@@ -42,7 +42,7 @@ const article = (title: string, publishedAt: number, sourceId = 'jdg', summary =
   media: null
 })
 
-const setup = () => {
+const setup = (offSources?: (profileId: number) => string[]) => {
   let clock = START
   const items: FeedItem[] = []
   const sent: AlertPayload[] = []
@@ -54,7 +54,8 @@ const setup = () => {
       sent.push(payload)
     },
     now: () => clock,
-    log: () => {}
+    log: () => {},
+    offSources
   })
   return {
     alerts,
@@ -95,6 +96,23 @@ describe('followed alerts', () => {
         badge: 1
       }
     ])
+  })
+
+  // Marc's source waits in À traiter: Claire's app does not know of it, so its list cannot name it. The server's own
+  // list of what she does not read keeps it off her lock screen.
+  it('never announces a source the profile does not read, whatever list its device sent', async () => {
+    const { alerts, items, sent, advance, now } = setup(profileId => (profileId === 1 ? ['secret'] : []))
+    alerts.register(settings({ profileId: 1 }))
+    advance(10 * MINUTE)
+    items.push(article('GTA 6 : la fuite', now(), 'secret'))
+    await alerts.check()
+    assert.deepEqual(sent, [])
+    items.push(article('GTA 6 : la date de sortie', now(), 'jdg'))
+    await alerts.check()
+    assert.deepEqual(
+      sent.map(payload => payload.title),
+      ['GTA 6 : la date de sortie']
+    )
   })
 
   it('groups articles within the cooldown, keeps quiet hours, and counts for the badge', async () => {

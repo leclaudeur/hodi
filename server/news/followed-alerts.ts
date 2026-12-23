@@ -61,6 +61,9 @@ export interface FollowedAlertsOptions {
   log?: (message: string) => void
   // false: the profile is told nothing now (a young profile in its parents' quiet hours, or out of its time).
   mayNotify?: (profileId: number, now: number) => boolean
+  // The sources a profile does not read, as the server knows them: the device's own list may be older, or may leave
+  // out a source still waiting for the admin, which must never reach another account's lock screen.
+  offSources?: (profileId: number) => string[]
 }
 
 export const CHECK_INTERVAL_MS = CONFIG.alerts.checkEvery
@@ -132,6 +135,7 @@ export class FollowedAlerts {
   readonly #now: () => number
   readonly #log: (message: string) => void
   readonly #mayNotify: (profileId: number, now: number) => boolean
+  readonly #offSources: (profileId: number) => string[]
   readonly #subscriptions: SubscriptionStore | undefined
   readonly #devices = new Map<string, Device>()
   #timer: NodeJS.Timeout | null = null
@@ -143,9 +147,11 @@ export class FollowedAlerts {
     subscriptions,
     now = Date.now,
     log = console.warn,
-    mayNotify = () => true
+    mayNotify = () => true,
+    offSources = () => []
   }: FollowedAlertsOptions) {
     this.#mayNotify = mayNotify
+    this.#offSources = offSources
     this.#listItems = listItems
     this.#send = send
     this.#subscriptions = subscriptions
@@ -308,6 +314,10 @@ export class FollowedAlerts {
   #collect(device: Device, items: FeedItem[], texts: Map<string, string>, now: number) {
     const { settings } = device
     const muted = settings.mutedWords.map(wordPattern)
+    const off = new Set([
+      ...settings.hiddenSources,
+      ...(settings.profileId === undefined ? [] : this.#offSources(settings.profileId))
+    ])
 
     for (const word of settings.words) {
       const pattern = wordPattern(word)
@@ -319,7 +329,7 @@ export class FollowedAlerts {
         if (
           device.known.has(item.id) ||
           !(publishedAt >= since) ||
-          settings.hiddenSources.includes(item.sourceId) ||
+          off.has(item.sourceId) ||
           !pattern.test(text) ||
           muted.some(mute => mute.test(text))
         ) {
