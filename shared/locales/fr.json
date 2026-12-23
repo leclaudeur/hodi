@@ -324,7 +324,7 @@
     "addAccount": {
       "title": "Ajouter mon compte",
       "intro": "Connecte-toi pour ajouter un compte à cet appareil. Les comptes déjà ajoutés à <i>Qui lit ?</i> restent comme ils sont.",
-      "submit": "Se connecter",
+      "submit": "Entrer",
       "recovery": "Code de secours",
       "app": "Code de l’app"
     },

@@ -80,7 +80,7 @@ const signIn = async (
     await device.getByRole('button', { name: 'Ajouter' }).click()
     await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
     await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-    await device.getByRole('button', { name: 'Se connecter' }).click()
+    await device.getByRole('button', { name: 'Entrer' }).click()
     await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
   } else await device.getByRole('button', { name: new RegExp(name) }).click()
   return device
@@ -425,7 +425,7 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await device.getByRole('button', { name: 'Ajouter' }).click()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
   await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(ZOE_PASSWORD)
-  await device.getByRole('button', { name: 'Se connecter' }).click()
+  await device.getByRole('button', { name: 'Entrer' }).click()
   await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: /Alex/ }).click()
@@ -441,7 +441,7 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await expect(device.getByRole('heading', { name: 'Ajouter mon compte' })).toBeVisible()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
   await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await device.getByRole('button', { name: 'Se connecter' }).click()
+  await device.getByRole('button', { name: 'Entrer' }).click()
   await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
 
   // Sam's private profile: the code is no way in, Sam's password is, and Sam trusts this device.
@@ -684,10 +684,10 @@ test('adds another account to « Qui lit ? » with its password, then signs each
   await other.getByRole('button', { name: 'Ajouter' }).click()
   await other.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(PASSWORD)
-  await other.getByRole('button', { name: 'Se connecter' }).click()
+  await other.getByRole('button', { name: 'Entrer' }).click()
   await expect(other.getByText('Identifiants incorrects, réessaie.')).toBeVisible()
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await other.getByRole('button', { name: 'Se connecter' }).click()
+  await other.getByRole('button', { name: 'Entrer' }).click()
   await expect(other.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
 
   // An address from before the routes were in English still opens, under its English name.

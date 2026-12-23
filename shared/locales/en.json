@@ -324,7 +324,7 @@
     "addAccount": {
       "title": "Add my account",
       "intro": "Sign in to add an account to this device. The accounts already added to <i>Who’s in?</i> stay as they are.",
-      "submit": "Sign in",
+      "submit": "Enter",
       "recovery": "Recovery code",
       "app": "App code"
     },
