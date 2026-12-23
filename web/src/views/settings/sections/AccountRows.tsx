@@ -43,7 +43,8 @@ export const confirmDelete = (account: AccountView, t: TFunction) => {
           // As many days as the server keeps copies (Serveur › Sauvegardes).
           days: t('count.day', { count: contentDays().backupCopies }),
           profiles: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(deletion?.others ?? []),
-          children: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(children)
+          children: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(children),
+          count: children.length
         }}
       />
     ),

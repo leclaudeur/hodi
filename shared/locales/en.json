@@ -1679,7 +1679,8 @@
       "messageServer": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>No other adult has an account on this server: the whole server is erased, every profile with it, and starts again from scratch.</b> Backup copies forget it within {{days}}.",
       "messageServerWith": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>No other adult has an account on this server: the whole server is erased, the profiles of {{profiles}} with it, and starts again from scratch.</b> Backup copies forget it within {{days}}.",
       "button": "Delete",
-      "messageChildren": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their accounts go too.</b> Backup copies forget it within {{days}}."
+      "messageChildren_one": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their account goes too.</b> Backup copies forget it within {{days}}.",
+      "messageChildren_other": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their accounts go too.</b> Backup copies forget it within {{days}}."
     },
     "signOutDevice": {
       "title": "Sign out {{device}}?",
