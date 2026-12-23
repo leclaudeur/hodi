@@ -13,8 +13,8 @@ interface StepperProps {
   min: number
   max: number
   step: number
-  // Bigger steps, in order, as a quick run of clicks or a long press goes on: 5 min, then 15, then 30. Each lands on
-  // its own multiples, so the values stay round.
+  // Bigger steps, in order, as a long press goes on: 5 min, then 15, then 30. Each lands on its own multiples, so the
+  // values stay round. Separate clicks, however quick, always move by one step.
   fastSteps?: readonly number[]
   // How the value reads: "1 h 30", "10". Not shown when the value can be typed.
   children?: ReactNode
@@ -23,8 +23,6 @@ interface StepperProps {
   onChange: (value: number) => void
 }
 
-// Clicks closer than this make one quick run.
-const QUICK_MS = 400
 // A press held this long starts repeating, every REPEAT_MS.
 const HOLD_MS = 400
 const REPEAT_MS = 150
@@ -32,7 +30,7 @@ const REPEAT_MS = 150
 const MOVES_PER_STEP = 4
 
 // A number picked by steps: its value in the middle, a round − and + on each side, in a pill as tall as the app's
-// other controls. Clicking quickly or holding a button speeds it up.
+// other controls. Holding a button speeds it up.
 const Stepper = ({
   label,
   lessLabel,
@@ -51,7 +49,7 @@ const Stepper = ({
   useEffect(() => {
     current.current = value
   }, [value])
-  const run = useRef({ at: 0, count: 0, direction: 0 })
+  const run = useRef({ count: 0 })
   const timer = useRef<number | undefined>(undefined)
 
   const stop = () => {
@@ -61,10 +59,9 @@ const Stepper = ({
   }
   useEffect(() => stop, [])
 
-  // One move at `now` (an event's time stamp); false once it reached the end.
-  const move = (direction: 1 | -1, now: number) => {
-    const quick = now - run.current.at < QUICK_MS && run.current.direction === direction
-    run.current = { at: now, count: quick ? run.current.count + 1 : 1, direction }
+  // One move; held: a repeat of a press still down, which grows the step. false once it reached the end.
+  const move = (direction: 1 | -1, held = false) => {
+    run.current = { count: held ? run.current.count + 1 : 1 }
     const sizes = [step, ...fastSteps]
     const size = sizes[Math.min(sizes.length - 1, Math.floor((run.current.count - 1) / MOVES_PER_STEP))] ?? step
     const from = current.current
@@ -79,18 +76,17 @@ const Stepper = ({
   const press = (event: PointerEvent<HTMLButtonElement>, direction: 1 | -1) => {
     if (event.button !== 0) return
     stop()
-    if (!move(direction, event.timeStamp)) return
+    if (!move(direction)) return
     timer.current = window.setTimeout(() => {
       timer.current = window.setInterval(() => {
-        // A held press is one quick run: each repeat counts as following the last move at once.
-        if (!move(direction, run.current.at)) stop()
+        if (!move(direction, true)) stop()
       }, REPEAT_MS)
     }, HOLD_MS)
   }
 
   // The keyboard's Enter or Space: a click with no pointer press behind it.
   const click = (event: MouseEvent<HTMLButtonElement>, direction: 1 | -1) => {
-    if (event.detail === 0) move(direction, event.timeStamp)
+    if (event.detail === 0) move(direction)
   }
 
   const button = (direction: 1 | -1) => (
