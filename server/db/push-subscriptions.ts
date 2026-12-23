@@ -3,9 +3,19 @@ import type { Database } from './database.ts'
 
 // The devices that asked for alerts, each with the profile it reads as.
 
+// The profile comes from its column too: a device saved before its settings carried profileId must still have its
+// alerts checked against that profile's own sources.
 export const listPushSubscriptions = (db: Database): AlertSettings[] => {
-  const rows = db.prepare('SELECT settings FROM push_subscriptions').all() as { settings: string }[]
-  return rows.map(row => JSON.parse(row.settings) as AlertSettings)
+  const rows = db.prepare('SELECT settings, profile_id FROM push_subscriptions').all() as {
+    settings: string
+    profile_id: number | null
+  }[]
+  return rows.map(row => {
+    const settings = JSON.parse(row.settings) as AlertSettings
+    return settings.profileId === undefined && row.profile_id !== null
+      ? { ...settings, profileId: row.profile_id }
+      : settings
+  })
 }
 
 export const savePushSubscription = (db: Database, profileId: number, settings: AlertSettings, now: number) => {

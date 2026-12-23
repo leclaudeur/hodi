@@ -74,7 +74,11 @@ describe('profiles', () => {
       state.readings.map(entry => [entry.id, entry.kind]),
       [['b', 'video']]
     )
-    assert.equal(new UserStore(db).listPushSubscriptions().length, 1)
+    // A device saved before its settings named the profile reads as the profile of its row.
+    assert.deepEqual(
+      new UserStore(db).listPushSubscriptions().map(settings => settings.profileId),
+      [1]
+    )
   })
 
   it('keeps each profile’s state apart', () => {
