@@ -2,7 +2,7 @@ import { Clock } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type AccountView, changeAccountRegion } from '../../../api.ts'
-import { timeZoneCity, timeZoneOffset } from '../../../lib/regions.ts'
+import { timeZoneCity, timeZoneLabel, timeZoneOffset } from '../../../lib/regions.ts'
 import { showError, showSaved } from '../../../lib/toast.ts'
 import { useIsPhone } from '../../../lib/use-media.ts'
 import { TimeZonePicker } from '../../household/RegionPickers.tsx'
@@ -28,7 +28,7 @@ const RegionCard = ({ account, onAccount }: { account: AccountView; onAccount: (
         <SettingRow
           label={t('settings.account.timeZone')}
           value={t('settings.account.timeZoneValue', {
-            zone: phone ? timeZoneCity(account.timeZone) : account.timeZone,
+            zone: phone ? timeZoneCity(account.timeZone) : timeZoneLabel(account.timeZone),
             offset: timeZoneOffset(account.timeZone)
           })}
           action={{ label: t('common.change'), icon: Clock, onClick: () => setPicking(true) }}

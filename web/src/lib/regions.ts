@@ -27,10 +27,19 @@ export const countries = () => {
 // "Europe/Brussels" reads "Brussels", its offset beside it.
 export const timeZoneCity = (timeZone: string) => (timeZone.split('/').pop() ?? timeZone).replaceAll('_', ' ')
 
+// "Tokyo · Asia", as the list of zones names it; "UTC" alone.
+export const timeZoneLabel = (timeZone: string) => {
+  const area = timeZone.includes('/') ? timeZone.split('/')[0] : null
+  return area ? `${timeZoneCity(timeZone)} · ${area}` : timeZoneCity(timeZone)
+}
+
+// "UTC+9" in every language: English browsers say GMT for the same offset.
 export const timeZoneOffset = (timeZone: string, at = new Date()) =>
-  new Intl.DateTimeFormat(getLanguage(), { timeZone, timeZoneName: 'shortOffset' })
-    .formatToParts(at)
-    .find(part => part.type === 'timeZoneName')?.value ?? ''
+  (
+    new Intl.DateTimeFormat(getLanguage(), { timeZone, timeZoneName: 'shortOffset' })
+      .formatToParts(at)
+      .find(part => part.type === 'timeZoneName')?.value ?? ''
+  ).replace(/^GMT/, 'UTC')
 
 export const TIME_ZONES = Intl.supportedValuesOf('timeZone')
 

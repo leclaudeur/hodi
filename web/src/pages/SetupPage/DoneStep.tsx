@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AiProviderInfo } from '../../api.ts'
 import { LANGUAGES, LANGUAGE_NAMES, setChosenLanguage, useLanguage } from '../../lib/i18n.ts'
-import { timeZoneOffset } from '../../lib/regions.ts'
+import { timeZoneLabel, timeZoneOffset } from '../../lib/regions.ts'
 import Button from '../../ui/Button.tsx'
 import Segmented from '../../ui/Segmented.tsx'
 import FormStatus from '../../ui/FormStatus.tsx'
@@ -57,7 +57,7 @@ const DoneStep = (props: DoneStepProps) => {
         />
         <SettingRow
           label={t('regions.timeZone')}
-          value={`${props.timeZone} · ${timeZoneOffset(props.timeZone)}`}
+          value={`${timeZoneLabel(props.timeZone)} · ${timeZoneOffset(props.timeZone)}`}
           action={{ label: t('common.change'), icon: Clock, onClick: () => setPicking(true) }}
         />
         <SettingRow label={t('setup.done.account')} hint={props.account} />

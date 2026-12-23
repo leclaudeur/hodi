@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TIME_ZONES, countries, timeZoneCity, timeZoneOffset } from '../../lib/regions.ts'
+import { TIME_ZONES, countries, timeZoneLabel, timeZoneOffset } from '../../lib/regions.ts'
 import PickerDialog from './PickerDialog.tsx'
 import RichText from '../../ui/RichText.tsx'
 
@@ -19,7 +19,7 @@ export const TimeZonePicker = ({ open, value, onPick, onClose }: PickerProps<str
       open
         ? TIME_ZONES.map(timeZone => ({
             value: timeZone,
-            label: `${timeZoneCity(timeZone)} · ${timeZone.split('/')[0]}`,
+            label: timeZoneLabel(timeZone),
             meta: timeZoneOffset(timeZone)
           }))
         : [],
