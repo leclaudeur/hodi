@@ -8,6 +8,7 @@ import Dialog from '../../ui/Dialog.tsx'
 import DialogActions from '../../ui/DialogActions.tsx'
 import FormStatus from '../../ui/FormStatus.tsx'
 import NewPasswordFields from '../../ui/NewPasswordFields.tsx'
+import { passwordStrength } from '../../lib/password-strength.ts'
 import householdStyles from '../household/Household.module.css'
 import ProfileForm, { type ProfileDraft } from './ProfileForm.tsx'
 
@@ -73,7 +74,7 @@ const PasswordStep = ({ draft, onBack, onCreated }: PasswordStepProps) => {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    if (password !== again) return
+    if (password !== again || passwordStrength(password).score === 0) return
     setBusy(true)
     setError(null)
     try {
@@ -101,7 +102,13 @@ const PasswordStep = ({ draft, onBack, onCreated }: PasswordStepProps) => {
       {error && <FormStatus tone="error">{error}</FormStatus>}
       <DialogActions>
         <Button onClick={onBack}>{t('common.back')}</Button>
-        <Button type="submit" look="primary" busy={busy} disabled={password === '' || password !== again}>
+        <Button
+          type="submit"
+          look="primary"
+          busy={busy}
+          // Off until the password is long enough, as the server would refuse it.
+          disabled={passwordStrength(password).score === 0 || password !== again}
+        >
           {t('children.create.button')}
         </Button>
       </DialogActions>
