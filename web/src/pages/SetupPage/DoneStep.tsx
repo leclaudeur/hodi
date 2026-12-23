@@ -60,11 +60,12 @@ const DoneStep = (props: DoneStepProps) => {
           value={`${timeZoneLabel(props.timeZone)} · ${timeZoneOffset(props.timeZone)}`}
           action={{ label: t('common.change'), icon: Clock, onClick: () => setPicking(true) }}
         />
-        <SettingRow label={t('setup.done.account')} hint={props.account} />
-        <SettingRow label={t('setup.done.household')} hint={props.profile} />
+        {/* What was chosen, each a value like the time zone's, not a grey hint. */}
+        <SettingRow label={t('setup.done.account')} value={props.account} />
+        <SettingRow label={t('setup.done.household')} value={props.profile} />
         <SettingRow
           label={t('setup.done.ai')}
-          hint={provider ? t('setup.done.keyChecked', { provider: provider.name }) : t('setup.ai.none')}
+          value={provider ? t('setup.done.keyChecked', { provider: provider.name }) : t('setup.ai.none')}
         />
       </div>
       {props.error && <FormStatus tone="error">{props.error}</FormStatus>}
