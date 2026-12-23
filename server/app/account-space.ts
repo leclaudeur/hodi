@@ -85,10 +85,6 @@ const mountProfiles = (api: express.Router, wiring: Wiring) => {
       accounts,
       signedInHere: request => wiring.session.sessionsOf(request).map(session => session.account.id),
       youngHere: request => youngHereOf(wiring.session.sessionsOf(request), accounts, devices),
-      youngOpened: request => {
-        for (const { account, device } of wiring.session.sessionsOf(request))
-          if (device && !device.youngHere) devices?.markYoungHere(account.id, device.id)
-      },
       trust: wiring.trust ?? undefined,
       twoFactor,
       onCreate: wiring.profileHooks.created,

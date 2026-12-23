@@ -122,8 +122,6 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 ### Security
 
 - **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
-- **An adult's profile asks for its password on a device where a teen or a child reads**, when no Code parental is
-  set, instead of opening at once.
 - **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`), each @username counted with the lookups of a minute.
 - **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one
   device, on one network across accounts (`sign_in.failures_per_network`), and on one account across networks

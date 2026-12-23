@@ -135,13 +135,9 @@ describe('opening a profile with a private profile, a Code parental or a trusted
   })
   after(() => close())
 
-  it('asks each parent without a code for their own password where a young account reads, never the young', async () => {
-    // Max reads on the tablet: a parent with no Code parental yet is never opened for free there.
-    assert.deepEqual(await locks(tablet), { Admin: 'password', Sophie: 'password', Max: null })
-    assert.equal((await call('PUT', '/profiles/current', tablet, { id: sophieId })).status, 403)
-    // A new window for the wrong passwords and codes counted below.
-    clock += 16 * 60_000
-    const opened = await call('PUT', '/profiles/current', tablet, { id: sophieId, password: SOPHIE.password })
+  it('opens every profile at once by default', async () => {
+    assert.deepEqual(await locks(tablet), { Admin: null, Sophie: null, Max: null })
+    const opened = await call('PUT', '/profiles/current', tablet, { id: sophieId })
     assert.equal(opened.status, 200)
     assert.equal(await chosen(after_(tablet, opened)), true)
   })
@@ -315,7 +311,7 @@ describe('opening a profile with a private profile, a Code parental or a trusted
     assert.equal((await locks(tablet)).Admin, 'password')
   })
 
-  it('asks the password again, not nothing, once private is off and the code is gone', async () => {
+  it('opens freely again once private is off and the code is gone', async () => {
     const off = await call('PUT', '/account/private', anthoPhone, { on: false })
     assert.equal(off.status, 200)
     // His profile stays open on the phone, now that the Code parental would open it.
@@ -324,9 +320,9 @@ describe('opening a profile with a private profile, a Code parental or a trusted
     assert.equal((await call('DELETE', '/account/parental-code', anthoPhone)).status, 403)
     const removed = await call('DELETE', '/account/parental-code', anthoPhone, { password: ANTHO.password })
     assert.equal(((await removed.json()) as { parentalCode: boolean }).parentalCode, false)
-    assert.deepEqual(await locks(tablet), { Admin: 'password', Sophie: 'code', Max: null })
+    assert.deepEqual(await locks(tablet), { Admin: null, Sophie: 'code', Max: null })
     await call('DELETE', '/account/parental-code', sophieLaptop, { password: SOPHIE.password })
-    assert.deepEqual(await locks(tablet), { Admin: 'password', Sophie: 'password', Max: null })
+    assert.deepEqual(await locks(tablet), { Admin: null, Sophie: null, Max: null })
   })
 
   it('never reads as another account signed in on the device from a profile id typed in the cookie', async () => {
@@ -345,19 +341,6 @@ describe('opening a profile with a private profile, a Code parental or a trusted
     // Signing out is Sophie's too: Antho stays signed in on the laptop.
     const left = after_(forged, await call('POST', '/logout', forged))
     assert.equal((await call('PUT', '/profiles/current', left, { id: 1, password: ANTHO.password })).status, 200)
-  })
-
-  it('asks on a parent’s own device once their young one’s profile was opened there', async () => {
-    // Sophie's laptop, where Max never signed in: her profile opens at once.
-    const off = await call('PUT', '/account/private', sophieLaptop, { on: false })
-    sophieLaptop = after_(sophieLaptop, off)
-    assert.deepEqual(await locks(sophieLaptop), { Sophie: null, Max: null })
-    // She lets Max read on it: from then on, going back to her profile asks her password.
-    const asMax = after_(sophieLaptop, await call('PUT', '/profiles/current', sophieLaptop, { id: maxId }))
-    assert.deepEqual(await locks(asMax), { Sophie: 'password', Max: null })
-    assert.equal((await call('PUT', '/profiles/current', asMax, { id: sophieId })).status, 403)
-    const back = await call('PUT', '/profiles/current', asMax, { id: sophieId, password: SOPHIE.password })
-    assert.equal(back.status, 200)
   })
 })
 

@@ -416,14 +416,13 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await proof.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByText('Oublié ? Le mot de passe du compte le remplace')).toBeVisible()
 
-  // Alex's account on the family tablet: once Zoé's profile has been read here, Alex's profile asks for the code.
+  // Alex's account on the family tablet: no young account signed in yet, Alex's profile opens at once.
   const device = await signIn(browser, 'Zoé')
   await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: /Alex/ }).click()
-  await device.getByLabel('Code parental').fill(PARENTAL_CODE)
   await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
-  // Zoé adds her own account: Alex's profile still asks for the code, its last digit opens it.
+  // Zoé adds her own account: Alex's profile now asks for the code, its last digit opens it.
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: 'Ajouter' }).click()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
