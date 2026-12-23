@@ -5,6 +5,10 @@ import { foldText } from '../../../shared/word-match.ts'
 import { useFloatingPanel } from '../lib/floating.ts'
 import styles from './ChoiceField.module.css'
 
+// Six options of 44 px and half of a seventh, with the list's padding: six fit whole, and a longer list shows it
+// scrolls.
+const LIST_MAX_HEIGHT = 6.5 * 44 + 14
+
 export interface Choice {
   id: string
   label: string
@@ -42,7 +46,7 @@ const useChoiceCombobox = ({ choices, selected, onChange, max = Infinity }: Comb
     ? []
     : choices.filter(choice => !selected.includes(choice.id) && foldText(choice.label).includes(foldText(query.trim())))
   const shown = open && offered.length > 0
-  const { attach, style: floatingStyle } = useFloatingPanel(shown, { stretch: true, maxHeight: 248 })
+  const { attach, style: floatingStyle } = useFloatingPanel(shown, { stretch: true, maxHeight: LIST_MAX_HEIGHT })
 
   const pick = (id: string) => {
     onChange([...selected, id])

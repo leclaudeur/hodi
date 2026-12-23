@@ -59,6 +59,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A list of choices shows six options whole** (a source's topics, a plugin's choices): the last one is no longer cut
+  off at the list's foot.
 - **A teen or a child opens Hodi in their parent's language**, not in the language of their device's browser.
 - **A source someone adds stays theirs.** Other accounts' apps no longer show it in their My sources and their feed
   until they add it from the catalogue.
