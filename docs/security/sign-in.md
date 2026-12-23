@@ -120,8 +120,10 @@ can still hold that one account's new sign-ins for 15 minutes, with 100 failures
 signed in keep working. An account's own count is never forgotten to make room for others, so failing on made-up
 addresses can't reset it.
 
-Tries that name no account (setup and invitation codes, checking whether an address is taken) have their own count:
-10 per client and 100 for all clients together, in the same window. They never block a sign-in.
+Tries that name no account (setup and invitation codes, a taken address or a refused AI key while joining with a code)
+have their own count: 10 per client and 100 for all clients together, in the same window. They never block a sign-in.
+Someone failing on purpose from several networks can hold every code join on the server for 15 minutes; sign-ins are
+untouched.
 
 A client is known by its connection's address. Behind a reverse proxy on the same machine or network, it is the last
 `X-Forwarded-For` entry or `X-Real-IP`, the one the proxy added. Bots trying passwords from the internet therefore

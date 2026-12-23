@@ -53,6 +53,20 @@ describe('joining with a code, its last steps', () => {
     }
   })
 
+  // One valid code must not let anyone test stolen keys through the server.
+  it('counts each refused key as a failed try', async () => {
+    const env = await startHousehold()
+    try {
+      const code = await invite(env)
+      const check = () => env.call('/codes/ai-check', '', 'POST', { code, provider: 'fake', key: 'sk-test-wrong1234' })
+      // The test's throttle allows 5 failures: the next check waits.
+      for (let tries = 0; tries < 5; tries++) assert.deepEqual(await (await check()).json(), { result: 'invalid' })
+      assert.equal((await check()).status, 429)
+    } finally {
+      env.close()
+    }
+  })
+
   it('keeps the language, the region and the key on the new account and its profile', async () => {
     const env = await startHousehold({ withUsers: true })
     try {

@@ -52,10 +52,10 @@ export const keepJoinSettings = (
 export const joinProviders = ({ providers = [] }: JoinSettingsOptions) => providersList(providers)
 
 // "Vérifier la clé" before the account exists: a request that costs no credits, on the click only, for whoever holds
-// a valid code.
+// a valid code. A refused key counts as a failed try, so one code can't test stolen keys through the server.
 export const mountJoinAiCheck = (
   router: express.Router,
-  { providers = [] }: JoinSettingsOptions,
+  { providers = [], throttle, now }: ResolvedJoinOptions,
   { validCode }: CodeHelpers
 ) => {
   router.post('/ai-check', async (request, response) => {
@@ -67,7 +67,9 @@ export const mountJoinAiCheck = (
       return
     }
     const ai = aiOf(providers, request.body)
-    response.json({ result: ai ? await ai.provider.checkKey(ai.key) : 'invalid' })
+    const result = ai ? await ai.provider.checkKey(ai.key) : 'invalid'
+    if (result === 'invalid') throttle.recordFailure(now(), clientAddressOf(request))
+    response.json({ result })
   })
 }
 
