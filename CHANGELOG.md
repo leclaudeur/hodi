@@ -48,6 +48,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A source someone adds stays theirs.** Other accounts' apps no longer show it in their My sources and their feed
+  until they add it from the catalogue.
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.

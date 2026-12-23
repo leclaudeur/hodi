@@ -55,3 +55,14 @@ export const readerCounts = (db: Database) =>
       }[]
     ).map(row => [row.source_id, row.n])
   )
+
+// A source came into the catalogue: every other person's devices hear it is off for them. Every profile of the server,
+// not only the ones the request reads as, or the others' apps keep showing it as theirs.
+export const tellOthersOfNewSource = (
+  profiles: { everyone: () => { id: number }[] },
+  sourcesOf: (profileId: number) => { catalogueChanged: (now: number) => void },
+  exceptId: number | null,
+  now: number
+) => {
+  for (const profile of profiles.everyone()) if (profile.id !== exceptId) sourcesOf(profile.id).catalogueChanged(now)
+}

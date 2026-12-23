@@ -10,7 +10,17 @@ import { SourceStore } from '../db/source-store.ts'
 import { UserStore } from '../db/user-store.ts'
 import { parseCatalog } from '../news/catalog.ts'
 import { NewsService } from '../news/news-service.ts'
-import { addMySources, mySources, readerCounts, removeMySource, sourcesOff, withSourcesOff } from '../db/my-sources.ts'
+import {
+  addMySources,
+  mySources,
+  readerCounts,
+  removeMySource,
+  sourcesOff,
+  tellOthersOfNewSource,
+  withSourcesOff
+} from '../db/my-sources.ts'
+import { asReaders } from '../db/reader-scope.ts'
+import { UserAccountStore } from '../db/user-account-store.ts'
 
 const MIGRATION = 'CREATE TABLE my_sources'
 
@@ -103,5 +113,26 @@ describe('« Mes sources » at setup', () => {
     const options = { sources: { store: new SourceStore(db), file }, news, profiles, users, now: () => 5 }
     onSetUpOf(options as unknown as Options)('fr', null)
     assert.deepEqual(users(claire.id).sources.mine(), ['rtl'])
+  })
+
+  // Bea adds a source from her own device, whose request reads as her alone: Alex's devices must still hear of it, or
+  // his app keeps its old list and shows Bea's source as his own.
+  it('tells every other account of a new source, not only the ones the request reads as', () => {
+    const db = openDatabase(':memory:')
+    const profiles = new ProfileStore(db)
+    const accounts = new UserAccountStore(db)
+    const own = (email: string, name: string) => {
+      const account = accounts.create(email, 'unused-hash', 0)!
+      const profile = profiles.create(name, 'world', 0)!
+      accounts.linkProfile(account.id, profile.id)
+      return { account, profile }
+    }
+    const alex = own('alex@example.com', 'Alex')
+    const bea = own('bea@example.com', 'Bea')
+    const users = (id: number) => new UserStore(db, id)
+    const before = users(alex.profile.id).revision
+    asReaders([bea.account.id], () => tellOthersOfNewSource(profiles, id => users(id).sources, bea.profile.id, 5))
+    assert.equal(users(alex.profile.id).revision, before + 1)
+    assert.equal(users(bea.profile.id).revision, 0)
   })
 })

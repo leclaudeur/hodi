@@ -13,6 +13,7 @@ import { sourceRoutes } from '../http/source-routes.ts'
 import { sourceViewRoutes } from '../http/source-view-routes.ts'
 import { userRoutes } from '../http/user-routes.ts'
 import { mySourcesRoutes } from '../http/my-sources-routes.ts'
+import { tellOthersOfNewSource } from '../db/my-sources.ts'
 import { allSources } from '../news/catalog.ts'
 import { accountAsking } from '../http/proof.ts'
 import { SOURCE_REPORT, sourceReportKey, sourceReportNotice } from '../notices/source-report.ts'
@@ -131,11 +132,9 @@ const mountSources = (api: express.Router, wiring: Wiring) => {
   if (!sources) return
   const reviews = sources.reviews
   // Everyone else's list hears of one more in the catalogue.
-  const toOthers = (profileId: number | null) =>
-    profiles
-      ?.list()
-      .filter(profile => profile.id !== profileId)
-      .forEach(profile => users?.(profile.id).sources.catalogueChanged(now()))
+  const toOthers = (profileId: number | null) => {
+    if (profiles && users) tellOthersOfNewSource(profiles, id => users(id).sources, profileId, now())
+  }
   api.use(
     '/sources',
     sourceRoutes({
