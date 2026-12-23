@@ -346,3 +346,12 @@ body:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+/* A password or an address the browser filled in keeps the field's own colours, not the browser's flat block. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  transition: background-color 100000s 0s;
+}
