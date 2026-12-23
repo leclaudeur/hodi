@@ -228,7 +228,10 @@ describe('two families on one server', () => {
     // Fetched for Marc first, so the server holds its article.
     await call('/topics/monde?fresh=1', martin)
     await news.whenChecksIdle()
-    assert.match(await (await call('/topics/monde', martin)).text(), /Un article secret/)
+    const { items } = (await (await call('/topics/monde', martin)).json()) as { items: { id: string; title: string }[] }
+    const secret = items.find(item => item.title === 'Un article secret')
+    assert.ok(secret)
+    assert.equal((await call(`/articles/${secret.id}`, dupont)).status, 404)
     assert.match(await (await call(feed, martin)).text(), /Un article secret/)
     for (const screen of ['/topics', '/me', '/sources', '/topics/monde', feed, '/search?q=secret']) {
       assert.doesNotMatch(await (await call(screen, dupont)).text(), /secret/i, screen)
