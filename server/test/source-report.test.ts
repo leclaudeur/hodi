@@ -184,6 +184,19 @@ describe('Signaler a source', () => {
     assert.equal((db.prepare('SELECT COUNT(*) AS n FROM source_reports').get() as { n: number }).n, 0)
   })
 
+  // Ignored as misleading, then said to be illegal: a more serious reason is worth the admin's look again.
+  it('hears an ignored account again at once when its reason gets more serious', async () => {
+    const { post, told } = start()
+    const id = await addSource(post)
+    await post(`/sources/${id}/report`, { reason: 'misleading' }, 3)
+    await post(`/reports/${id}`, { decision: 'ignore' })
+    await post(`/sources/${id}/report`, { reason: 'other' }, 3)
+    await post(`/sources/${id}/report`, { reason: 'misleading' }, 3)
+    assert.deepEqual(told, ['gamma.example'])
+    await post(`/sources/${id}/report`, { reason: 'illegal' }, 3)
+    assert.deepEqual(told, ['gamma.example', 'gamma.example'])
+  })
+
   it('forgets an account’s reports with the account', () => {
     const { db, reports } = start()
     const account = new UserAccountStore(db).create('r@example.com', 'unused-hash', 0)!

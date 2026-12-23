@@ -16,6 +16,13 @@ export const IGNORED_MS = CONFIG.sources.reportIgnoredFor
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+// The reasons from the most serious on, for SQL: a reason earlier in it outranks a later one.
+const SEVERITY = `,${REPORT_REASONS.join(',')},`
+
+// Still ignored: ignored less than 30 days ago, and no more serious than what was ignored, whose reason it keeps.
+const STAYS_IGNORED = `ignored_at > ?
+  AND instr(?, ',' || excluded.reason || ',') >= instr(?, ',' || source_reports.reason || ',')`
+
 export interface SourceReports {
   sourceId: string
   count: number
@@ -46,16 +53,20 @@ export class SourceReportStore {
   }
 
   // An account reporting again only changes its reason; one whose report the admin ignored less than 30 days ago
-  // stays ignored. true: the first report waiting for the admin on this source.
+  // stays ignored, unless its new reason is more serious (Illégale after Haineuse). true: the first report waiting
+  // for the admin on this source.
   report(sourceId: string, accountId: number, reason: ReportReason, now: number): boolean {
     const first = this.get(sourceId) === null
+    const ignoredArgs = [now - IGNORED_MS, SEVERITY, SEVERITY]
     this.#db
       .prepare(
         `INSERT INTO source_reports (source_id, reporter, reason, at) VALUES (?, ?, ?, ?)
-         ON CONFLICT (source_id, reporter) DO UPDATE SET reason = excluded.reason, at = excluded.at,
-           ignored_at = CASE WHEN ignored_at > ? THEN ignored_at END`
+         ON CONFLICT (source_id, reporter) DO UPDATE SET
+           reason = CASE WHEN ${STAYS_IGNORED} THEN source_reports.reason ELSE excluded.reason END,
+           at = excluded.at,
+           ignored_at = CASE WHEN ${STAYS_IGNORED} THEN ignored_at END`
       )
-      .run(sourceId, `a${accountId}`, reason, now, now - IGNORED_MS)
+      .run(sourceId, `a${accountId}`, reason, now, ...ignoredArgs, ...ignoredArgs)
     return first && this.get(sourceId) !== null
   }
 
