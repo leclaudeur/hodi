@@ -18,6 +18,10 @@ const CORE_KINDS: Record<string, () => { label: string; hint: string }> = {
     label: t('server.notifications.sourceReport.label'),
     hint: t('server.notifications.sourceReport.hint')
   }),
+  'share-report': () => ({
+    label: t('server.notifications.shareReport.label'),
+    hint: t('server.notifications.shareReport.hint')
+  }),
   'weekly-report': () => ({
     label: t('server.notifications.weeklyReport.label'),
     hint: t('server.notifications.weeklyReport.hint')

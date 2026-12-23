@@ -52,6 +52,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   until they add it from the catalogue.
 - **A source waiting for the admin's approval stays its adder's alone**: other accounts no longer get its name or its
   id in their themes or their settings.
+- **Server › Alerts names the reported shares' row** (it showed a raw key).
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.

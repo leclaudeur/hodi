@@ -26,6 +26,14 @@ describe('the rows of Serveur › Notifications', () => {
     expect(noticeGroups([report], 'fr').map(group => group.name)).toEqual(['Serveur'])
   })
 
+  // Every kind the server declares in server/notices: a raw key such as « share-report » never shows as a row's name.
+  it('has a text for each of the core’s kinds', () => {
+    for (const key of ['code-request', 'source-review', 'source-report', 'share-report', 'weekly-report']) {
+      const core = { ...kind(key, null), id: `core:${key}`, label: null, translations: {} }
+      expect(noticeTexts(core, 'fr').label).not.toBe(key)
+    }
+  })
+
   it('groups the kinds under each plugin’s name, in the server’s order', () => {
     const other = { id: 'club', name: 'Club', translations: {} }
     const groups = noticeGroups([kind('household'), kind('match', other), kind('waitlist')], 'en')
