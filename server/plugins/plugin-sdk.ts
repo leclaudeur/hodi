@@ -3,7 +3,7 @@ import { OUTDATED_API } from './manifest.ts'
 
 // The plugin SDK this Hodi comes with (plugin-sdk/package.json, released together; a test keeps them equal). Its
 // build writes its version into each plugin.json as `sdk`.
-export const PLUGIN_SDK = '1.0.0-beta.7'
+export const PLUGIN_SDK = '1.0.0-beta.8'
 // The oldest SDK whose plugins still run here, raised when Hodi changes what plugins rely on within the same API. A
 // plugin without `sdk` was built before the SDK wrote it: it is as outdated as one written for API 1.
 export const OLDEST_PLUGIN_SDK = '1.0.0-beta.7'

@@ -10,6 +10,11 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+## [1.0.0-beta.8] - 2026-12-23
+
+Needs a Hodi released after 1.0.0-beta.14: an older one refuses a plugin built with this version. Plugins built with
+1.0.0-beta.7 keep running.
+
 ### Added
 
 - **A server section can show a count in the sidebar.** `serverSections[].useCount` is a hook that returns how many
