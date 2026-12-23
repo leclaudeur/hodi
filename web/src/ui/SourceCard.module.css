@@ -148,6 +148,7 @@
   margin: auto -16px 0;
   padding: 12px 16px;
   border-top: 1px solid var(--border);
+  container: source-card / inline-size;
 }
 
 /* Room between the content and the footer, which sits at the card's foot. */
@@ -168,6 +169,25 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+/* A labelled main action, which gives way to its round when the card is too narrow for it and every other round. */
+.footer .narrowOnly {
+  display: none;
+}
+
+@container source-card (max-width: 290px) {
+  .footer .wideOnly {
+    display: none;
+  }
+
+  .footer .narrowOnly {
+    display: inline-flex;
+  }
+
+  .footerSide:has(> :nth-child(4)) {
+    gap: 4px;
+  }
 }
 
 /* The logo in a round: the avatar's square corners rounded off. */

@@ -109,15 +109,27 @@ const MySourceCard = (props: MySourceCardProps) => {
       corner={<SourceReaders readers={source.readers} />}
       badge={<Badge source={source} low={low} />}
       start={
-        <Button
-          compact
-          look="danger"
-          icon={Minus}
-          aria-label={t('catalogue.remove', { name: source.name })}
-          onClick={onTakeOut}
-        >
-          {t('sourceCard.remove')}
-        </Button>
+        <>
+          <Button
+            compact
+            look="danger"
+            icon={Minus}
+            className={styles.wideOnly}
+            aria-label={t('catalogue.remove', { name: source.name })}
+            onClick={onTakeOut}
+          >
+            {t('sourceCard.remove')}
+          </Button>
+          <RoundButton
+            size={34}
+            variant="danger"
+            icon={Minus}
+            className={styles.narrowOnly}
+            label={t('catalogue.remove', { name: source.name })}
+            title={t('sourceCard.remove')}
+            onClick={onTakeOut}
+          />
+        </>
       }
       end={<OtherActions {...props} />}
     />
