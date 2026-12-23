@@ -421,7 +421,7 @@
     "backToProfiles": "Retour aux profils",
     "perDayCount": "{{count}} / jour",
     "channels": "Chaînes YouTube",
-    "devices": "Appareils",
+    "devices": "Connexion",
     "removeDevice": "Retirer",
     "removeDeviceLabel": "Retirer {{device}}",
     "deviceRemoved": "{{device}} retiré",
