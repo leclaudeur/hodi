@@ -59,6 +59,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A teen or a child opens Hodi in their parent's language**, not in the language of their device's browser.
 - **A source someone adds stays theirs.** Other accounts' apps no longer show it in their My sources and their feed
   until they add it from the catalogue.
 - **A source waiting for the admin's approval stays its adder's alone**: other accounts no longer get its name or its

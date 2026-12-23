@@ -31,6 +31,8 @@ export interface YoungAccountRoutesOptions {
   now: () => number
   // A new profile: the plugins and the young one's sources hear of it.
   onCreate?: (profileId: number) => void
+  // What the new profile takes from its parent's, open here (its language): it opens Hodi as the parent reads it.
+  inherit?: (profileId: number, parentProfileId: number) => void
   // What else goes with a deleted profile, before it goes.
   onDeleteProfile?: (profileId: number) => void
   onAccountDeleted?: (accountId: number) => void
@@ -101,7 +103,7 @@ const perMinute = (options: YoungAccountRoutesOptions, name: string) =>
 type ParentOf = (request: express.Request, response: express.Response) => UserAccount | null
 
 const mountCreateRoute = (router: express.Router, options: YoungAccountRoutesOptions, parentOf: ParentOf) => {
-  const { accounts, profiles, young, now, onCreate } = options
+  const { accounts, profiles, young, now, onCreate, inherit } = options
   router.post('/', perMinute(options, 'young-create'), async (request, response) => {
     const parent = parentOf(request, response)
     if (!parent) return
@@ -124,6 +126,7 @@ const mountCreateRoute = (router: express.Router, options: YoungAccountRoutesOpt
       response.status(409).json({ error: 'limit' })
       return
     }
+    inherit?.(child.profileId, profileIdOf(response))
     onCreate?.(child.profileId)
     response.status(201).json(child)
   })

@@ -12,6 +12,7 @@ import { sourceRequestMeRoutes, sourceRequestRoutes } from '../http/source-reque
 import { youngAccountRoutes } from '../http/young-account-routes.ts'
 import { youthGate, youthMeRoutes, youthProfileRoutes } from '../http/youth-routes.ts'
 import { textsIn } from '../i18n.ts'
+import { isLanguage } from '../../shared/i18n.ts'
 import { youngHereOf } from '../http/profile-guard.ts'
 import type { Wiring } from './wiring.ts'
 
@@ -32,6 +33,11 @@ const mountAccount = (api: express.Router, wiring: Wiring) => {
         checkProof: wiring.checkProof,
         now,
         onCreate: profileHooks.created,
+        inherit: (child, parent) => {
+          const own = options.users?.(parent).preferences()?.language
+          const language = isLanguage(own) ? own : options.install.get().language
+          options.users?.(child).setPreferences({ language }, now())
+        },
         onDeleteProfile: id => profileHooks.deleted(id),
         onAccountDeleted: id => plugins?.accountDeleted(id)
       })
