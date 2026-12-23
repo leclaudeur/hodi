@@ -37,6 +37,9 @@ const JoinPage = ({ initialCode = '', onBack, onDone }: JoinPageProps) => {
   const join = useJoin(initialCode, onDone)
   // Back on Connexion, or in the app with the profile's own colour: the default one meanwhile.
   useEffect(() => () => showAccent(null), [])
+  // The colour picked on "who" stays the app's for the steps after it, as in the first install.
+  const color = join.answers.profile?.color ?? null
+  useEffect(() => showAccent(color), [color, join.step])
   return <SetupFrame>{stepContent(join, onBack)}</SetupFrame>
 }
 
