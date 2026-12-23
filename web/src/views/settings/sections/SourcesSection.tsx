@@ -102,7 +102,8 @@ const cardOf = (page: SourcesPage) => (source: SourceStatus) => {
       low={low}
       replace={replace}
       retopic={retopic}
-      deletable={mine && !reader.young && source.addedBy !== undefined}
+      // Deleting takes it from everyone who reads it: the server's admin's call. The others take it out of theirs.
+      deletable={reader.admin && source.addedBy !== undefined}
       removing={actions.removing === source.id}
       onRemove={() => actions.remove(source)}
       onTakeOut={() => page.takeOut(source)}
