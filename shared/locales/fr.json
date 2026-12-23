@@ -2745,6 +2745,7 @@
   },
   "shareReport": {
     "button": "Signaler",
+    "reported": "Signalé",
     "label": "Signaler le partage de {{name}}",
     "title": "Signaler ce partage",
     "intro": "Seul l’admin du serveur le voit, sans que ton nom lui soit montré. Rien ne change pour <b>{{name}}</b> avant sa décision.",
