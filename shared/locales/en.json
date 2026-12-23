@@ -286,7 +286,7 @@
     "openFailed": "This profile can’t be opened right now.",
     "switch": "Switch profile",
     "switchFrom": "{{name}}, switch profile",
-    "create": "New profile",
+    "create": "Add a child",
     "yours": "{{name}} (you)",
     "of": "{{name}}’s profile",
     "loadFailed": "The profiles couldn’t be loaded. Reload the page in a moment.",

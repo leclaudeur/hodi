@@ -286,7 +286,7 @@
     "openFailed": "Impossible d’ouvrir ce profil pour le moment.",
     "switch": "Changer de profil",
     "switchFrom": "{{name}}, changer de profil",
-    "create": "Créer un profil",
+    "create": "Ajouter un enfant",
     "yours": "{{name}}, mon profil",
     "of": "Profil de {{name}}",
     "loadFailed": "Impossible de charger les profils. Recharge la page dans un instant.",
