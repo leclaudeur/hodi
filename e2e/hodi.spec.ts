@@ -386,6 +386,8 @@ test('signs Zoé’s own tablet in with her username, which opens her profile on
 test('opens a parent with their Code parental, and a private profile with its password unless trusted', async ({
   browser
 }) => {
+  // Four app codes, each in its own 30 s step: the waits for them alone can take two minutes.
+  test.setTimeout(180_000)
   // Sam makes the profile private, with the password it will ask for.
   const own = await browser.newPage()
   await own.goto('/')
@@ -472,11 +474,13 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await device.getByRole('button', { name: /Sam/ }).click()
   await expect(device.getByRole('textbox', { name: 'Mot de passe', exact: true })).toBeVisible()
 
-  // A forgotten code: Alex's password opens Alex's profile instead.
+  // A forgotten code: Alex's password opens Alex's profile instead, with Alex's app's code as Alex has two steps on.
   await device.getByRole('button', { name: 'Retour' }).click()
   await device.getByRole('button', { name: /Alex/ }).click()
   await device.getByRole('button', { name: 'Code oublié ? Le mot de passe du compte' }).click()
   await device.getByRole('textbox', { name: /mot de passe/i }).fill(PASSWORD)
+  await device.getByRole('button', { name: 'Ouvrir' }).click()
+  await device.getByLabel('Code de l’app d’authentification').fill(await appCode())
   await device.getByRole('button', { name: 'Ouvrir' }).click()
   await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
 
