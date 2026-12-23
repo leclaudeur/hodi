@@ -2392,7 +2392,7 @@
         "textFeed": "This feed of <b>{{host}}</b> is blocked alone: the rest of the site is untouched, and nobody can add it again.",
         "erased_one": "Its source leaves every account’s list, with everything read of it on the server.",
         "erased_other": "Its {{count}} sources leave every account’s list, with everything read of them on the server.",
-        "account": "The account that added it is erased with all it holds, and its address blocked, without you knowing which.",
+        "account": "The account that added it is erased with all it holds and the teens and children only it looks after, and its address blocked, without you knowing which.",
         "final": "<b>What is erased never comes back</b>: <i>Unblock</i> only lets the site be added again later.",
         "failed": "The block could not be prepared. Try again in a moment."
       }

@@ -2392,7 +2392,7 @@
         "textFeed": "Ce flux de <b>{{host}}</b> est bloqué, seul : le reste du site n’est pas touché, et plus personne ne pourra l’ajouter.",
         "erased_one": "Sa source quitte les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
         "erased_other": "Ses {{count}} sources quittent les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
-        "account": "Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient, et son adresse est bloquée, sans que tu saches lequel.",
+        "account": "Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient et les ados et enfants dont il est le seul parent, et son adresse est bloquée, sans que tu saches lequel.",
         "final": "<b>Ce qui est effacé ne revient pas</b> : <i>Débloquer</i> permet seulement de rajouter le site plus tard.",
         "failed": "Impossible de préparer le blocage. Réessaie dans un instant."
       }
