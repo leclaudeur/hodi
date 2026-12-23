@@ -180,6 +180,7 @@
     "connect": "Connect a device",
     "handle": "Username",
     "handleFree": "@{{handle}} is free.",
+    "handleFreeOnce": "@{{handle}} is free. Once saved, it stays for 30 days.",
     "handleTaken": "@{{handle}} is taken. Try @{{other}}.",
     "handleRules": "3 to 20 letters, digits, dots or _",
     "handleLocked": "You can change it on {{date}}.",

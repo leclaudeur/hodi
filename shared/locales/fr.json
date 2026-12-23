@@ -180,6 +180,7 @@
     "connect": "Connecter un appareil",
     "handle": "Identifiant",
     "handleFree": "@{{handle}} est libre.",
+    "handleFreeOnce": "@{{handle}} est libre. Une fois enregistré, il ne change plus pendant 30 jours.",
     "handleTaken": "@{{handle}} est déjà pris. Essaie @{{other}}.",
     "handleRules": "3 à 20 lettres, chiffres, points ou _",
     "handleLocked": "Tu pourras le changer le {{date}}.",

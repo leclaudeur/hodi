@@ -84,11 +84,13 @@ const dayOf = (at: number) =>
 const HandleStatusLine = ({
   handle,
   lockedUntil,
-  fixed
+  fixed,
+  changing
 }: {
   handle: Handle
   lockedUntil: number | null
   fixed: boolean
+  changing: boolean
 }) => {
   const { t } = useTranslation()
   const { value, status, suggestion } = handle
@@ -96,7 +98,13 @@ const HandleStatusLine = ({
   if (lockedUntil !== null)
     return <StatusLine tone="info">{t('profileForm.handleLocked', { date: dayOf(lockedUntil) })}</StatusLine>
   if (status === 'own') return <StatusLine tone="info">{t('profileForm.handleEvery')}</StatusLine>
-  if (status === 'free') return <StatusLine tone="success">{t('profileForm.handleFree', { handle: value })}</StatusLine>
+  // A change in Mon compte locks it for 30 days: said before saving, not after.
+  if (status === 'free')
+    return (
+      <StatusLine tone="success">
+        {t(changing ? 'profileForm.handleFreeOnce' : 'profileForm.handleFree', { handle: value })}
+      </StatusLine>
+    )
   if (status === 'taken')
     return <StatusLine tone="error">{t('profileForm.handleTaken', { handle: value, other: suggestion })}</StatusLine>
   return <StatusLine tone={status === 'invalid' ? 'error' : 'info'}>{t('profileForm.handleRules')}</StatusLine>
@@ -111,7 +119,7 @@ interface HandleFieldProps {
 }
 
 // « Identifiant »: unique on the server, for friends and mentions. Its "@" sits where the other fields have their icon.
-const HandleField = ({ handle, lockedUntil = null, fixed = false }: HandleFieldProps) => {
+const HandleField = ({ handle, lockedUntil, fixed = false }: HandleFieldProps) => {
   const { t } = useTranslation()
   const id = useId()
   return (
@@ -125,7 +133,7 @@ const HandleField = ({ handle, lockedUntil = null, fixed = false }: HandleFieldP
           id={id}
           type="text"
           value={handle.value}
-          readOnly={lockedUntil !== null}
+          readOnly={lockedUntil != null}
           disabled={fixed}
           autoComplete="off"
           autoCapitalize="none"
@@ -135,7 +143,13 @@ const HandleField = ({ handle, lockedUntil = null, fixed = false }: HandleFieldP
           onChange={event => handle.onHandle(event.target.value.trim().replace(/^@/, '').toLowerCase())}
         />
       </span>
-      <HandleStatusLine handle={handle} lockedUntil={lockedUntil} fixed={fixed} />
+      <HandleStatusLine
+        handle={handle}
+        lockedUntil={lockedUntil ?? null}
+        fixed={fixed}
+        // Given by Mon compte only, where the account already has one.
+        changing={lockedUntil !== undefined}
+      />
     </div>
   )
 }
