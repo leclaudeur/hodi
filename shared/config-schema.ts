@@ -270,6 +270,7 @@ export const CONFIG_SCHEMA = {
     searchMinLength: 'count',
     userStateRefreshAfter: 'duration',
     sharesRefreshEvery: 'duration',
+    serverInboxRefreshEvery: 'duration',
     listenStaleAfter: 'duration',
     offlineKept: 'count',
     offlineStartDelay: 'duration',

@@ -703,6 +703,8 @@ app:
   user_state_refresh_after: 1m
   # While the app is on screen, « Partages » and its badge ask for new shares this often.
   shares_refresh_every: 2m
+  # Serveur › À traiter and its badge, likewise.
+  server_inbox_refresh_every: 1m
   listen_stale_after: 10m
   # The day's summary is not asked again within this time.
   daily_summary_fresh_for: 30s

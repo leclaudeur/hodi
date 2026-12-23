@@ -60,6 +60,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **After "Too many attempts" when joining with a code, Continue stays off until the wait is over.**
 - **Shared keeps a read share, greyed**, so it can still be reported or muted; _Hide_ removes it, as in any list. A share of an article already read now shows too.
 - **A new share shows its count on Shared's menu item** while the app stays open, without a reload.
+- **Server › To do and its badge follow new requests and decisions** without a reload.
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.

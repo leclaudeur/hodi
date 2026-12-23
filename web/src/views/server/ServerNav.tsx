@@ -13,7 +13,7 @@ import {
   Puzzle,
   UserRound
 } from 'lucide-react'
-import { type ComponentType, type ReactNode, useEffect, useState } from 'react'
+import { type ComponentType, type ReactNode, useCallback, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { SUPPORT_URL, getServerInbox } from '../../api.ts'
@@ -30,6 +30,7 @@ import navStyles from '../settings/SettingsNav.module.css'
 import styles from './Server.module.css'
 import inboxStyles from './ServerInbox.module.css'
 import { pluginName, pluginDescription } from '../../plugins/plugin-texts.ts'
+import { useInboxRefresh } from './inbox/use-inbox.ts'
 
 interface Entry {
   // What the sidebar marks as open: a section's id, or plugin/<id>/<section> (serverPluginKey).
@@ -48,18 +49,17 @@ interface Entry {
 export const serverPluginKey = (plugin: string, section: string) => `plugin/${plugin}/${section}`
 
 // The server's sections, in groups, as Réglages lists its own; each plugin's own group under them, named after it.
-// How many requests wait in Notifications, read again at each change of page (one may have just been handled).
+// How many requests wait in À traiter, read again as its list is (one may have just been handled).
 const useWaiting = () => {
   const [waiting, setWaiting] = useState(0)
-  useEffect(() => {
-    const read = () =>
+  const read = useCallback(
+    () =>
       void getServerInbox()
         .then(answer => setWaiting(answer.waiting))
-        .catch(() => {})
-    read()
-    window.addEventListener('hashchange', read)
-    return () => window.removeEventListener('hashchange', read)
-  }, [])
+        .catch(() => {}),
+    []
+  )
+  useInboxRefresh(read)
   return waiting
 }
 
