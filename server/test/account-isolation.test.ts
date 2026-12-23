@@ -19,7 +19,7 @@ import { UserStore } from '../db/user-store.ts'
 import { YouthStore } from '../db/youth-store.ts'
 import { parseCatalog } from '../news/catalog.ts'
 import { NewsService } from '../news/news-service.ts'
-import { fakeFetch } from './helpers/news.ts'
+import { articlePage, fakeFetch, rssFeed } from './helpers/news.ts'
 
 const PASSWORD = 'une phrase de passe assez longue'
 const DUPONT = 'claire@example.com'
@@ -70,7 +70,17 @@ describe('two families on one server', () => {
     }
     const catalog = parseCatalog('topics:\n  - id: monde\n    label: Monde\n    sources: []\n')
     const accounts = new UserAccountStore(db)
-    news = new NewsService(catalog, { fetchText: fakeFetch({}).fetchText, log: () => {} })
+    // Marc's secret site, which only he reads while it waits in À traiter.
+    const secretFeed = rssFeed([
+      { title: 'Un article secret', link: 'https://secret.example/a', date: new Date().toUTCString() }
+    ])
+    news = new NewsService(catalog, {
+      fetchText: fakeFetch({
+        'https://secret.example/feed': secretFeed,
+        'https://secret.example/a': articlePage('Un article secret')
+      }).fetchText,
+      log: () => {}
+    })
     const server = createApp(config, {
       news,
       profiles: new ProfileStore(db),
@@ -197,7 +207,7 @@ describe('two families on one server', () => {
   })
 
   // A source Marc added waits in À traiter: until the admin accepts it, it is his alone, its name and its id included.
-  it("keeps a source waiting in À traiter out of Claire's lists and preferences", async () => {
+  it("keeps a source waiting in À traiter out of Claire's lists, articles and preferences", async () => {
     const source = {
       id: 'p9-secret',
       name: 'Le site secret',
@@ -214,8 +224,14 @@ describe('two families on one server', () => {
     news.addSource(source, 'topic', ['monde'])
     new SourceReviewStore(db).ask(source.id, now)
     new UserStore(db, martinAdmin).sources.add([source.id], now)
-    for (const screen of ['/topics', '/me', '/sources']) {
-      assert.doesNotMatch(await (await call(screen, dupont)).text(), /secret/, screen)
+    const feed = '/feed?tz=Europe%2FBrussels'
+    // Fetched for Marc first, so the server holds its article.
+    await call('/topics/monde?fresh=1', martin)
+    await news.whenChecksIdle()
+    assert.match(await (await call('/topics/monde', martin)).text(), /Un article secret/)
+    assert.match(await (await call(feed, martin)).text(), /Un article secret/)
+    for (const screen of ['/topics', '/me', '/sources', '/topics/monde', feed, '/search?q=secret']) {
+      assert.doesNotMatch(await (await call(screen, dupont)).text(), /secret/i, screen)
     }
     assert.match(await (await call('/topics', martin)).text(), /Le site secret/)
   })

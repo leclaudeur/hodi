@@ -86,6 +86,16 @@ const youthSourcesOf = ({ youth, sources, users, profiles, news, now }: Options)
       })
     : null
 
+// The sources out of the catalogue that a profile does not read itself.
+const outOfReachOf =
+  ({ sources, users }: Options) =>
+  (profileId: number) => {
+    const out = sources?.reviews?.unlisted()
+    if (!out?.size || !users) return []
+    const mine = new Set(users(profileId).sources.mine())
+    return [...out].filter(id => !mine.has(id))
+  }
+
 export const wiringOf = (config: Config, appOptions: AppOptions): Wiring => {
   const options = withDefaults(appOptions)
   const { accounts, devices, news, users, profiles, now } = options
@@ -103,7 +113,7 @@ export const wiringOf = (config: Config, appOptions: AppOptions): Wiring => {
     ...proofsOf(options, session),
     householdOptions,
     youthSources,
-    reader: readerContext({ news, users, profiles, youthSources }),
+    reader: readerContext({ news, users, profiles, youthSources, outOfReach: outOfReachOf(options) }),
     profileHooks: profileHooksOf(options, youthSources)
   }
 }

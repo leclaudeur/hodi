@@ -12,22 +12,31 @@ export const readerContext = ({
   news,
   users,
   profiles,
-  youthSources
+  youthSources,
+  outOfReach = () => []
 }: {
   news: NewsService
   users?: (profileId: number) => UserStore
   profiles?: ProfileStore
   youthSources: YouthSources | null
+  // Sources out of the catalogue (waiting in À traiter, or refused) that this profile does not read: never in its lists.
+  outOfReach?: (profileId: number) => string[]
 }) => {
   // What a young profile's parents did not turn on; null for an adult.
   const youthLockOf = (response: express.Response) => {
     const profile = profiles?.get(profileIdOf(response))
     return profile && youthSources ? youthSources.lock(profile) : null
   }
-  // Its lists and articles, cut to that.
+  // Its lists and articles, cut to that, and to the sources it may know of: the web app hides the rest by the
+  // preferences' hiddenSources, which never name a source out of the catalogue.
   const youthFilterOf = (response: express.Response) => {
     const lock = youthLockOf(response)
-    return lock ? youthFilter(lock) : null
+    const away = outOfReach(profileIdOf(response))
+    if (!lock && away.length === 0) return null
+    return youthFilter({
+      hiddenSources: [...(lock?.hiddenSources ?? []), ...away],
+      hiddenTopics: lock?.hiddenTopics ?? []
+    })
   }
   // What the profile turned off, for the lists the server picks from (À la une, trends, Résumé du jour).
   const filterOf = (response: express.Response) => {
