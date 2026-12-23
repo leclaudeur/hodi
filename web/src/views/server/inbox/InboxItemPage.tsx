@@ -19,20 +19,27 @@ const InboxItemPage = ({
   reviews,
   reports,
   shares,
-  layout
+  layout,
+  nothingWaits = false
 }: {
   item: InboxItem | null
   reviews: SourceReview[]
   reports: SourceReportView[]
   shares: ShareReportView[]
   layout: Layout
+  // Nothing left to handle: the pane says the next request opens here, not to pick one from an empty list.
+  nothingWaits?: boolean
 }) => {
   const { t, i18n } = useTranslation()
   const texts = item && textsOf(item, i18n.language)
   if (!item || !texts)
     return (
       <SectionPage title={t('server.titles.inbox')} layout={layout}>
-        <EmptyCard icon={<Inbox size={20} />} title={t('server.inbox.noneTitle')} hint={t('server.inbox.noneHint')} />
+        <EmptyCard
+          icon={<Inbox size={20} />}
+          title={t(nothingWaits ? 'server.inbox.noneTitle' : 'server.inbox.pickTitle')}
+          hint={t(nothingWaits ? 'server.inbox.noneHint' : 'server.inbox.pickHint')}
+        />
       </SectionPage>
     )
   const sourceId = reviewedSourceOf(item)

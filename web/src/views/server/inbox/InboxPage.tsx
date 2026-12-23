@@ -1,4 +1,4 @@
-import { firstOpen, inboxItemOf } from '../../../lib/server-inbox.ts'
+import { firstOpen, inboxItemOf, isWaiting } from '../../../lib/server-inbox.ts'
 import InboxItemPage from './InboxItemPage.tsx'
 import { useInbox } from './use-inbox.ts'
 
@@ -15,6 +15,7 @@ const InboxPage = ({ item, layout }: { item?: string; layout: 'desktop' | 'phone
       reports={reports}
       shares={shares}
       layout={layout}
+      nothingWaits={!items.some(isWaiting)}
     />
   )
 }

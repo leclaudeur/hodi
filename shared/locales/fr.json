@@ -1729,8 +1729,8 @@
       "message_one": "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> reste ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
       "message_other": "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> restent ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
       "messageAlone": "Cet appareil revient à la connexion. Le compte et les lectures restent intacts.",
-      "messageLast_one": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
-      "messageLast_other": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+      "messageLast_one": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i> et se reconnectera avec son identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+      "messageLast_other": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i> et se reconnecteront avec leur identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
       "button": "Se déconnecter"
     }
   },
@@ -2306,7 +2306,9 @@
       "failed": "Impossible de charger À traiter",
       "back": "Retour à À traiter",
       "noneTitle": "Rien à traiter",
-      "noneHint": "Choisis une demande dans la liste.",
+      "noneHint": "Une nouvelle demande s’ouvre ici.",
+      "pickTitle": "Choisis une demande",
+      "pickHint": "Elle s’ouvre ici, avec ses boutons.",
       "handled": "Traité le {{date}}",
       "source": {
         "kinds": {
@@ -2647,7 +2649,7 @@
     },
     "invitations": {
       "title": "{{from}} te demande d’être parent de {{name}}",
-      "text": "Si tu acceptes, tu as les mêmes droits que <b>{{from}}</b> sur <b>{{name}}</b> : ses sources, ses heures et son mot de passe.",
+      "text": "Si tu acceptes, tu as sur <b>{{name}}</b> les mêmes droits que son parent <b>{{from}}</b> : ses sources, ses heures et son mot de passe.",
       "accept": "Accepter",
       "refuse": "Refuser",
       "accepted": "Tu es parent de {{name}}",

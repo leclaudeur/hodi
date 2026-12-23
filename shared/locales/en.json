@@ -1729,8 +1729,8 @@
       "message_one": "Your profile leaves <i>Who’s in?</i> on this device, but your account and your reading stay intact. <b>{{others}}</b> stays here. To come back later, tap <i>Add</i> and enter your e-mail and password.",
       "message_other": "Your profile leaves <i>Who’s in?</i> on this device, but your account and your reading stay intact. <b>{{others}}</b> stay here. To come back later, tap <i>Add</i> and enter your e-mail and password.",
       "messageAlone": "This device goes back to sign-in. Your account and your reading stay intact.",
-      "messageLast_one": "No adult will be signed in on this device any more: <b>{{young}}</b> leaves <i>Who’s in?</i> too, having no account. The device goes back to sign-in, and the reading stays intact. An adult can sign it in again whenever they like.",
-      "messageLast_other": "No adult will be signed in on this device any more: <b>{{young}}</b> leave <i>Who’s in?</i> too, having no account. The device goes back to sign-in, and the reading stays intact. An adult can sign it in again whenever they like.",
+      "messageLast_one": "No adult will be signed in on this device any more: <b>{{young}}</b> leaves <i>Who’s in?</i> too, and signs in again with their handle. The device goes back to sign-in, and the reading stays intact. An adult can sign it in again whenever they like.",
+      "messageLast_other": "No adult will be signed in on this device any more: <b>{{young}}</b> leave <i>Who’s in?</i> too, and sign in again with their handles. The device goes back to sign-in, and the reading stays intact. An adult can sign it in again whenever they like.",
       "button": "Sign out"
     }
   },
@@ -2306,7 +2306,9 @@
       "failed": "Couldn’t load To do",
       "back": "Back to To do",
       "noneTitle": "Nothing to handle",
-      "noneHint": "Pick a request in the list.",
+      "noneHint": "A new request opens here.",
+      "pickTitle": "Pick a request",
+      "pickHint": "It opens here, with its buttons.",
       "handled": "Handled on {{date}}",
       "source": {
         "kinds": {
@@ -2647,7 +2649,7 @@
     },
     "invitations": {
       "title": "{{from}} asks you to be {{name}}’s parent",
-      "text": "If you accept, you have the same rights as <b>{{from}}</b> over <b>{{name}}</b>: their sources, hours and password.",
+      "text": "If you accept, you have the same rights over <b>{{name}}</b> as their parent <b>{{from}}</b>: their sources, hours and password.",
       "accept": "Accept",
       "refuse": "Refuse",
       "accepted": "You’re {{name}}’s parent",
