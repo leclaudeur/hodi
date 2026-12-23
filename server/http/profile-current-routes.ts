@@ -3,6 +3,7 @@ import type { LoginThrottle } from '../auth/login-throttle.ts'
 import { hashPassword, needsRehash, verifyPassword } from '../auth/password.ts'
 import { clearedProfileCookie, profileCookie, profileToken } from '../auth/session.ts'
 import { type Profile, type ProfileStore, isYoung } from '../db/profile-store.ts'
+import type { TwoFactorStore } from '../db/two-factor-store.ts'
 import type { UserAccount, UserAccountStore } from '../db/user-account-store.ts'
 import { clientAddressOf } from './client-address.ts'
 import { type Guard, guardOf, isAccountGuard, isCodeGuard } from './profile-guard.ts'
@@ -27,6 +28,8 @@ export interface CurrentRoutesOptions {
   trust?: TrustedDevices
   // A teen or a child reads on this device, or did (youngHereOf): the adults' Codes parentaux are asked here.
   youngHere?: (request: express.Request) => boolean
+  // A parent who forgot their Code parental gives their app's code too, with « Validation en deux étapes » on.
+  twoFactor?: TwoFactorStore
 }
 
 // « Qui lit ? » on this device: the profiles of the accounts signed in here, and every young profile.
@@ -71,8 +74,24 @@ const throttledCheck = async (
   return false
 }
 
+// The password in place of a forgotten Code parental is the account's own proof: with « Validation en deux étapes »
+// on, its app's code comes too, as before anything red. Asked once the password is right, so it says nothing to a guess.
+const appCodeCheck =
+  (options: CurrentRoutesOptions) => (account: UserAccount, request: express.Request, response: express.Response) => {
+    const { twoFactor, now } = options
+    if (!twoFactor?.isOn(account.id)) return Promise.resolve(true)
+    const appCode = (request.body as { appCode?: unknown } | undefined)?.appCode
+    if (appCode === undefined) {
+      response.status(403).json({ error: 'app_code_needed' })
+      return Promise.resolve(false)
+    }
+    const check = () => Promise.resolve(twoFactor.verify(account.id, appCode, now()))
+    return throttledCheck(options, { key: String(account.id), check, error: 'wrong_app_code' }, request, response)
+  }
+
 const openingCheck = (options: CurrentRoutesOptions) => {
   const { accounts } = options
+  const appCodeOk = appCodeCheck(options)
   const passwordOk = async (account: UserAccount, password: unknown) => {
     if (typeof password !== 'string' || password.length > MAX_PASSWORD_LENGTH) return false
     if (!(await verifyPassword(password, account.passwordHash))) return false
@@ -99,7 +118,9 @@ const openingCheck = (options: CurrentRoutesOptions) => {
     }
     const account = isCodeGuard(guard) ? guard.codeOf : guard
     const check = () => passwordOk(account, body?.password)
-    return throttledCheck(options, { key: String(account.id), check, error: 'wrong_password' }, request, response)
+    const key = String(account.id)
+    if (!(await throttledCheck(options, { key, check, error: 'wrong_password' }, request, response))) return false
+    return !isCodeGuard(guard) || appCodeOk(account, request, response)
   }
 }
 

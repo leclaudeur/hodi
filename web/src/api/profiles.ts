@@ -102,6 +102,8 @@ export const deleteProfile = (id: number, proof: AdminProof) => sendJson<null>('
 export interface ProfileSecret {
   password?: string
   code?: string
+  // In place of a forgotten Code parental: the password, and the app's code when the account has two steps on.
+  appCode?: string
   trust?: boolean
 }
 

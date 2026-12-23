@@ -63,7 +63,7 @@ const mountAccount = (api: express.Router, wiring: Wiring) => {
 }
 
 const mountProfiles = (api: express.Router, wiring: Wiring) => {
-  const { profiles, devices, youth, users, accounts, pinThrottle, now } = wiring.options
+  const { profiles, devices, youth, users, accounts, pinThrottle, now, twoFactor } = wiring.options
   if (!profiles) return
   const people = users ? sharePeople({ users, profiles, accounts }) : null
   const knows = (profileId: number, otherId: number) => {
@@ -82,6 +82,7 @@ const mountProfiles = (api: express.Router, wiring: Wiring) => {
       signedInHere: request => wiring.session.sessionsOf(request).map(session => session.account.id),
       youngHere: request => youngHereOf(wiring.session.sessionsOf(request), accounts, wiring.options.devices),
       trust: wiring.trust ?? undefined,
+      twoFactor,
       onCreate: wiring.profileHooks.created,
       onChange: profile => wiring.youthSources?.start(profile),
       onDelete: wiring.profileHooks.deleted,

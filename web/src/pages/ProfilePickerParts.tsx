@@ -9,6 +9,30 @@ import styles from './ProfilePicker.module.css'
 
 type Profiles = ReturnType<typeof useProfiles>
 
+const isAppCodeRefusal = (failure: unknown) =>
+  failure instanceof RequestError && ['app_code_needed', 'wrong_app_code'].includes(failure.code ?? '')
+
+// A parent's forgotten code: the server asked for their app's code too, or refused the one typed.
+const useAppCodeStep = () => {
+  const { t } = useTranslation()
+  const [needed, setNeeded] = useState(false)
+  const [wrong, setWrong] = useState(false)
+  // true when the refusal was about the app's code.
+  const refused = (failure: unknown, setError: (error: string | null) => void) => {
+    if (!isAppCodeRefusal(failure)) return false
+    const bad = (failure as RequestError).code === 'wrong_app_code'
+    setNeeded(true)
+    setWrong(bad)
+    if (bad) setError(t('confirm.proof.wrongCode'))
+    return true
+  }
+  const reset = () => {
+    setNeeded(false)
+    setWrong(false)
+  }
+  return { needed, wrong, setWrong, refused, reset }
+}
+
 // Opening a profile: at once, or once its account's password or the household's Code parental is given.
 export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
   const { t } = useTranslation()
@@ -18,6 +42,7 @@ export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
   const [unlocking, setUnlocking] = useState<Profile | null>(null)
   const [password, setPassword] = useState('')
   const [wrong, setWrong] = useState(false)
+  const app = useAppCodeStep()
   // « Ne plus demander sur cet appareil », under a private profile's password.
   const [trust, setTrust] = useState(false)
   const value = useProfiles({
@@ -29,6 +54,7 @@ export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
   })
 
   const refused = (failure: unknown) => {
+    if (app.refused(failure, setError)) return
     if (failure instanceof UnauthorizedError) onUnauthorized()
     else if (failure instanceof RequestError && ['wrong_password', 'wrong_code'].includes(failure.code ?? '')) {
       setError(t(failure.code === 'wrong_code' ? 'profiles.wrongCode' : 'profiles.wrongPassword'))
@@ -48,7 +74,8 @@ export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
       }
     } catch (failure) {
       refused(failure)
-      setPassword('')
+      // The password was right when the app's code is what is missing: it stays typed.
+      if (!isAppCodeRefusal(failure)) setPassword('')
       setOpening(null)
     }
   }
@@ -64,6 +91,7 @@ export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
       setError(null)
       setPassword('')
       setWrong(false)
+      app.reset()
       setTrust(false)
       setUnlocking(profile)
     } else void open(profile.id)
@@ -81,6 +109,9 @@ export const useOpening = (chosen: boolean, onUnauthorized: () => void) => {
       setPassword,
       wrong,
       setWrong,
+      appNeeded: app.needed,
+      appWrong: app.wrong,
+      setAppWrong: app.setWrong,
       trust,
       setTrust
     },

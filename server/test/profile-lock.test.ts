@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { after, before, describe, it } from 'node:test'
+import { Secret, TOTP } from 'otpauth'
 import { createApp } from '../app.ts'
 import { LoginThrottle } from '../auth/login-throttle.ts'
 import { hashPassword } from '../auth/password.ts'
@@ -14,6 +15,7 @@ import { openDatabase } from '../db/database.ts'
 import { InstallStore } from '../db/install-store.ts'
 import { migrate, versionBefore } from '../db/migrations.ts'
 import { ProfileStore } from '../db/profile-store.ts'
+import { TwoFactorStore } from '../db/two-factor-store.ts'
 import { UserAccountStore } from '../db/user-account-store.ts'
 import { UserDeviceStore } from '../db/user-device-store.ts'
 import { parseCatalog } from '../news/catalog.ts'
@@ -38,6 +40,7 @@ describe('opening a profile with a private profile, a Code parental or a trusted
   const profiles = new ProfileStore(db)
   const accounts = new UserAccountStore(db)
   const devices = new UserDeviceStore(db)
+  const twoFactor = new TwoFactorStore(db, Buffer.alloc(32, 7))
   let sophieId = 0
   let maxId = 0
   // Antho's own phone and Sophie's laptop, their profiles open; the family tablet, signed in with all three accounts,
@@ -117,6 +120,7 @@ describe('opening a profile with a private profile, a Code parental or a trusted
       accounts,
       devices,
       accountData: new AccountDataStore(db),
+      twoFactor,
       now: () => clock,
       pinThrottle: new LoginThrottle(5, undefined, 50)
     }).listen(0)
@@ -184,6 +188,30 @@ describe('opening a profile with a private profile, a Code parental or a trusted
     const opened = await call('PUT', '/profiles/current', tablet, { id: sophieId, password: SOPHIE.password })
     assert.equal(opened.status, 200)
     assert.equal(await chosen(after_(tablet, opened)), true)
+  })
+
+  // Her password stands in for her code there: with « Validation en deux étapes » on, it is her full proof.
+  it('asks the app’s code too in place of a forgotten code, with two steps on', async () => {
+    const sophie = accounts.ofProfile(sophieId)!
+    const { secret } = twoFactor.start(sophie.id, SOPHIE.email, clock)
+    const codeAt = (at: number) =>
+      new TOTP({ secret: Secret.fromBase32(secret), digits: 6, period: 30 }).generate({ timestamp: at })
+    assert.ok(twoFactor.confirm(sophie.id, codeAt(clock), clock))
+    clock += 60_000
+    try {
+      const open = (body: object) =>
+        call('PUT', '/profiles/current', tablet, { id: sophieId, password: SOPHIE.password, ...body })
+      const needed = await open({})
+      assert.deepEqual([needed.status, await needed.json()], [403, { error: 'app_code_needed' }])
+      // Never asked before the password is right.
+      const guess = await call('PUT', '/profiles/current', tablet, { id: sophieId, password: 'faux' })
+      assert.deepEqual(await guess.json(), { error: 'wrong_password' })
+      const wrong = await open({ appCode: '000000' })
+      assert.deepEqual([wrong.status, await wrong.json()], [403, { error: 'wrong_app_code' }])
+      assert.equal((await open({ appCode: codeAt(clock) })).status, 200)
+    } finally {
+      twoFactor.stop(sophie.id)
+    }
   })
 
   it('keeps asking on the tablet once the teen signs out of it', async () => {

@@ -54,6 +54,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   id in their themes or their settings.
 - **Server › Alerts names the reported shares' row** (it showed a raw key).
 - **Deleting the account of the only parent of one child** says that one account goes too, not "their accounts".
+- **A parent who forgot their Parental code gives their authenticator app's code too**, after their password, when two-step verification is on. The password field no longer opens red after a wrong code, and it has its label.
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.
