@@ -64,7 +64,11 @@ export const useLogin = (onLoggedIn: () => void) => {
         return
       }
       if (result.reason === 'two_factor') setSecondStep('app')
-      else setRefusal(result)
+      else {
+        setRefusal(result)
+        // A wrong code is typed again from the first box, not erased digit by digit.
+        if (secondStep) setCode('')
+      }
     } catch {
       setRefusal('unreachable')
     } finally {

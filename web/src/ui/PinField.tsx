@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import styles from './PinField.module.css'
 
 export type PinState = 'idle' | 'wrong' | 'right'
@@ -73,6 +73,10 @@ const PinField = ({
   characters
 }: PinFieldProps) => {
   const input = useRef<HTMLInputElement>(null)
+  // Back from a check (disabled meanwhile, which takes the focus away): ready to type again.
+  useEffect(() => {
+    if (!disabled && autoFocus) input.current?.focus()
+  }, [disabled, autoFocus])
   const half = Math.ceil(length / 2)
 
   return (
