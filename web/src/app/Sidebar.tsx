@@ -1,10 +1,12 @@
-import { House, Search, Settings } from 'lucide-react'
+import { House, Search, Server, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../api.ts'
 import Logo from '../ui/Logo.tsx'
 import ProfileButton from '../ui/ProfileButton.tsx'
 import ProfileSwitcher from './ProfileSwitcher.tsx'
-import { SETTINGS_HREF, searchHref, topicHref } from '../lib/use-hash-route.ts'
+import { useIsServerAdmin } from '../lib/profiles.ts'
+import { SERVER_HREF, SETTINGS_HREF, searchHref, topicHref } from '../lib/use-hash-route.ts'
+import { useInboxWaiting } from '../views/server/inbox/use-inbox.ts'
 import RoundButton from '../ui/RoundButton.tsx'
 import ScrollArea from '../ui/ScrollArea.tsx'
 import TopicIcon from '../ui/TopicIcon.tsx'
@@ -54,6 +56,26 @@ const SectionLink = ({
             {counts.reaction}
           </span>
         )}
+      </a>
+    </li>
+  )
+}
+
+// For the server's admin, last of the main lists: the server's space, with the requests waiting in À traiter.
+const ServerLink = () => {
+  const { t } = useTranslation()
+  const admin = useIsServerAdmin() === true
+  const waiting = useInboxWaiting(admin)
+  if (!admin) return null
+  const label = t('settings.nav.server')
+  return (
+    <li>
+      <a className={styles.link} href={SERVER_HREF} title={label}>
+        <span className={styles.square}>
+          <Server size={14} aria-hidden="true" />
+        </span>
+        <span className={styles.label}>{label}</span>
+        {waiting > 0 && <span className={`${styles.count} ${styles.accent}`}>{waiting}</span>}
       </a>
     </li>
   )
@@ -110,6 +132,7 @@ const Sidebar = ({ active, topics }: SidebarProps) => {
           {[...links, HISTORY_LINK].map(link => (
             <SectionLink key={link.id} link={link} active={active} counts={counts} />
           ))}
+          <ServerLink />
         </ul>
 
         <div className={styles.divider} />

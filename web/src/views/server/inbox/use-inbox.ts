@@ -38,6 +38,20 @@ export const useInboxRefresh = (read: () => void) => {
   }, [read])
 }
 
+// How many requests wait in À traiter, read again as its list is (one may have just been handled). Only the server's
+// admin asks: anyone else gets 0 without a request.
+export const useInboxWaiting = (enabled = true) => {
+  const [waiting, setWaiting] = useState(0)
+  const read = useCallback(() => {
+    if (!enabled) return
+    void getServerInbox()
+      .then(answer => setWaiting(answer.waiting))
+      .catch(() => {})
+  }, [enabled])
+  useInboxRefresh(read)
+  return enabled ? waiting : 0
+}
+
 interface Inbox {
   items: InboxItem[] | null
   // The sources still waiting for a decision.
