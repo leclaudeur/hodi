@@ -59,15 +59,20 @@ export const handleCheckRoutes = ({ handles, sessionOf, codes, now }: HandleChec
   return router
 }
 
-// Mon compte › « Modifier »: a new identifier, once every 30 days.
-export const accountHandleRoutes = ({ handles, sessionOf, now }: HandleRoutesOptions) => {
+interface AccountHandleOptions {
+  handles: HandleStore
+  // The signed-in account, from its own profile only; it answers the refusal itself otherwise.
+  ownSession: (request: express.Request, response: express.Response) => { account: UserAccount } | null
+  now: () => number
+}
+
+// Mon compte › « Modifier »: a new identifier, once every 30 days. Mounted inside the account's routes, so a teen's
+// profile open on a parent's device, or a teen's own session, never reaches it.
+export const accountHandleRoutes = ({ handles, ownSession, now }: AccountHandleOptions) => {
   const router = express.Router()
   router.put('/', (request, response) => {
-    const session = sessionOf(request)
-    if (!session) {
-      response.status(401).json({ error: 'unauthenticated' })
-      return
-    }
+    const session = ownSession(request, response)
+    if (!session) return
     const handle = cleanHandle((request.body as Record<string, unknown> | undefined)?.handle)
     if (!handle) {
       response.status(400).json({ error: 'bad_handle' })

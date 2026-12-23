@@ -200,4 +200,30 @@ describe('identifiers through the API', () => {
     assert.equal(view.handle, 'claire')
     assert.equal(view.handleChangeableFrom, changeableFrom)
   })
+
+  it('never changes from a teen’s profile open on a parent’s device, nor from the teen’s own session', async () => {
+    const made = await call('/account/children', claire, 'POST', {
+      kind: 'teen',
+      name: 'Zoé',
+      color: 'science',
+      handle: 'zoe.d',
+      password: 'le mot de passe de Zoé'
+    })
+    assert.equal(made.status, 201)
+    const { profileId } = (await made.json()) as { profileId: number }
+    const asZoe = await call('/profiles/current', claire, 'PUT', { id: profileId })
+    assert.equal(asZoe.status, 200)
+    // Claire's device cookie, with Zoé's profile in place of Claire's.
+    const device = claire
+      .split('; ')
+      .filter(cookie => !cookie.startsWith('hodi_profile='))
+      .join('; ')
+    const onClaireDevice = `${device}; ${cookiesFrom(asZoe)}`
+    const fromTeenProfile = await call('/account/handle', onClaireDevice, 'PUT', { handle: 'zoe.change' })
+    assert.equal(fromTeenProfile.status, 403)
+    const zoe = cookiesFrom(await call('/login', '', 'POST', { email: 'zoe.d', password: 'le mot de passe de Zoé' }))
+    const ownSession = await call('/account/handle', zoe, 'PUT', { handle: 'zoe.change' })
+    assert.deepEqual([ownSession.status, await ownSession.json()], [403, { error: 'parents_only' }])
+    assert.equal(((await (await call('/account', claire)).json()) as { handle: string }).handle, 'claire')
+  })
 })

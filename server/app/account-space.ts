@@ -2,7 +2,6 @@ import type express from 'express'
 import { profileCookie, profileToken } from '../auth/session.ts'
 import { accountRoutes } from '../http/account-routes.ts'
 import { codeRoutes } from '../http/code-routes.ts'
-import { accountHandleRoutes } from '../http/handle-routes.ts'
 import type { InvitationMail } from '../http/invitation-routes.ts'
 import { profileDeviceRoutes } from '../http/profile-device-routes.ts'
 import { profileRoutes } from '../http/profile-routes.ts'
@@ -21,7 +20,6 @@ const mountAccount = (api: express.Router, wiring: Wiring) => {
   const { options, config, session, profileHooks } = wiring
   const { accounts, devices, accountData, profiles, throttle, now, plugins, twoFactor, handles } = options
   if (!accounts || !devices || !accountData) return
-  if (handles) api.use('/account/handle', accountHandleRoutes({ handles, sessionOf: session.sessionOf, now }))
   if (profiles)
     api.use(
       '/account/children',
@@ -86,7 +84,11 @@ const mountProfiles = (api: express.Router, wiring: Wiring) => {
       pinThrottle,
       accounts,
       signedInHere: request => wiring.session.sessionsOf(request).map(session => session.account.id),
-      youngHere: request => youngHereOf(wiring.session.sessionsOf(request), accounts, wiring.options.devices),
+      youngHere: request => youngHereOf(wiring.session.sessionsOf(request), accounts, devices),
+      youngOpened: request => {
+        for (const { account, device } of wiring.session.sessionsOf(request))
+          if (device && !device.youngHere) devices?.markYoungHere(account.id, device.id)
+      },
       trust: wiring.trust ?? undefined,
       twoFactor,
       onCreate: wiring.profileHooks.created,

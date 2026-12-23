@@ -9,6 +9,7 @@ import { type UserAccount, type UserAccountStore, cleanEmail } from '../db/user-
 import type { UserDevice, UserDeviceStore } from '../db/user-device-store.ts'
 import { isPassword } from './household-input.ts'
 import { profileIdOf } from './profile-routes.ts'
+import { accountHandleRoutes } from './handle-routes.ts'
 import type { HandleStore } from '../db/handle-store.ts'
 import type { TwoFactorStore } from '../db/two-factor-store.ts'
 import { RECENT_SIGN_IN_MS, proofCheck } from './proof.ts'
@@ -67,6 +68,11 @@ export const accountRoutes = (options: AccountRoutesOptions) => {
       response.status(403).json({ error: 'parents_only' })
     else next()
   })
+  if (options.handles)
+    router.use(
+      '/handle',
+      accountHandleRoutes({ handles: options.handles, ownSession: helpers.sessionOrRefuse, now: options.now })
+    )
   router.get('/', (request, response) => {
     const session = helpers.sessionOrRefuse(request, response)
     if (session) response.json(helpers.view(session.account, session.device))
