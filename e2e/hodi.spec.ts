@@ -416,13 +416,14 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await proof.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByText('Oublié ? Le mot de passe du compte le remplace')).toBeVisible()
 
-  // Alex's account on the family tablet: no young account signed in yet, Alex's profile opens at once.
+  // Alex's account on the family tablet: once Zoé's profile has been read here, Alex's profile asks for the code.
   const device = await signIn(browser, 'Zoé')
   await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: /Alex/ }).click()
+  await device.getByLabel('Code parental').fill(PARENTAL_CODE)
   await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
-  // Zoé adds her own account: Alex's profile now asks for the code, its last digit opens it.
+  // Zoé adds her own account: Alex's profile still asks for the code, its last digit opens it.
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: 'Ajouter' }).click()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
@@ -512,9 +513,8 @@ test('adds a source from the link of its site', async () => {
   await dialog.getByRole('combobox', { name: 'Thèmes de la source' }).click()
   await page.getByRole('option', { name: 'Monde' }).click()
   await dialog.getByRole('button', { name: 'Ajouter', exact: true }).click()
-  // The dialog stays open, empty, for another source.
-  await expect(dialog.getByRole('textbox', { name: 'Lien de la source à ajouter' })).toHaveValue('')
-  await dialog.getByRole('button', { name: 'Fermer' }).click()
+  // One link, one source: the dialog closes on its new card.
+  await expect(dialog).toBeHidden()
   await expect(page.getByRole('main').getByRole('heading', { level: 3, name: /Gamma/ })).toBeVisible()
 
   await page.goto('/')

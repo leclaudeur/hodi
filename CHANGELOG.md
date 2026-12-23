@@ -59,6 +59,23 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **An empty list in Server › Blocks takes only its own height**, instead of half the page.
+- **Only the server's admin sees « Delete » on a source**, as the server already decided.
+- **Server › Accounts shows when each account last signed in**, and each person's colour.
+- **A report whose person left no longer waits in To do.**
+- **To do says to pick a request** when one waits, and says nothing waits only when nothing does.
+- **The − and + buttons step one at a time on separate clicks**; only holding them speeds up.
+- **A wrong app code at sign-in empties the code**, and the field takes the focus again.
+- **Autofilled fields keep the theme's colours.**
+- **Adding a source by its link closes the dialog** once the source is added.
+- **A reported share says « Reported »**, a refused report says why in its dialog, and « Stop getting their shares »
+  can be undone from its message.
+- **The profile menu says « Add a child »**; a teen's card groups its devices under « Sign-in ».
+- **Choosing a new @username says it stays 30 days** once saved.
+- **Old addresses open their page**: `#/account/statistics`, `#/server/todo` and `#/shared`.
+- **A number and its unit never split across two lines.**
+- **The setup's and the join's last screen show the chosen values plainly**, and the join keeps the colour picked.
+- **Creating a child's account waits for a password** before « Create ».
 - **A list of choices shows six options whole** (a source's topics, a plugin's choices): the last one is no longer cut
   off at the list's foot.
 - **A teen or a child opens Hodi in their parent's language**, not in the language of their device's browser.
@@ -104,6 +121,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Security
 
+- **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
+- **An adult's profile asks for its password on a device where a teen or a child reads**, when no Code parental is
+  set, instead of opening at once.
+- **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`).
 - **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one
   device, on one network across accounts (`sign_in.failures_per_network`), and on one account across networks
   (`sign_in.failures_per_account`). There is no longer a limit shared by the whole server for sign-ins, which anyone
