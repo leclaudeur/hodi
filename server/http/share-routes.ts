@@ -1,12 +1,11 @@
 import express from 'express'
-import { rateLimit } from 'express-rate-limit'
 import type { GameStore } from '../db/game-store.ts'
-import { isYoung } from '../db/profile-store.ts'
 import { SHARES_RETENTION_MS } from '../db/user-store.ts'
 import { textsIn } from '../i18n.ts'
 import type { FollowedAlerts } from '../news/followed-alerts.ts'
 import type { NewsService } from '../news/news-service.ts'
 import { profileIdOf } from './profile-routes.ts'
+import { type HandleLookups, handleLookups } from './share-lookups.ts'
 import { type SharePeople, type SharePeopleOptions, sharePeople } from './share-people.ts'
 import { CONFIG } from '../fixed-config.ts'
 
@@ -18,6 +17,10 @@ const MAX_RECIPIENTS = CONFIG.shares.maxRecipients
 
 // The word sent with a share.
 const MAX_SHARE_NOTE_LENGTH = CONFIG.shares.noteMaxLength
+// No word, or a word short enough.
+const noteOk = (note: unknown) =>
+  note === undefined || note === null || (typeof note === 'string' && note.length <= MAX_SHARE_NOTE_LENGTH)
+
 // What the reader of a shared article can send back.
 const REACTIONS = ['👍', '❤️', '😂', '😮']
 
@@ -32,37 +35,33 @@ interface ShareRoutesOptions extends SharePeopleOptions {
 export const shareRoutes = (options: ShareRoutesOptions) => {
   const router = express.Router()
   const people = sharePeople(options)
-  mountPeopleRoutes(router, options, people)
-  mountShareRoutes(router, options, people)
+  const lookups = handleLookups(LOOKUPS_PER_MINUTE)
+  mountPeopleRoutes(router, options, people, lookups)
+  mountShareRoutes(router, options, people, lookups)
   mountReactionRoutes(router, options, people)
   return router
 }
 
-const mountPeopleRoutes = (router: express.Router, { users, profiles }: ShareRoutesOptions, people: SharePeople) => {
+const mountPeopleRoutes = (
+  router: express.Router,
+  { users, profiles }: ShareRoutesOptions,
+  people: SharePeople,
+  lookups: HandleLookups
+) => {
   const meOf = (response: express.Response) => profiles?.get(profileIdOf(response)) ?? null
 
   // "Envoyer à…": the people offered at once, and whether others can be found by their @username (an adult's own).
   router.get('/me/share-targets', (request, response) => {
     const me = meOf(response)
     const offered = me ? people.offered(me, request) : []
-    const byHandle = me !== null && !isYoung(me) && people.sharingOn(me.id) && people.personOf(me).handle !== null
+    const byHandle = me !== null && people.findsByHandle(me)
     response.json({ people: offered.map(people.personOf), byHandle })
   })
 
   // An @username typed in "Envoyer à…": the same null for nobody, sharing off and a young one outside the family.
-  const limit = rateLimit({
-    windowMs: 60_000,
-    limit: LOOKUPS_PER_MINUTE,
-    keyGenerator: (_request, response) => String(profileIdOf(response)),
-    standardHeaders: 'draft-8',
-    legacyHeaders: false,
-    handler: (_request, response) => {
-      response.status(429).json({ error: 'too_many_requests' })
-    }
-  })
-  router.get('/me/share-targets/:handle', limit, (request, response) => {
+  router.get('/me/share-targets/:handle', lookups.middleware, (request, response) => {
     const me = meOf(response)
-    const to = me && !isYoung(me) ? people.byHandle(me, String(request.params.handle)) : null
+    const to = me && people.findsByHandle(me) ? people.byHandle(me, String(request.params.handle)) : null
     response.json({ person: to ? people.personOf(to) : null })
   })
 
@@ -85,7 +84,8 @@ const mountPeopleRoutes = (router: express.Router, { users, profiles }: ShareRou
 const mountShareRoutes = (
   router: express.Router,
   { users, profiles, news, game, alerts, now }: ShareRoutesOptions,
-  { sharingOn, mutedBy, receiversOf, personOf }: SharePeople
+  { sharingOn, mutedBy, receiversOf, personOf }: SharePeople,
+  lookups: HandleLookups
 ) => {
   router.get('/me/shares', (_request, response) => {
     const profileId = profileIdOf(response)
@@ -110,17 +110,17 @@ const mountShareRoutes = (
     })
   })
 
-  router.post('/me/shares', (request, response) => {
+  router.post('/me/shares', async (request, response) => {
     const profileId = profileIdOf(response)
     const { articleId, to, note } = (request.body ?? {}) as { articleId?: unknown; to?: unknown; note?: unknown }
+    const handles = Array.isArray(to) ? to.filter(entry => typeof entry === 'string').length : 0
+    if (handles > 0 && !(await lookups.spend(response, handles))) {
+      lookups.refuse(response)
+      return
+    }
     const me = profiles?.get(profileId) ?? null
     const receivers = me && Array.isArray(to) && to.length <= MAX_RECIPIENTS ? receiversOf(me, to, request) : null
-    if (
-      typeof articleId !== 'string' ||
-      (note !== undefined && note !== null && (typeof note !== 'string' || note.length > MAX_SHARE_NOTE_LENGTH)) ||
-      !receivers ||
-      receivers.length === 0
-    ) {
+    if (typeof articleId !== 'string' || !noteOk(note) || !receivers || receivers.length === 0) {
       response.status(400).json({ error: 'bad_request' })
       return
     }
