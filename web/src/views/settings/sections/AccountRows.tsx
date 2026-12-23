@@ -6,7 +6,7 @@ import { type AccountView, deleteAccount, signOutDevice } from '../../../api.ts'
 import { askToConfirm, ownProof } from '../../../lib/confirm.ts'
 import { deviceLabel } from '../../../lib/device-label.ts'
 import { timeAgo } from '../../../lib/format.ts'
-import { t } from '../../../lib/i18n.ts'
+import { getLanguage, t } from '../../../lib/i18n.ts'
 import { showSaved } from '../../../lib/toast.ts'
 import RichText from '../../../ui/RichText.tsx'
 import { contentDays } from '../../../lib/content-days.ts'
@@ -27,6 +27,8 @@ export const labelOf = (agent: string, current: boolean) =>
 export const confirmDelete = (account: AccountView, t: TFunction) => {
   const deletion = account.deletion
   const children = deletion?.children ?? []
+  // Names joined in the app's language, not the browser's.
+  const list = new Intl.ListFormat(getLanguage(), { type: 'conjunction' })
   const alone = children.length ? 'confirm.deleteAccount.messageChildren' : 'confirm.deleteAccount.message'
   const key = !deletion?.serverGoes
     ? alone
@@ -42,8 +44,8 @@ export const confirmDelete = (account: AccountView, t: TFunction) => {
           email: account.email ?? '',
           // As many days as the server keeps copies (Serveur › Sauvegardes).
           days: t('count.day', { count: contentDays().backupCopies }),
-          profiles: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(deletion?.others ?? []),
-          children: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(children),
+          profiles: list.format(deletion?.others ?? []),
+          children: list.format(children),
           count: children.length
         }}
       />
