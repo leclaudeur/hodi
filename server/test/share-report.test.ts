@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { ServerInboxStore } from '../db/server-inbox-store.ts'
+import { shareReportKey } from '../notices/share-report.ts'
 import type { AddressInfo } from 'node:net'
 import { after, describe, it } from 'node:test'
 import express from 'express'
@@ -145,7 +147,12 @@ describe('« Signaler ce partage »', () => {
       listed.reports.map(entry => [entry.sender, entry.senderName]),
       [[null, 'Sam']]
     )
+    // Its item in À traiter goes with it, rather than an empty page.
+    const inbox = new ServerInboxStore(db)
+    const [{ id }] = db.prepare('SELECT id FROM share_reports').all() as { id: number }[]
+    inbox.add({ type: 'core:share-report', texts: {}, url: '#/server/inbox', key: shareReportKey(id!) }, 0)
     db.prepare('DELETE FROM users WHERE id = ?').run(lea.id)
     assert.equal((db.prepare('SELECT COUNT(*) AS n FROM share_reports').get() as { n: number }).n, 0)
+    assert.equal(inbox.waiting(shareReportKey(id!)), null)
   })
 })
