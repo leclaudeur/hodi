@@ -71,6 +71,4 @@ export const inboxHrefOf = (item: Pick<InboxItem, 'id' | 'url'>) =>
 export const firstOpen = <T extends Pick<InboxItem, 'type' | 'important' | 'handledAt' | 'url'>>(items: T[]) =>
   items.find(
     item => isWaiting(item) && (reviewedSourceOf(item) ?? reportedSourceOf(item) ?? reportedShareOf(item)) !== null
-  ) ??
-  items.find(isWaiting) ??
-  null
+  ) ?? null
