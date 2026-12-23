@@ -747,10 +747,10 @@
     "shares": {
       "title": "Partages",
       "desktop": [
-        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu ou masqué s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
+        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : <i>Masquer</i> l’enlève. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
       ],
       "phone": [
-        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu, ou glissé vers la gauche, s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
+        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : glisse-le vers la gauche pour l’enlever. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
       ]
     },
     "videos": {

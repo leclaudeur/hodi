@@ -6,8 +6,7 @@ import HelpButton from '../ui/HelpButton.tsx'
 import { type ReactNode, useState } from 'react'
 import type { ShareEntry, TopicItem } from '../api.ts'
 import { dayOfItem, shortAgo } from '../lib/format.ts'
-import { usePreferences } from '../lib/preferences.ts'
-import { isDismissed, isReadAndClosed, useReadState } from '../lib/read-state.ts'
+import { isDismissed, useReadState } from '../lib/read-state.ts'
 import { useShares } from '../lib/shares.ts'
 import { FRONT_PAGE_HREF } from '../lib/use-hash-route.ts'
 import EmptyState from '../ui/EmptyState.tsx'
@@ -102,15 +101,13 @@ const SharesContent = ({ error, loading, empty, layout, children }: ContentProps
 }
 
 // "Partages": what the household's other profiles sent here this week, newest first, under the day it was sent.
-// The fil's cards, with who sent it and when in place of the source. As in Suivis, an article read (once closed,
-// unless "Masquer les articles lus" is off) or put away goes.
+// The fil's cards, with who sent it and when in place of the source. A share read stays, dimmed, with its Signaler
+// and « Ne plus recevoir »; only « Masquer » puts it away, as anywhere else.
 const SharesScreen = ({ layout, activeId = null, onUnauthorized }: SharesScreenProps) => {
   const { t } = useTranslation()
   const { entries: all, error } = useShares(onUnauthorized)
-  const { hideRead } = usePreferences()
   useReadState()
-  const entries =
-    all?.filter(entry => !isDismissed(entry.item.id) && !(hideRead && isReadAndClosed(entry.item.id))) ?? null
+  const entries = all?.filter(entry => !isDismissed(entry.item.id)) ?? null
   const [sender, setSender] = useState<number | null>(null)
   const profileOf = (id: number) => entries?.find(entry => entry.from === id)?.person
   const senders = [...new Set((entries ?? []).map(entry => entry.from))]

@@ -747,10 +747,10 @@
     "shares": {
       "title": "Shared",
       "desktop": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read or hidden article goes away. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: <i>Hide</i> removes it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ],
       "phone": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read article, or one swiped left, goes away. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: swipe it left to remove it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ]
     },
     "videos": {
