@@ -59,7 +59,9 @@ export const SecondStepForm = ({ login }: { login: Login }) => {
       <h1 className={styles.title}>
         <Logo size={72} centred />
       </h1>
-      <p className={`${styles.subtitle} ${styles.stepTitle}`}>{t(recovery ? 'twoFactor.login.recoveryLabel' : 'twoFactor.login.title')}</p>
+      <p className={`${styles.subtitle} ${styles.stepTitle}`}>
+        {t(recovery ? 'twoFactor.login.recoveryLabel' : 'twoFactor.login.title')}
+      </p>
       <p className={styles.secondIntro}>{t(recovery ? 'twoFactor.login.recoveryIntro' : 'twoFactor.login.intro')}</p>
       <div className={styles.field}>
         <SecondField login={login} recovery={recovery} />
