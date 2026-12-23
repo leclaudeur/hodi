@@ -58,7 +58,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **Blocking a site or an account says plainly that the account is erased**, and that _Unblock_ only lets the site or the address come back.
 - **A source report ignored by the admin comes back to To do when its reason gets more serious** (Illegal after Misleading), instead of staying quiet for 30 days.
 - **After "Too many attempts" when joining with a code, Continue stays off until the wait is over.**
-- **Shared keeps a read share, greyed**, so it can still be reported or muted; *Hide* removes it, as in any list. A share of an article already read now shows too.
+- **Shared keeps a read share, greyed**, so it can still be reported or muted; _Hide_ removes it, as in any list. A share of an article already read now shows too.
 - **The screen stays still while signing out**, Sources included.
 - **The invite-a-parent refusal shows right under its field.**
 - **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.
