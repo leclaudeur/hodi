@@ -22,6 +22,8 @@ interface ListRow {
   mark: string
   // The account's photo, in the initial's place.
   photo?: string | null
+  // The profile's colour, as everywhere else it shows.
+  color?: string
   name: string
   hint: string
   // What the search looks in.
@@ -46,7 +48,11 @@ const Rows = ({ rows, active }: { rows: ListRow[]; active?: string }) => {
                   href={`${serverHref('accounts')}/${row.id}`}
                   aria-current={row.id === active ? 'page' : undefined}
                 >
-                  <span className={`${navStyles.icon} ${serverStyles.mark}`} aria-hidden="true">
+                  <span
+                    className={`${navStyles.icon} ${serverStyles.mark}`}
+                    data-topic={row.color || undefined}
+                    aria-hidden="true"
+                  >
                     {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
                   </span>
                   <span className={navStyles.text}>
@@ -76,8 +82,14 @@ const accountRow = (account: ServerAccount, t: TFunction): ListRow => ({
     !account.profile || account.profile.photoVersion === null
       ? null
       : `/api/server/accounts/photos/${account.profile.id}?v=${account.profile.photoVersion}`,
+  color: account.profile?.color,
   name: account.email,
-  hint: account.profile?.name ?? t('server.people.noProfile'),
+  // Its name, then the server's admin's role when it has it: who is who at a glance.
+  hint: account.profile
+    ? [account.profile.name, account.serverAdmin ? t('server.people.account.serverAdmin') : null]
+        .filter(Boolean)
+        .join(' · ')
+    : t('server.people.noProfile'),
   search: `${account.email} ${account.profile?.name ?? ''}`,
   ...(account.codeAskedAt ? { flag: t('server.people.account.codeAsked') } : {})
 })

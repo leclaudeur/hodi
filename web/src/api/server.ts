@@ -50,6 +50,7 @@ export interface ServerAccount {
     role: 'admin' | 'member'
     kind: 'adult' | 'teen' | 'child'
     photoVersion: number | null
+    color: string
   } | null
   lastSeenAt: number | null
   devices: number

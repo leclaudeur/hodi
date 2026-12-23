@@ -17,6 +17,8 @@ export interface ServerAccount {
     role: 'admin' | 'member'
     kind: 'adult' | 'teen' | 'child'
     photoVersion: number | null
+    // Its colour, the accent of its row.
+    color: string
   } | null
   // The last request of any of its signed-in devices, and how many there are.
   lastSeenAt: number | null
@@ -33,7 +35,7 @@ export class ServerPeopleStore {
   accounts(): ServerAccount[] {
     const rows = this.#db
       .prepare(
-        `SELECT u.id, u.email, u.server_admin, u.created_at, p.id AS profile_id, p.name AS profile_name, p.role, p.kind,
+        `SELECT u.id, u.email, u.server_admin, u.created_at, p.id AS profile_id, p.name AS profile_name, p.color AS profile_color, p.role, p.kind,
            CASE WHEN p.photo IS NULL THEN NULL ELSE p.photo_version END AS photo_version,
            u.last_seen_at,
            (SELECT COUNT(*) FROM user_devices d WHERE d.user_id = u.id) AS devices
@@ -49,6 +51,7 @@ export class ServerPeopleStore {
       created_at: number
       profile_id: number | null
       profile_name: string | null
+      profile_color: string | null
       role: 'admin' | 'member' | null
       kind: 'adult' | 'teen' | 'child' | null
       photo_version: number | null
@@ -66,6 +69,7 @@ export class ServerPeopleStore {
           : {
               id: row.profile_id,
               name: row.profile_name ?? '',
+              color: row.profile_color ?? '',
               role: row.role ?? 'member',
               kind: row.kind ?? 'adult',
               photoVersion: row.photo_version
