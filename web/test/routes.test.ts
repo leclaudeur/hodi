@@ -108,6 +108,12 @@ describe('hash routes', () => {
     expect(parseRoute('#/settings/constructor')).toEqual({ name: 'settings', section: null })
   })
 
+  it('opens a page from its obvious other name rather than a default one', () => {
+    expect(parseRoute('#/account/statistics')).toEqual({ name: 'account', part: 'stats' })
+    expect(parseRoute('#/server/todo')).toEqual({ name: 'server', section: 'inbox' })
+    expect(parseRoute('#/shared')).toEqual({ name: 'shares' })
+  })
+
   it('opens the catalogue on its Officielles or a topic', () => {
     expect(parseRoute(catalogueHref())).toEqual({ name: 'catalogue', part: null })
     expect(parseRoute(catalogueHref('official'))).toEqual({ name: 'catalogue', part: 'official' })

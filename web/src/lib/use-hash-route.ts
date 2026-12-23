@@ -44,8 +44,10 @@ export type Route =
 // Mon compte's sections, in their order in its sidebar.
 export const ACCOUNT_PARTS = ['profile', 'display', 'children', 'sign-in', 'region', 'ai', 'stats', 'data'] as const
 export type AccountPart = (typeof ACCOUNT_PARTS)[number]
+// The obvious other names of a page, typed or in an old guide, open it rather than a default one.
+const ACCOUNT_ALIASES: Record<string, AccountPart> = { statistics: 'stats' }
 const accountPartOf = (value: string): AccountPart | null =>
-  ACCOUNT_PARTS.includes(value as AccountPart) ? (value as AccountPart) : null
+  ACCOUNT_PARTS.includes(value as AccountPart) ? (value as AccountPart) : (ACCOUNT_ALIASES[value] ?? null)
 export const accountHref = (part: AccountPart, item?: string) => `#/account/${part}${item ? `/${item}` : ''}`
 
 // The server's sections, in their order in its sidebar. Each comes with its page.
@@ -62,7 +64,9 @@ export const SERVER_SECTIONS = [
   'plugins'
 ] as const
 export type ServerSection = (typeof SERVER_SECTIONS)[number]
-const serverSectionOf = (slug: string) => SERVER_SECTIONS.find(section => section === slug) ?? null
+const SERVER_ALIASES: Record<string, (typeof SERVER_SECTIONS)[number]> = { todo: 'inbox' }
+const serverSectionOf = (slug: string) =>
+  SERVER_SECTIONS.find(section => section === slug) ?? SERVER_ALIASES[slug] ?? null
 
 export const SETTINGS_SECTIONS = [
   'sources',
@@ -156,6 +160,7 @@ const SIMPLE_ROUTES = new Map<string, () => Route>([
   ['saved', () => ({ name: 'saved' })],
   ['followed', () => ({ name: 'followed' })],
   ['shares', () => ({ name: 'shares' })],
+  ['shared', () => ({ name: 'shares' })],
   // The statistics are Mon compte's now.
   ['stats', () => ({ name: 'account', part: 'stats' })],
   ['summary', () => ({ name: 'dailySummary' })],
