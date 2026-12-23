@@ -40,6 +40,8 @@ export interface AccountLimits {
   // Failed sign-ins from one network on any account, and on one account from any network.
   perNetwork?: number
   perAccount?: number
+  // Devices and logins remembered at once, past which the oldest are forgotten.
+  tracked?: number
 }
 
 export class LoginThrottle {
@@ -48,20 +50,29 @@ export class LoginThrottle {
   readonly #globalMaxFailures: number
   readonly #networkMaxFailures: number
   readonly #accountMaxFailures: number
+  readonly #tracked: number
   #failures = new Map<string, number[]>()
+  // A real account's own count, never forgotten to make room: junk logins could otherwise push it out and give a
+  // guesser a fresh allowance. Bounded by the accounts there are.
+  #accounts = new Map<string, number[]>()
   #global: number[] = []
 
   constructor(
     maxFailures = DEFAULT_MAX_FAILURES,
     windowMs = DEFAULT_WINDOW_MS,
     globalMaxFailures = DEFAULT_GLOBAL_MAX_FAILURES,
-    { perNetwork = DEFAULT_NETWORK_MAX_FAILURES, perAccount = DEFAULT_ACCOUNT_MAX_FAILURES }: AccountLimits = {}
+    {
+      perNetwork = DEFAULT_NETWORK_MAX_FAILURES,
+      perAccount = DEFAULT_ACCOUNT_MAX_FAILURES,
+      tracked = MAX_CLIENTS
+    }: AccountLimits = {}
   ) {
     this.#maxFailures = maxFailures
     this.#windowMs = windowMs
     this.#globalMaxFailures = Math.max(globalMaxFailures, maxFailures)
     this.#networkMaxFailures = Math.max(perNetwork, maxFailures)
     this.#accountMaxFailures = Math.max(perAccount, maxFailures)
+    this.#tracked = tracked
   }
 
   // client: the address the attempt comes from; without one, every attempt shares a single allowance.
@@ -70,7 +81,7 @@ export class LoginThrottle {
     this.#prune(nowMs)
     const limits = this.#limitsOf(clientKey(client), account)
     for (const [key, max] of limits) {
-      const failures = key === null ? this.#global : (this.#failures.get(key) ?? [])
+      const failures = key === null ? this.#global : (this.#storeOf(key).get(key) ?? [])
       const refusal = this.#refusal(failures, max, nowMs)
       if (refusal) return refusal
     }
@@ -86,14 +97,15 @@ export class LoginThrottle {
         this.#global.push(nowMs)
         continue
       }
-      const failures = this.#failures.get(key) ?? []
+      const store = this.#storeOf(key)
+      const failures = store.get(key) ?? []
       failures.push(nowMs)
       // Re-inserted, so the map stays ordered from the least to the most recently failing key.
-      this.#failures.delete(key)
-      this.#failures.set(key, failures)
+      store.delete(key)
+      store.set(key, failures)
     }
     for (const oldest of this.#failures.keys()) {
-      if (this.#failures.size <= MAX_CLIENTS) break
+      if (this.#failures.size <= this.#tracked) break
       this.#failures.delete(oldest)
     }
   }
@@ -112,6 +124,10 @@ export class LoginThrottle {
     ]
   }
 
+  #storeOf(key: string) {
+    return key.startsWith('account id ') ? this.#accounts : this.#failures
+  }
+
   #refusal(failures: number[], max: number, nowMs: number): ThrottleDecision | null {
     const oldest = failures[failures.length - max]
     if (failures.length < max || oldest === undefined) return null
@@ -121,10 +137,11 @@ export class LoginThrottle {
   #prune(nowMs: number) {
     const recent = (time: number) => nowMs - time < this.#windowMs
     this.#global = this.#global.filter(recent)
-    for (const [client, failures] of this.#failures) {
-      const kept = failures.filter(recent)
-      if (kept.length === 0) this.#failures.delete(client)
-      else this.#failures.set(client, kept)
-    }
+    for (const store of [this.#failures, this.#accounts])
+      for (const [key, failures] of store) {
+        const kept = failures.filter(recent)
+        if (kept.length === 0) store.delete(key)
+        else store.set(key, kept)
+      }
   }
 }

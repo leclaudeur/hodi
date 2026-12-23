@@ -108,9 +108,20 @@ unblock an address they type, after their password.
 
 ## Throttling
 
-Each client may fail 10 sign-ins, or setup codes, within 15 minutes. Further attempts are refused with `429` until its
-oldest failure leaves the window. All clients together may fail 100 times in that window, which caps a guessing
-attempt spread over many addresses.
+A failed sign-in counts against the account it names, in three ways, within 15 minutes:
+
+- one client may fail 10 times on one account;
+- one network may fail 30 times, on any accounts, which slows a bot trying many people;
+- one account may fail 100 times, from any networks, which caps a guess spread over many addresses.
+
+Further attempts are refused with `429` until the oldest failure leaves the window. No count is shared by the whole
+server for sign-ins, so nobody can stop everyone from signing in by failing on purpose. Someone who knows an address
+can still hold that one account's new sign-ins for 15 minutes, with 100 failures from a few networks. Devices already
+signed in keep working. An account's own count is never forgotten to make room for others, so failing on made-up
+addresses can't reset it.
+
+Tries that name no account (setup and invitation codes, checking whether an address is taken) have their own count:
+10 per client and 100 for all clients together, in the same window. They never block a sign-in.
 
 A client is known by its connection's address. Behind a reverse proxy on the same machine or network, it is the last
 `X-Forwarded-For` entry or `X-Real-IP`, the one the proxy added. Bots trying passwords from the internet therefore

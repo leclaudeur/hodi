@@ -105,6 +105,17 @@ describe('login throttle', () => {
     assert.deepEqual(throttle.check(100, '203.0.113.9', 'id 999'), { allowed: true })
   })
 
+  // Junk logins fill the remembered devices; a real account's count must not be forgotten to make room for them.
+  it('keeps counting an account however many unknown logins fail', () => {
+    const throttle = new LoginThrottle(2, 60_000, 4, { perNetwork: 2, perAccount: 3, tracked: 20 })
+    for (const network of ['a', 'b', 'c']) throttle.recordFailure(1, network, 'id 1')
+
+    for (let index = 0; index < 100; index++)
+      throttle.recordFailure(2, `junk ${index}`, `login nobody${index}@example.test`)
+
+    assert.equal(throttle.check(3, 'd', 'id 1').allowed, false)
+  })
+
   it('counts a sign-in by its account id, or by the login typed when no account has it', () => {
     assert.equal(signInKey({ id: 7 }, 'whatever'), 'id 7')
     assert.equal(signInKey(null, '  Zoe@Example.com '), 'login zoe@example.com')
