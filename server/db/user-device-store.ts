@@ -50,6 +50,7 @@ export class UserDeviceStore {
     const { lastInsertRowid } = this.#db
       .prepare('INSERT INTO user_devices (user_id, user_agent, created_at, last_seen_at) VALUES (?, ?, ?, ?)')
       .run(userId, userAgent.slice(0, MAX_USER_AGENT_LENGTH), now, now)
+    this.#db.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').run(now, userId)
     return this.get(userId, Number(lastInsertRowid))!
   }
 
@@ -71,6 +72,9 @@ export class UserDeviceStore {
   touch(device: UserDevice, now: number) {
     if (now - device.lastSeenAt < LAST_SEEN_STEP) return
     this.#db.prepare('UPDATE user_devices SET last_seen_at = ? WHERE id = ?').run(now, device.id)
+    this.#db
+      .prepare('UPDATE users SET last_seen_at = ? WHERE id = (SELECT user_id FROM user_devices WHERE id = ?)')
+      .run(now, device.id)
   }
 
   setTrusted(userId: number, id: number, trusted: boolean) {

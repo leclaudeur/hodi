@@ -35,7 +35,7 @@ export class ServerPeopleStore {
       .prepare(
         `SELECT u.id, u.email, u.server_admin, u.created_at, p.id AS profile_id, p.name AS profile_name, p.role, p.kind,
            CASE WHEN p.photo IS NULL THEN NULL ELSE p.photo_version END AS photo_version,
-           (SELECT MAX(last_seen_at) FROM user_devices d WHERE d.user_id = u.id) AS last_seen_at,
+           u.last_seen_at,
            (SELECT COUNT(*) FROM user_devices d WHERE d.user_id = u.id) AS devices
          FROM users u
          LEFT JOIN profiles p ON p.user_id = u.id
