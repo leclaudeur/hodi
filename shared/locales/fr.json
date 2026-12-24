@@ -2459,12 +2459,12 @@
     "sourceReport": {
       "eyebrow": "Serveur",
       "title": "Source signalée : {{name}}",
-      "text": "Quelqu’un a signalé {{name}}. Garde-la ou retire-la du catalogue dans À traiter."
+      "text": "Quelqu’un a signalé {{name}}. Garde-la ou retire-la du catalogue."
     },
     "shareReport": {
       "eyebrow": "Serveur",
       "title": "Partage signalé",
-      "text": "Quelqu’un a signalé un partage reçu. Ignore-le ou agis sur le compte qui l’a envoyé dans À traiter."
+      "text": "Quelqu’un a signalé un partage reçu. Ignore-le ou agis sur le compte qui l’a envoyé."
     }
   },
   "forgot": {

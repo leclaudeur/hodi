@@ -2459,12 +2459,12 @@
     "sourceReport": {
       "eyebrow": "Server",
       "title": "Source reported: {{name}}",
-      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue in To do."
+      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue."
     },
     "shareReport": {
       "eyebrow": "Server",
       "title": "Share reported",
-      "text": "Someone reported a share they received. Ignore it or act on the account that sent it in To do."
+      "text": "Someone reported a share they received. Ignore it or act on the account that sent it."
     }
   },
   "forgot": {
