@@ -10,7 +10,7 @@ import { describeStaged } from './plugin-staged.ts'
 import type { PluginCatalog } from '../plugins/catalog.ts'
 import { LOCALE_FILE, WEB_FILE, sendWebFile } from './plugin-files.ts'
 import { type RouteProof, sandboxRoutes } from './plugin-sandbox-routes.ts'
-import { isServerAdminOf, requireServerAdmin } from './profile-routes.ts'
+import { isServerAdminProfile, requireServerAdmin } from './profile-routes.ts'
 
 export { pluginDevRoutes } from './plugin-dev-routes.ts'
 export { pluginPublicRoutes } from './plugin-public-routes.ts'
@@ -64,7 +64,7 @@ const describePlugin = (plugins: PluginRegistry, plugin: LoadedPlugin) => {
 // for it.
 const mountListRoute = (router: express.Router, plugins: PluginRegistry) => {
   router.get('/', (_request, response) => {
-    const admin = isServerAdminOf(response)
+    const admin = isServerAdminProfile(response)
     response.json({
       plugins: plugins
         .list()
@@ -210,7 +210,7 @@ const mountFilesRoute = (router: express.Router, plugins: PluginRegistry) => {
       return
     }
     // The server's admin draws every plugin's sections of /server, whoever the plugin is for in the household.
-    if (!isFor(plugin, response) && !isServerAdminOf(response)) {
+    if (!isFor(plugin, response)) {
       response.status(403).json({ error: 'admin_only' })
       return
     }
