@@ -7,7 +7,7 @@ interface PanePlaceholderProps {
   icon: ReactNode
   title: string
   children: ReactNode
-  // The keys line, for a list that moves with ↑ ↓.
+  // The keys line, only while the list beside has something they move to.
   keys?: boolean
 }
 

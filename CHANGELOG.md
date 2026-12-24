@@ -73,6 +73,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   opens the reports to add another one.
 - **Server › To do on a phone lines up**: its requests sit in a card, as Accounts, in line with the filters and the
   button under them.
+- **Server › To do moves with the keyboard**: on a computer, ↑ ↓ (or J K) go through the requests and Enter opens
+  one, as in the feed; its empty column says so like the reader's.
 - **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
   show.
 - **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in

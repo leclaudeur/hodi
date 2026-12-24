@@ -39,7 +39,7 @@ const InboxItemPage = ({
       <PanePlaceholder
         icon={<Inbox size={20} />}
         title={t(nothingWaits ? 'server.inbox.noneTitle' : 'server.inbox.pickTitle')}
-        keys={false}
+        keys={!nothingWaits}
       >
         {t(nothingWaits ? 'server.inbox.noneHint' : 'server.inbox.pickHint')}
       </PanePlaceholder>

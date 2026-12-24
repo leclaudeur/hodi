@@ -23,6 +23,7 @@ import ListColumn from '../../ListColumn.tsx'
 import rowStyles from '../../MobileFilterRow.module.css'
 import MobilePage from '../../MobilePage.tsx'
 import navStyles from '../../settings/SettingsNav.module.css'
+import { useListKeys } from '../../../lib/keyboard-shortcuts.ts'
 import serverStyles from '../Server.module.css'
 import InboxIcon from './InboxIcon.tsx'
 import styles from './Inbox.module.css'
@@ -92,7 +93,8 @@ const Row = ({ item, open, phone }: { item: InboxItem; open: boolean; phone: boo
     </>
   )
   return (
-    <li>
+    // A waiting request is a card for ↑ ↓; a handled one is not opened.
+    <li data-card={waiting ? '' : undefined}>
       {waiting ? (
         <a
           className={`${navStyles.entry} ${open ? navStyles.active : ''}`}
@@ -146,6 +148,7 @@ const Empty = ({ handled }: { handled: boolean }) => {
 const InboxList = ({ active }: { active?: string }) => {
   const { t } = useTranslation()
   const phone = !useIsDesktop()
+  useListKeys(!phone)
   const { items, failed } = useInbox()
   const [chosen, setChosen] = useState<InboxFilter>(null)
   const shown = filterInbox(items ?? [], chosen)
