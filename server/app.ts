@@ -7,6 +7,7 @@ import { mountAccountSpace } from './app/account-space.ts'
 import { mountReading } from './app/reading.ts'
 import { mountServerSpace } from './app/server-space.ts'
 import { mountSignedOut } from './app/signed-out.ts'
+import { markTwoFactorMissing } from './http/two-factor-gate.ts'
 import { wiringOf } from './app/wiring.ts'
 import { jsonBodies, sameSiteOnly } from './http/request-guards.ts'
 import { asReaders } from './db/reader-scope.ts'
@@ -44,6 +45,7 @@ const apiRouter = (config: Config, appOptions: AppOptions) => {
   })
   api.use(requireSession)
   api.use(chooseProfile)
+  api.use(markTwoFactorMissing(options.accounts, options.twoFactor))
   api.use(proofGate(wiring.checkProof, options.accounts))
 
   mountAccountSpace(api, wiring)

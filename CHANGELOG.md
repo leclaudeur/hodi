@@ -131,7 +131,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 ### Security
 
 - **The server space needs two-step validation on the server too**, not only on the screen: an admin who has not
-  turned it on gets nothing from the server's routes, reads included, until it is on.
+  turned it on gets nothing from the server's routes, reads included, until it is on. That covers the plugins'
+  admin (install, remove, settings, developer mode, catalogue) and the middle of the setup too.
 - **The game's ranking shows only the family**: the profile itself, its parents, its children and their other
   parents. Another adult who reads on the same device no longer sees its level or its week.
 
