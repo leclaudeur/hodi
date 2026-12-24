@@ -5,6 +5,7 @@ import { type AccountView, UnauthorizedError, changeAccountRegion, removeAccount
 import { refreshAiUsage } from '../../lib/ai-left.ts'
 import { askToConfirm, ownProof } from '../../lib/confirm.ts'
 import { useProfiles } from '../../lib/profiles.ts'
+import { useTwoFactorOn } from '../../lib/two-factor.ts'
 import { countryName } from '../../lib/regions.ts'
 import { useAiUsage } from '../../lib/settings-data.ts'
 import { showError, showSaved } from '../../lib/toast.ts'
@@ -105,7 +106,9 @@ const Usage = ({ onUnauthorized }: { onUnauthorized: () => void }) => {
   const { t } = useTranslation()
   const { value: usage } = useAiUsage(onUnauthorized)
   const household = useProfiles({ onError: () => {} })
-  const admin = household?.serverAdmin === true
+  // The server's admin routes answer only once « Validation en deux étapes » is on.
+  const twoFactor = useTwoFactorOn()
+  const admin = household?.serverAdmin === true && twoFactor
   // The plugins' kind only once a plugin of the household has a violet button.
   const pluginsAsk = usePlugins().plugins.some(plugin => plugin.enabled && !plugin.error && plugin.usesAi)
   if (!usage?.available) return null

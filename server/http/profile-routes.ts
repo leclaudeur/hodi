@@ -30,16 +30,19 @@ const isAvatar = (value: unknown): value is ProfileAvatar => PROFILE_AVATARS.inc
 export const PIN_MAX_FAILURES = CONFIG.profilePin.failures
 export const PIN_GLOBAL_MAX_FAILURES = CONFIG.profilePin.failuresServerWide
 
-import { isParentOf, isServerAdminOf, kindOf, profileIdOf } from './request-locals.ts'
+import { isParentOf, isServerAdminOf, isServerAdminProfile, kindOf, profileIdOf } from './request-locals.ts'
 import { CONFIG } from '../fixed-config.ts'
 import { idParam } from './id-param.ts'
+import { isTwoFactorMissing } from './two-factor-gate.ts'
 
-export { isParentOf, isServerAdminOf, kindOf, profileIdOf }
+export { isParentOf, isServerAdminOf, isServerAdminProfile, kindOf, profileIdOf }
 
 // The whole server's things (its plugins, its settings, its stored texts, other people's profiles) are its admin's.
+// Its admin reaches them only once « Validation en deux étapes » is on.
 export const requireServerAdmin: express.RequestHandler = (_request, response, next) => {
-  if (isServerAdminOf(response)) next()
-  else response.status(403).json({ error: 'server_admin_only' })
+  if (isTwoFactorMissing(response)) response.status(403).json({ error: 'two_factor_setup' })
+  else if (!isServerAdminOf(response)) response.status(403).json({ error: 'server_admin_only' })
+  else next()
 }
 
 interface ProfileRoutesOptions extends CurrentRoutesOptions {
@@ -117,7 +120,7 @@ const mountListRoutes = (router: express.Router, options: ProfileRoutesOptions) 
       current: profileIdOf(response),
       own: device === undefined || !accounts ? null : accounts.profileOf(device),
       // The profile opened here is the server admin's: Réglages shows the way to /server.
-      serverAdmin: isServerAdminOf(response)
+      serverAdmin: isServerAdminProfile(response)
     })
   })
 

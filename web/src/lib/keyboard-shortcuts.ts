@@ -148,3 +148,19 @@ export const useKeyboardShortcuts = (onHelp: () => void) => {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [onHelp])
 }
+
+// A list away from the feed (Serveur › À traiter): only ↑ ↓ and J K through its [data-card] rows, Entrée opening the
+// focused one as any link. The feed's other keys mean nothing there.
+export const useListKeys = (on: boolean) => {
+  useEffect(() => {
+    if (!on) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented || isTyping(event.target)) return
+      if (document.querySelector('dialog[open]')) return
+      const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key]
+      if (step !== undefined && moveCard(step)) event.preventDefault()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [on])
+}

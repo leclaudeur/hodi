@@ -97,9 +97,9 @@ const start = async ({ withTwoFactor = false }: { withTwoFactor?: boolean } = {}
     ai: null
   })
   const admin = `${session}; ${cookiesFrom(setup)}`
-  const { id: samId } = (await (
-    await call('/profiles', admin, 'POST', { name: 'Sam', color: 'monde', kind: 'adult' })
-  ).json()) as { id: number }
+  // Straight in the store: an adult's profile is the server admin's to make, and with « Validation en deux étapes »
+  // still off here, the admin's powers wait for it.
+  const samId = profiles.create('Sam', 'monde', clock.now)!.id
   const samAccount = accounts.create('sam@example.com', await hashPassword(SAM_PASSWORD, FAST), 0)!
   accounts.linkProfile(samAccount.id, samId)
   const { id: leaId } = (await (
@@ -439,13 +439,38 @@ describe('« Validation en deux étapes »', () => {
       const url = `/server/accounts/${env.samAccount.id}`
       const closed = await env.call(url, env.admin, 'DELETE', { password: ADMIN_PASSWORD })
       assert.deepEqual([closed.status, await closed.json()], [403, { error: 'two_factor_setup' }])
+      // Reads too: the server's space is closed to its admin, not only its red buttons.
+      for (const read of ['/server/accounts', '/server/inbox', '/server/overview', '/server/general']) {
+        const answer = await env.call(read, env.admin)
+        assert.deepEqual([read, answer.status, await answer.json()], [read, 403, { error: 'two_factor_setup' }])
+      }
 
       const { secret } = await turnOn(env)
+      assert.equal((await env.call('/server/accounts', env.admin)).status, 200)
       env.clock.now += 30_000
       const proof = { password: ADMIN_PASSWORD, code: appCode(secret, env.clock.now) }
       const off = await env.call('/account/two-factor', env.admin, 'DELETE', proof)
       assert.deepEqual([off.status, await off.json()], [403, { error: 'required' }])
       assert.equal((await env.call(url, env.admin, 'DELETE', proof)).status, 204)
+    } finally {
+      env.close()
+    }
+  })
+
+  it('gives the server admin none of its powers in the app either until it is on, a device code first', async () => {
+    const env = await start({ withTwoFactor: true })
+    try {
+      // « Connecter un appareil » for another profile: a sign-in as that person, the server admin's alone.
+      const noe = env.profiles.create('Noé', 'monde', env.clock.now)!.id
+      const before = await env.call('/codes', env.admin, 'POST', { profileId: noe })
+      assert.deepEqual([before.status, await before.json()], [403, { error: 'admin_only' }])
+      // The app still knows whose profile it is, to ask for « Validation en deux étapes ».
+      const listed = (await (await env.call('/profiles', env.admin)).json()) as { serverAdmin: boolean }
+      assert.equal(listed.serverAdmin, true)
+
+      await turnOn(env)
+      const after = await env.call('/codes', env.admin, 'POST', { profileId: noe })
+      assert.equal(after.status, 201)
     } finally {
       env.close()
     }

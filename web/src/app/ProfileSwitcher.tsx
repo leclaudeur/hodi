@@ -89,7 +89,13 @@ const ProfileMenu = ({ open, onClose, profiles, current, onPick, onAdd }: Profil
           // The open one has its check; the others may have their lock.
           end={
             profile.id !== current.id &&
-            profile.locked && <Lock size={14} className={styles.lock} aria-label={t('profiles.locked')} />
+            profile.locked && (
+              <Lock
+                size={14}
+                className={styles.lock}
+                aria-label={t(profile.lock === 'code' ? 'profiles.lockedCode' : 'profiles.locked')}
+              />
+            )
           }
           onClick={() => onPick(profile)}
         >

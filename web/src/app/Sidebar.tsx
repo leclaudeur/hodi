@@ -5,6 +5,7 @@ import Logo from '../ui/Logo.tsx'
 import ProfileButton from '../ui/ProfileButton.tsx'
 import ProfileSwitcher from './ProfileSwitcher.tsx'
 import { useIsServerAdmin } from '../lib/profiles.ts'
+import { useTwoFactorOn } from '../lib/two-factor.ts'
 import { SERVER_HREF, SETTINGS_HREF, searchHref, topicHref } from '../lib/use-hash-route.ts'
 import { useInboxWaiting } from '../views/server/inbox/use-inbox.ts'
 import RoundButton from '../ui/RoundButton.tsx'
@@ -65,7 +66,9 @@ const SectionLink = ({
 const ServerLink = () => {
   const { t } = useTranslation()
   const admin = useIsServerAdmin() === true
-  const waiting = useInboxWaiting(admin)
+  // The server answers its admin only once « Validation en deux étapes » is on: no count to ask for before.
+  const twoFactor = useTwoFactorOn()
+  const waiting = useInboxWaiting(admin && twoFactor)
   if (!admin) return null
   const label = t('settings.nav.server')
   return (

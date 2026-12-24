@@ -3,12 +3,6 @@
   display: flex;
 }
 
-@media (max-width: 1023px) {
-  .choose {
-    padding: 12px var(--gutter) 16px;
-  }
-}
-
 /* What the source says of itself, under its row. */
 .description {
   margin: 0;

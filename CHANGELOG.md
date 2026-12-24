@@ -59,6 +59,34 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **Server › To do waits like the reader**: with no request open, the column beside the list shows the same
+  centred placeholder as the reader beside the feed, not a small card.
+- **Settings' Sources count follows an add**: the menu now says 3 sources as soon as a third one is added, not
+  after leaving Settings.
+- **French texts elide before a name**: a name starting with a vowel now follows the French elided form, wherever a
+  name comes after it.
+- **Dialogs no longer scroll on a computer for a few lines**: they may take 80% of the screen's height, as on a
+  phone, so Edit profile shows the new username's warning in full.
+- **Evenly spaced source cards**: on a narrow card with five round buttons (an admin's own source), they spread
+  evenly across the card instead of forming two groups.
+- **Reported stays a live button**: once an article is reported, its button looks like Report again, since it still
+  opens the reports to add another one.
+- **Server › To do and Accounts on a phone read like the feed**: rows across the page with a line between them, a
+  line under To do's filters as under Accounts' search, and their button floats at the bottom of the screen, as the
+  feed's, rather than after the whole list.
+- **Server › To do moves with the keyboard**: on a computer, ↑ ↓ (or J K) go through the requests and Enter opens
+  one, as in the feed; its empty column says so like the reader's.
+- **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
+  show.
+- **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
+  My account › Profile; General keeps the time of the day, the guided tour and the reset, and its intro says so.
+- **The 12-hour example reads 09:00 PM**, with its leading zero.
+- **An account page says « Yours changes in My account » only on one's own account**, not on another admin's.
+- **A profile locked by the parental code says so to screen readers**, where profiles are picked and in the profile
+  menu.
+- **The themes are listed A-Z** when adding a source.
+- **A report's text no longer sends to To do** while it is read in To do.
+- **#/server/alerts opens Alerts**, and its intro points to To do.
 - **An empty list in Server › Blocks takes only its own height**, instead of half the page.
 - **Only the server's admin sees « Delete » on a source**, as the server already decided.
 - **Server › Accounts shows when each account last signed in**, and each person's colour.
@@ -120,6 +148,12 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   instead of a button that spun with no sign of progress until the whole copy was in the page.
 
 ### Security
+
+- **The server space needs two-step validation on the server too**, not only on the screen: an admin who has not
+  turned it on gets nothing from the server's routes, reads included, until it is on. That covers the plugins'
+  admin (install, remove, settings, developer mode, catalogue) and the middle of the setup too.
+- **The game's ranking shows only the family**: the profile itself, its parents, its children and their other
+  parents. Another adult who reads on the same device no longer sees its level or its week.
 
 - **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
 - **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`), each @username counted with the lookups of a minute.

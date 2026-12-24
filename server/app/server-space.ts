@@ -10,6 +10,7 @@ import type express from 'express'
 import { mailRoutes } from '../http/mail-routes.ts'
 import { pluginRoutes, pluginServerRoutes } from '../http/plugin-routes.ts'
 import { requireServerAdmin } from '../http/profile-routes.ts'
+import { isTwoFactorMissing } from '../http/two-factor-gate.ts'
 import { accountAsking } from '../http/proof.ts'
 import { serverNoticeRoutes } from '../http/server-notice-routes.ts'
 import { type ServerRoutesOptions, serverRoutes } from '../http/server-routes.ts'
@@ -151,10 +152,17 @@ const mountShareDecisions = (api: express.Router, { options }: Wiring) => {
   )
 }
 
+// /server as a whole, plugins' server routes included: no route there answers an admin without two-step validation.
+const twoFactorGate: express.RequestHandler = (_request, response, next) => {
+  if (isTwoFactorMissing(response)) response.status(403).json({ error: 'two_factor_setup' })
+  else next()
+}
+
 // /server, for the server's admin, and the plugins' own routes.
 export const mountServerSpace = (api: express.Router, wiring: Wiring) => {
   const { options } = wiring
   const { serverMail, accounts, news, now, serverStats, profiles, codes, twoFactor } = options
+  api.use('/server', twoFactorGate)
   mountPlugins(api, wiring)
   if (serverMail && accounts) {
     api.use(
