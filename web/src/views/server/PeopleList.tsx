@@ -122,13 +122,14 @@ const PeopleSearch = ({ phone, label, query, onQuery }: SearchProps) => (
   </div>
 )
 
-// Under the accounts, full width: a code for someone to make an account on this server.
+// Under the accounts, full width; on a phone floating at the screen's bottom, as Le fil's « Charger ».
 const InviteButton = () => {
   const { t } = useTranslation()
+  const phone = !useIsDesktop()
   const [inviting, setInviting] = useState(false)
   return (
     <div className={serverStyles.invite}>
-      <Button icon={UserPlus} wide onClick={() => setInviting(true)}>
+      <Button icon={UserPlus} look={phone ? 'glass' : 'neutral'} wide={!phone} onClick={() => setInviting(true)}>
         {t('profiles.code.invite')}
       </Button>
       <CodeDialog target={inviting ? null : undefined} onClose={() => setInviting(false)} make={createInviteCode} />
@@ -181,15 +182,16 @@ const PeopleList = ({ active }: { active?: string }) => {
   const list = listOf(
     { failed: loadFailed, empty: loaded !== null && rows.length === 0 && needle !== '', query },
     t
-  ) ?? (
-    <>
-      <Rows rows={rows} active={active} />
-      {phone && invite}
-    </>
-  )
+  ) ?? <Rows rows={rows} active={active} />
 
   return phone ? (
-    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')}>
+    <MobilePage
+      title={title}
+      meta={meta}
+      backHref={SERVER_HREF}
+      backLabel={t('server.backToServer')}
+      footer={invite ?? undefined}
+    >
       {loaded && search}
       <div className={serverStyles.phoneRows}>{list}</div>
     </MobilePage>

@@ -71,8 +71,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   evenly across the card instead of forming two groups.
 - **Reported stays a live button**: once an article is reported, its button looks like Report again, since it still
   opens the reports to add another one.
-- **Server › To do and Accounts on a phone read like the feed**: rows across the page with a line between them, in
-  line with the filters and the button, which now sits right under the list.
+- **Server › To do and Accounts on a phone read like the feed**: rows across the page with a line between them, a
+  line under To do's filters as under Accounts' search, and their button floats at the bottom of the screen, as the
+  feed's, rather than after the whole list.
 - **Server › To do moves with the keyboard**: on a computer, ↑ ↓ (or J K) go through the requests and Enter opens
   one, as in the feed; its empty column says so like the reader's.
 - **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not

@@ -31,7 +31,7 @@ interface MobilePageProps {
   // Between the header and the list: the pull band, the filters.
   top?: ReactNode
   children: ReactNode
-  // Floating over the list, above the navigation: "Charger <jour>".
+  // Floating over the list, above the navigation or at the screen's bottom without it: "Charger <jour>".
   footer?: ReactNode
   busy?: boolean
 }

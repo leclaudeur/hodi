@@ -20,6 +20,7 @@ import EmptyState from '../../../ui/EmptyState.tsx'
 import FilterChip from '../../../ui/FilterChip.tsx'
 import followedStyles from '../../FollowedScreen.module.css'
 import ListColumn from '../../ListColumn.tsx'
+import toolStyles from '../../ListTools.module.css'
 import rowStyles from '../../MobileFilterRow.module.css'
 import MobilePage from '../../MobilePage.tsx'
 import navStyles from '../../settings/SettingsNav.module.css'
@@ -40,7 +41,7 @@ const KindFilters = ({ items, chosen, phone, onChoose }: KindFiltersProps) => {
   const kinds = INBOX_KINDS.filter(kind => waiting.some(item => inboxKindOf(item) === kind))
   const handled = filterInbox(items, 'handled').length
   const filters: InboxFilter[] = [null, ...kinds, ...(handled > 0 ? (['handled'] as const) : [])]
-  return (
+  const row = (
     <div
       className={`${phone ? rowStyles.row : followedStyles.filters} no-scrollbar edge-fade`}
       role="group"
@@ -58,6 +59,8 @@ const KindFilters = ({ items, chosen, phone, onChoose }: KindFiltersProps) => {
       ))}
     </div>
   )
+  // On a phone between two lines, as Comptes' search.
+  return phone ? <div className={toolStyles.phone}>{row}</div> : row
 }
 
 interface KindFiltersProps {
@@ -148,7 +151,12 @@ const InboxList = ({ active }: { active?: string }) => {
     <KindFilters items={items} chosen={chosen} phone={phone} onChoose={setChosen} />
   )
   const choose = (
-    <Button icon={SlidersHorizontal} wide href={serverHref('notifications')}>
+    <Button
+      icon={SlidersHorizontal}
+      look={phone ? 'glass' : 'neutral'}
+      wide={!phone}
+      href={serverHref('notifications')}
+    >
       {t('server.inbox.choose')}
       <ArrowRight size={16} aria-hidden="true" />
     </Button>
@@ -164,10 +172,9 @@ const InboxList = ({ active }: { active?: string }) => {
   else if (items && shown.length === 0) list = <Empty handled={chosen === 'handled'} />
 
   return phone ? (
-    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')}>
+    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')} footer={choose}>
       {filters}
       <div className={serverStyles.phoneRows}>{list}</div>
-      <div className={styles.choose}>{choose}</div>
     </MobilePage>
   ) : (
     <ListColumn

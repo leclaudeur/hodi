@@ -71,7 +71,8 @@
 }
 
 .phoneList li > * {
-  padding: 12px var(--gutter);
+  /* An article card's padding on a phone. */
+  padding: 16px var(--gutter);
   border: 0;
   border-radius: 0;
 }
@@ -94,10 +95,4 @@
 /* « Inviter quelqu'un », under the accounts as every list's add button. */
 .invite {
   display: flex;
-}
-
-@media (max-width: 1023px) {
-  .invite {
-    padding: 12px var(--gutter) 16px;
-  }
 }
