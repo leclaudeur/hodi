@@ -16,8 +16,10 @@ interface TopicFieldProps {
 
 // A source's topics, as tags in their colours.
 const TopicField = ({ topics, selected, onChange, label }: TopicFieldProps) => {
-  const { t } = useTranslation()
-  const choices = topics.map(topic => ({
+  const { t, i18n } = useTranslation()
+  // A-Z in the reader's language, as every other list of themes to pick from.
+  const sorted = [...topics].sort((a, b) => a.label.localeCompare(b.label, i18n.language))
+  const choices = sorted.map(topic => ({
     id: topic.id,
     label: topic.label,
     topic: topic.id,
