@@ -59,6 +59,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **Server › To do waits like the reader**: with no request open, the column beside the list shows the same
+  centred placeholder as the reader beside the feed, not a small card.
 - **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
   My account › Profile; General keeps the time of the day, the guided tour and the reset, and its intro says so.
 - **The 12-hour example reads 09:00 PM**, with its leading zero.

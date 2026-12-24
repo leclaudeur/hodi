@@ -2,6 +2,7 @@ import { Inbox } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { InboxItem, ShareReportView, SourceReportView, SourceReview } from '../../../api.ts'
 import { isWaiting, reportedShareOf, reportedSourceOf, reviewedSourceOf } from '../../../lib/server-inbox.ts'
+import PanePlaceholder from '../../../ui/PanePlaceholder.tsx'
 import StatusLine from '../../../ui/StatusLine.tsx'
 import EmptyCard from '../../settings/EmptyCard.tsx'
 import SectionPage from '../../settings/SectionPage.tsx'
@@ -32,6 +33,17 @@ const InboxItemPage = ({
 }) => {
   const { t, i18n } = useTranslation()
   const texts = item && textsOf(item, i18n.language)
+  // On a computer, the column beside the list waits like the reader beside Le fil.
+  if ((!item || !texts) && layout === 'desktop')
+    return (
+      <PanePlaceholder
+        icon={<Inbox size={20} />}
+        title={t(nothingWaits ? 'server.inbox.noneTitle' : 'server.inbox.pickTitle')}
+        keys={false}
+      >
+        {t(nothingWaits ? 'server.inbox.noneHint' : 'server.inbox.pickHint')}
+      </PanePlaceholder>
+    )
   if (!item || !texts)
     return (
       <SectionPage title={t('server.titles.inbox')} layout={layout}>
