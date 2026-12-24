@@ -67,6 +67,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   name comes after it.
 - **Dialogs no longer scroll on a computer for a few lines**: they may take 80% of the screen's height, as on a
   phone, so Edit profile shows the new username's warning in full.
+- **Evenly spaced source cards**: on a narrow card with five round buttons (an admin's own source), they spread
+  evenly across the card instead of forming two groups.
 - **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
   show.
 - **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
