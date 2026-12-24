@@ -121,6 +121,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Security
 
+- **Safer plugin packages and pages**: `tar` moves to 8.2.0, whose extraction no longer lets a crafted plugin
+  package write outside its folder, and `domutils` to 4.1, which no longer stalls on a deeply nested page.
 - **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
 - **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`), each @username counted with the lookups of a minute.
 - **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one
