@@ -1,6 +1,6 @@
 import i18next from 'i18next'
 import { describe, expect, it } from 'vitest'
-import { addFormats, withDe, withDeBold } from '../../shared/elision.ts'
+import { addFormats, deBefore, withDe } from '../../shared/elision.ts'
 import { I18N_BASE_OPTIONS } from '../../shared/i18n.ts'
 import fr from '../../shared/locales/fr.json' with { type: 'json' }
 
@@ -19,9 +19,9 @@ describe('withDe', () => {
     expect(withDe('Alex', 'en')).toBe('Alex')
   })
 
-  it('keeps « de » out of the bold', () => {
-    expect(withDeBold('Alex', 'fr')).toBe('d’<b>Alex</b>')
-    expect(withDeBold('Sam', 'fr')).toBe('de <b>Sam</b>')
+  it('gives « de » alone, to stand before a bold name', () => {
+    expect(deBefore('Alex', 'fr')).toBe('d’')
+    expect(deBefore('Sam', 'fr')).toBe('de ')
   })
 })
 

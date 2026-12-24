@@ -73,7 +73,7 @@
     "failed": "Le compte n’a pas pu être créé. Réessaie dans un instant.",
     "reset": {
       "title": "Nouveau mot de passe",
-      "intro": "Choisis le nouveau mot de passe du compte {{name, deb}}. Les autres appareils se déconnectent : tu t’y reconnecteras avec lui.",
+      "intro": "Choisis le nouveau mot de passe du compte {{name, deBefore}}<b>{{name}}</b>. Les autres appareils se déconnectent : tu t’y reconnecteras avec lui.",
       "button": "Valider"
     }
   },
@@ -784,7 +784,7 @@
     "sourceDown": "{{source}} ne répond pas pour le moment",
     "notInHodi": "{{source}} ne se lit pas dans Hodi",
     "readOn": "Lire sur {{source}}",
-    "attribution": "Article {{source, deb}}, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
+    "attribution": "Article {{source, deBefore}}<b>{{source}}</b>, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
     "readOriginal": "Lire l’original",
     "externalText": "Le résumé vient du flux. L’article complet s’ouvre sur le site.",
     "embed": {
@@ -1638,7 +1638,7 @@
     },
     "deleteProfile": {
       "title": "Supprimer ce profil ?",
-      "message": "Le profil {{name, deb}} est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
+      "message": "Le profil {{name, deBefore}}<b>{{name}}</b> est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
       "button": "Supprimer le profil"
     },
     "deleteSource": {
@@ -1648,7 +1648,7 @@
     },
     "hideSource": {
       "title": "Retirer la source ?",
-      "message": "Les articles {{name, deb}} quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
+      "message": "Les articles {{name, deBefore}}<b>{{name}}</b> quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
       "button": "Retirer la source"
     },
     "hideSources": {
@@ -1692,7 +1692,7 @@
     },
     "removeYoungDevice": {
       "title": "Retirer {{device}} ?",
-      "message": "Cet appareil n’ouvrira plus le profil {{name, deb}}. Pour le relier à nouveau, il faudra un nouveau code.",
+      "message": "Cet appareil n’ouvrira plus le profil {{name, deBefore}}<b>{{name}}</b>. Pour le relier à nouveau, il faudra un nouveau code.",
       "button": "Retirer"
     },
     "removeMail": {
@@ -1714,12 +1714,12 @@
     },
     "resetPassword": {
       "title": "Nouveau mot de passe ?",
-      "message": "Le code qui suit permet de choisir un nouveau mot de passe pour le compte {{name, deb}}, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
+      "message": "Le code qui suit permet de choisir un nouveau mot de passe pour le compte {{name, deBefore}}<b>{{name}}</b>, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
       "button": "Créer le code"
     },
     "cancelInvitation": {
       "title": "Annuler l’invitation ?",
-      "message": "Le code {{name, deb}} ne marchera plus. Tu pourras l’inviter à nouveau.",
+      "message": "Le code {{name, deBefore}}<b>{{name}}</b> ne marchera plus. Tu pourras l’inviter à nouveau.",
       "button": "Annuler l’invitation"
     },
     "privateOn": {
@@ -1881,7 +1881,7 @@
     "plugin": "Plugin",
     "confirmUnsigned": {
       "title": "Installer ce code ?",
-      "message": "Personne n’a vérifié le code {{name, deb}}. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
+      "message": "Personne n’a vérifié le code {{name, deBefore}}<b>{{name}}</b>. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
       "button": "Installer quand même"
     },
     "pageMissingTitle": "Page introuvable",
