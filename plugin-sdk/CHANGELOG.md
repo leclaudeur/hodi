@@ -10,6 +10,11 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+### Changed
+
+- `ReaderButton`'s `done` no longer changes the button's look: a done action still opens something, and the greyed
+  border read as disabled. Say the state in the label and the icon.
+
 ## [1.0.0-beta.8] - 2026-12-23
 
 Needs a Hodi released after 1.0.0-beta.14: an older one refuses a plugin built with this version. Plugins built with
