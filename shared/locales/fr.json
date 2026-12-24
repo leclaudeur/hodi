@@ -343,7 +343,7 @@
     "before": "Tu pourras lire à partir de {{time}}.",
     "switch": "Changer de profil",
     "timeUpTomorrow": "Le temps de lecture du jour est fini. Tu pourras relire demain.",
-    "meHint": "Nom, photo, langue, temps du jour",
+    "meHint": "Temps du jour, visite guidée, remise à zéro",
     "meIntro": "Le temps de lecture du jour, la visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
     "today": "Aujourd’hui",
     "readingTime": "Temps d’écran restant",
