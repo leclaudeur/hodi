@@ -293,6 +293,7 @@
     "loadFailed": "The profiles couldn’t be loaded. Reload the page in a moment.",
     "who": "Who’s in?",
     "locked": "Protected by a password",
+    "lockedCode": "Protected by the parental code",
     "add": "Add",
     "admin": "Admin",
     "code": {
