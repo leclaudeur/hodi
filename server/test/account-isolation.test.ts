@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -9,6 +9,7 @@ import { CONFIG } from '../fixed-config.ts'
 import { hashPassword } from '../auth/password.ts'
 import type { Config } from '../config.ts'
 import { openDatabase } from '../db/database.ts'
+import { GameStore } from '../db/game-store.ts'
 import { InstallStore } from '../db/install-store.ts'
 import { ProfileStore } from '../db/profile-store.ts'
 import { SourceReviewStore } from '../db/source-review-store.ts'
@@ -18,6 +19,7 @@ import { UserAccountStore } from '../db/user-account-store.ts'
 import { UserDeviceStore } from '../db/user-device-store.ts'
 import { UserStore } from '../db/user-store.ts'
 import { YouthStore } from '../db/youth-store.ts'
+import { parseRules } from '../game/rules.ts'
 import { parseCatalog } from '../news/catalog.ts'
 import { NewsService } from '../news/news-service.ts'
 import { articlePage, fakeFetch, rssFeed } from './helpers/news.ts'
@@ -91,6 +93,7 @@ describe('two families on one server', () => {
       codes: new SignInCodeStore(db, config.sessionSecret),
       users: id => new UserStore(db, id),
       youth: new YouthStore(db, () => 'UTC'),
+      game: new GameStore(db, parseRules(readFileSync('gamification.yml', 'utf8')), () => 'UTC'),
       sources: {
         store: new SourceStore(db),
         file: catalog,
@@ -360,5 +363,13 @@ describe('two families on one server', () => {
     assert.deepEqual((await profileIds(both)).sort(), [dupontAdmin, martinAdmin, martinTeen].sort())
     // Claire's own device, without Marc, still shows Claire only.
     assert.deepEqual(await profileIds(dupont), [dupontAdmin])
+
+    // The game's ranking on that shared device, read as Marc: his family only, never Claire who reads there too.
+    const ranked = async (cookie: string) =>
+      (await json<{ ranking: { profileId: number }[] }>('/game', cookie)).ranking.map(row => row.profileId).sort()
+    assert.deepEqual(await ranked(both), [martinAdmin, martinTeen].sort())
+    assert.equal((await call(`/game/profiles/${dupontAdmin}`, both)).status, 404)
+    assert.deepEqual(await ranked(dupont), [dupontAdmin])
+    assert.equal((await call(`/game/profiles/${martinTeen}`, martin)).status, 200)
   })
 })

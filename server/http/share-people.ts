@@ -2,6 +2,7 @@ import type express from 'express'
 import { type Profile, type ProfileStore, isYoung } from '../db/profile-store.ts'
 import type { UserAccountStore } from '../db/user-account-store.ts'
 import type { UserStore } from '../db/user-store.ts'
+import { familyOf as familyOfAccount } from './family.ts'
 
 export interface SharePeopleOptions {
   users: (profileId: number) => UserStore
@@ -25,16 +26,7 @@ export const sharePeople = ({ users, profiles, accounts, signedInHere }: SharePe
   }
   const accountOf = (profileId: number) => accounts?.ofProfile(profileId) ?? null
 
-  // Its parents, its children, the children of its parents and the other parents of its children.
-  const familyOf = (accountId: number) => {
-    if (!accounts) return new Set<number>()
-    const childrenOf = (parentId: number) => accounts.young.childrenOf(parentId).map(child => child.accountId)
-    const parentsOf = (childId: number) => accounts.young.invitations.parentsOf(childId)
-    const parents = parentsOf(accountId)
-    const children = childrenOf(accountId)
-    const family = [...parents, ...children, ...parents.flatMap(childrenOf), ...children.flatMap(parentsOf)]
-    return new Set(family.filter(id => id !== accountId))
-  }
+  const familyOf = (accountId: number) => (accounts ? familyOfAccount(accounts)(accountId) : new Set<number>())
 
   // family: the sender's, when the caller already has it (offered() asks for every profile).
   const mayShare = (from: Profile, to: Profile, family?: Set<number>) => {
