@@ -65,3 +65,8 @@
 .handled:hover {
   background: none;
 }
+
+/* Réglages' phone list leaves room for the bottom bar under it: here the button comes first. */
+div.rows {
+  padding-bottom: 0;
+}

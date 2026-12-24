@@ -71,6 +71,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   evenly across the card instead of forming two groups.
 - **Reported stays a live button**: once an article is reported, its button looks like Report again, since it still
   opens the reports to add another one.
+- **Server › To do on a phone lines up**: its requests sit in a card, as Accounts, in line with the filters and the
+  button under them.
 - **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
   show.
 - **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in

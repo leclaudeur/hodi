@@ -108,13 +108,25 @@ const Row = ({ item, open, phone }: { item: InboxItem; open: boolean; phone: boo
   )
 }
 
-const Rows = ({ items, active, phone }: { items: InboxItem[]; active?: string; phone: boolean }) => (
+const List = ({ items, active, phone }: { items: InboxItem[]; active?: string; phone: boolean }) => (
   <ul className={`${navStyles.entries} ${phone ? '' : serverStyles.lined}`}>
     {items.map(item => (
       <Row key={item.id} item={item} open={String(item.id) === active} phone={phone} />
     ))}
   </ul>
 )
+
+// In Réglages' card on a phone, as Comptes, so the rows line up with the capsules and the button under them.
+const Rows = ({ items, active, phone }: { items: InboxItem[]; active?: string; phone: boolean }) =>
+  phone ? (
+    <div className={`${navStyles.phone} ${styles.rows}`}>
+      <div className={navStyles.groups}>
+        <List items={items} active={active} phone />
+      </div>
+    </div>
+  ) : (
+    <List items={items} active={active} phone={false} />
+  )
 
 // Nothing waits, or nothing is handled.
 const Empty = ({ handled }: { handled: boolean }) => {
