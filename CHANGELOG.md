@@ -59,6 +59,15 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
+  My account › Profile; General keeps the time of the day, the guided tour and the reset, and its intro says so.
+- **The 12-hour example reads 09:00 PM**, with its leading zero.
+- **An account page says « Yours changes in My account » only on one's own account**, not on another admin's.
+- **A profile locked by the parental code says so to screen readers**, where profiles are picked and in the profile
+  menu.
+- **The themes are listed A-Z** when adding a source.
+- **A report's text no longer sends to To do** while it is read in To do.
+- **#/server/alerts opens Alerts**, and its intro points to To do.
 - **An empty list in Server › Blocks takes only its own height**, instead of half the page.
 - **Only the server's admin sees « Delete » on a source**, as the server already decided.
 - **Server › Accounts shows when each account last signed in**, and each person's colour.
@@ -120,6 +129,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   instead of a button that spun with no sign of progress until the whole copy was in the page.
 
 ### Security
+
+- **The server space needs two-step validation on the server too**, not only on the screen: an admin who has not
+  turned it on gets nothing from the server's routes, reads included, until it is on.
+- **The game's ranking shows only the family**: the profile itself, its parents, its children and their other
+  parents. Another adult who reads on the same device no longer sees its level or its week.
 
 - **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
 - **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`), each @username counted with the lookups of a minute.
