@@ -345,6 +345,7 @@
     "timeUpTomorrow": "Your reading time is over for today. You can read again tomorrow.",
     "meHint": "Time of the day, tour, reset",
     "meIntro": "Today’s reading time, the guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
+    "meIntroUntimed": "The guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
     "today": "Today",
     "readingTime": "Screen time left",
     "readingHint": "{{time}} / day · set by your parents",

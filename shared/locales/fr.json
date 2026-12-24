@@ -73,7 +73,7 @@
     "failed": "Le compte n’a pas pu être créé. Réessaie dans un instant.",
     "reset": {
       "title": "Nouveau mot de passe",
-      "intro": "Choisis le nouveau mot de passe du compte de <b>{{name}}</b>. Les autres appareils se déconnectent : tu t’y reconnecteras avec lui.",
+      "intro": "Choisis le nouveau mot de passe du compte {{name, deb}}. Les autres appareils se déconnectent : tu t’y reconnecteras avec lui.",
       "button": "Valider"
     }
   },
@@ -227,7 +227,7 @@
       "failed": "Le choix des plugins n’a pas pu être enregistré. Réessaie."
     },
     "pluginStep": {
-      "failed": "Cette étape de {{name}} n’a pas pu s’afficher. Continue : elle se règle aussi dans l’espace Serveur."
+      "failed": "Cette étape {{name, de}} n’a pas pu s’afficher. Continue : elle se règle aussi dans l’espace Serveur."
     },
     "mail": {
       "title": "E-mail du serveur",
@@ -289,7 +289,7 @@
     "switchFrom": "{{name}}, changer de profil",
     "create": "Ajouter un enfant",
     "yours": "{{name}}, mon profil",
-    "of": "Profil de {{name}}",
+    "of": "Profil {{name, de}}",
     "loadFailed": "Impossible de charger les profils. Recharge la page dans un instant.",
     "who": "Qui lit ?",
     "locked": "Protégé par un mot de passe",
@@ -304,7 +304,7 @@
       "connectIntro": "Avec ce code, {{name}} se connecte à son profil avec son propre compte. Sur son appareil, {{name}} ouvre Hodi, choisit <i>J’ai un code</i> sur la page Connexion et tape ces 8 caractères, puis choisit son e-mail et son mot de passe. <b>Le profil devient le sien</b>, avec toutes ses lectures.",
       "label": "Code",
       "qr": "QR du lien d’invitation",
-      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
+      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
       "copy": "Copier le lien",
       "copied": "Lien copié",
       "copiedButton": "Copié",
@@ -345,6 +345,7 @@
     "timeUpTomorrow": "Le temps de lecture du jour est fini. Tu pourras relire demain.",
     "meHint": "Temps du jour, visite guidée, remise à zéro",
     "meIntro": "Le temps de lecture du jour, la visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
+    "meIntroUntimed": "La visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
     "today": "Aujourd’hui",
     "readingTime": "Temps d’écran restant",
     "readingHint": "{{time}} / jour · réglé par les parents",
@@ -783,7 +784,7 @@
     "sourceDown": "{{source}} ne répond pas pour le moment",
     "notInHodi": "{{source}} ne se lit pas dans Hodi",
     "readOn": "Lire sur {{source}}",
-    "attribution": "Article de <b>{{source}}</b>, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
+    "attribution": "Article {{source, deb}}, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
     "readOriginal": "Lire l’original",
     "externalText": "Le résumé vient du flux. L’article complet s’ouvre sur le site.",
     "embed": {
@@ -1247,7 +1248,7 @@
       "receiveFrom": "Recevoir de",
       "mutedHint": "Tu ne reçois plus ses articles",
       "receivingHint": "Tu reçois ses articles",
-      "receive": "Recevoir les partages de {{name}}"
+      "receive": "Recevoir les partages {{name, de}}"
     },
     "account": {
       "browser": "Navigateur",
@@ -1475,7 +1476,7 @@
     "readable_one": "{{count}} article sur {{tried}} s’ouvre dans Hodi.",
     "readable_other": "{{count}} articles sur {{tried}} s’ouvrent dans Hodi.",
     "notReadable": "Ses articles ne s’ouvrent pas dans Hodi : leur résumé s’affiche, avec un lien vers le site.",
-    "seeSite": "Voir le site de {{name}}",
+    "seeSite": "Voir le site {{name, de}}",
     "added": "Ajoutée",
     "removeTopic": "Retirer {{name}}",
     "anotherTopic": "Un autre thème ?",
@@ -1553,7 +1554,7 @@
     "errorTitle": "Erreur : {{error}}",
     "readers_one": "{{formatted}} lecteurs",
     "readers_other": "{{formatted}} lecteurs",
-    "changeTopicsOf": "Changer les thèmes de {{name}}",
+    "changeTopicsOf": "Changer les thèmes {{name, de}}",
     "changeTopics": "Changer les thèmes",
     "intro": "Les sites et les chaînes qui remplissent le fil, vérifiés toutes les 15 minutes. Une source ajoutée ici ne va que dans les sources de ce compte. Les sources de base se retirent mais ne se suppriment pas.",
     "search": "Chercher une source ou un thème",
@@ -1568,7 +1569,7 @@
     "allTopics": "Tous les thèmes",
     "loadFailed": "Impossible de charger les sources. Réessaie dans un instant.",
     "noMatch": "Aucune source ne correspond.",
-    "topicsOf": "Thèmes de {{name}}",
+    "topicsOf": "Thèmes {{name, de}}",
     "replace": "Remplacer par une autre",
     "delete": "Supprimer la source",
     "filterValue": "Filtrer les sources : {{value}}",
@@ -1637,7 +1638,7 @@
     },
     "deleteProfile": {
       "title": "Supprimer ce profil ?",
-      "message": "Le profil de <b>{{name}}</b> est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
+      "message": "Le profil {{name, deb}} est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
       "button": "Supprimer le profil"
     },
     "deleteSource": {
@@ -1647,7 +1648,7 @@
     },
     "hideSource": {
       "title": "Retirer la source ?",
-      "message": "Les articles de <b>{{name}}</b> quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
+      "message": "Les articles {{name, deb}} quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
       "button": "Retirer la source"
     },
     "hideSources": {
@@ -1691,7 +1692,7 @@
     },
     "removeYoungDevice": {
       "title": "Retirer {{device}} ?",
-      "message": "Cet appareil n’ouvrira plus le profil de <b>{{name}}</b>. Pour le relier à nouveau, il faudra un nouveau code.",
+      "message": "Cet appareil n’ouvrira plus le profil {{name, deb}}. Pour le relier à nouveau, il faudra un nouveau code.",
       "button": "Retirer"
     },
     "removeMail": {
@@ -1713,12 +1714,12 @@
     },
     "resetPassword": {
       "title": "Nouveau mot de passe ?",
-      "message": "Le code qui suit permet de choisir un nouveau mot de passe pour le compte de <b>{{name}}</b>, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
+      "message": "Le code qui suit permet de choisir un nouveau mot de passe pour le compte {{name, deb}}, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
       "button": "Créer le code"
     },
     "cancelInvitation": {
       "title": "Annuler l’invitation ?",
-      "message": "Le code de <b>{{name}}</b> ne marchera plus. Tu pourras l’inviter à nouveau.",
+      "message": "Le code {{name, deb}} ne marchera plus. Tu pourras l’inviter à nouveau.",
       "button": "Annuler l’invitation"
     },
     "privateOn": {
@@ -1830,8 +1831,8 @@
     "restart": {
       "title": "Hodi redémarre",
       "text": "Ça prend quelques secondes. La page se recharge toute seule.",
-      "installing": "Installation de {{name}}",
-      "removing": "Suppression de {{name}}",
+      "installing": "Installation {{name, de}}",
+      "removing": "Suppression {{name, de}}",
       "slowTitle": "Hodi ne répond pas encore",
       "slowText": "Le redémarrage prend plus de temps que prévu."
     },
@@ -1880,7 +1881,7 @@
     "plugin": "Plugin",
     "confirmUnsigned": {
       "title": "Installer ce code ?",
-      "message": "Personne n’a vérifié le code de <b>{{name}}</b>. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
+      "message": "Personne n’a vérifié le code {{name, deb}}. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
       "button": "Installer quand même"
     },
     "pageMissingTitle": "Page introuvable",
@@ -2318,7 +2319,7 @@
           "video": "Vidéos",
           "podcast": "Podcasts"
         },
-        "topics": "Thèmes de {{name}}",
+        "topics": "Thèmes {{name, de}}",
         "teen": "Convient aux ados",
         "teenHint": "Les parents peuvent la donner à un ado",
         "child": "Convient aux enfants",
@@ -2603,9 +2604,9 @@
   "children": {
     "create": {
       "title": "Ajouter un enfant",
-      "passwordTitle": "Le mot de passe de {{name}}",
+      "passwordTitle": "Le mot de passe {{name, de}}",
       "button": "Créer",
-      "done": "Compte de {{name}} créé",
+      "done": "Compte {{name, de}} créé",
       "handleTaken": "Cet identifiant est déjà pris : reviens en arrière pour en choisir un autre.",
       "failed": "Le compte n’a pas pu être créé. Réessaie."
     },
@@ -2617,12 +2618,12 @@
       "none": "Pas encore de mot de passe pour @{{handle}}",
       "change": "Changer",
       "choose": "Choisir",
-      "title": "Le mot de passe de {{name}}",
+      "title": "Le mot de passe {{name, de}}",
       "intro": "Ses appareils se connectent avec <b>@{{handle}}</b> et ce mot de passe. Ceux qui utilisaient l’ancien devront se reconnecter.",
-      "confirmTitle": "Changer le mot de passe de {{name}} ?",
+      "confirmTitle": "Changer le mot de passe {{name, de}} ?",
       "confirmText": "Pour confirmer, tape le mot de passe avec lequel tu te connectes.",
-      "saved": "Mot de passe de {{name}} enregistré",
-      "actionLabel": "Mot de passe de {{name}}"
+      "saved": "Mot de passe {{name, de}} enregistré",
+      "actionLabel": "Mot de passe {{name, de}}"
     },
     "loadFailed": "Impossible de charger les enfants.",
     "parents": {
@@ -2630,7 +2631,7 @@
       "leave": "Me retirer",
       "waiting": "Invitation envoyée, en attente de réponse",
       "cancel": "Annuler",
-      "cancelLabel": "Annuler l’invitation de {{name}}",
+      "cancelLabel": "Annuler l’invitation {{name, de}}",
       "second": "Inviter un second parent",
       "inviteTitle": "Inviter un parent",
       "inviteIntro": "Son identifiant, d’un compte qui existe déjà sur ce serveur. S’il accepte, il aura les mêmes droits que toi sur <b>{{name}}</b>.",
@@ -2643,22 +2644,22 @@
       "full": "Deux parents au plus.",
       "tooMany": "Trop d’essais : réessaie dans une minute.",
       "failed": "Ça n’a pas marché. Réessaie.",
-      "leaveTitle": "Ne plus être parent de {{name}} ?",
+      "leaveTitle": "Ne plus être parent {{name, de}} ?",
       "leaveText": "Tu ne gères plus <b>{{name}}</b> : son autre parent garde tout. Pour redevenir parent, il faudra qu’il t’invite.",
-      "left": "Tu n’es plus parent de {{name}}",
+      "left": "Tu n’es plus parent {{name, de}}",
       "since": "parent depuis le {{date}}",
-      "leaveLabel": "Me retirer comme parent de {{name}}"
+      "leaveLabel": "Me retirer comme parent {{name, de}}"
     },
     "invitations": {
-      "title": "{{from}} te demande d’être parent de {{name}}",
+      "title": "{{from}} te demande d’être parent {{name, de}}",
       "text": "Si tu acceptes, tu as sur <b>{{name}}</b> les mêmes droits que son parent <b>{{from}}</b> : ses sources, ses heures et son mot de passe.",
       "accept": "Accepter",
       "refuse": "Refuser",
-      "accepted": "Tu es parent de {{name}}",
+      "accepted": "Tu es parent {{name, de}}",
       "refused": "Demande refusée",
       "failed": "Ça n’a pas marché. Réessaie.",
-      "acceptLabel": "Accepter d’être parent de {{name}}",
-      "refuseLabel": "Refuser d’être parent de {{name}}"
+      "acceptLabel": "Accepter d’être parent {{name, de}}",
+      "refuseLabel": "Refuser d’être parent {{name, de}}"
     },
     "parentalCode": {
       "section": "Sur un appareil partagé",
@@ -2748,7 +2749,7 @@
   "shareReport": {
     "button": "Signaler",
     "reported": "Signalé",
-    "label": "Signaler le partage de {{name}}",
+    "label": "Signaler le partage {{name, de}}",
     "title": "Signaler ce partage",
     "intro": "Seul l’admin du serveur le voit, sans que ton nom lui soit montré. Rien ne change pour <b>{{name}}</b> avant sa décision.",
     "reasonsLabel": "Le motif",
@@ -2776,7 +2777,7 @@
     "tooMany": "Tu as atteint 5 signalements aujourd’hui. Réessaie demain.",
     "failed": "Le signalement n’a pas pu être envoyé",
     "mute": "Ne plus recevoir ses partages",
-    "muteLabel": "Ne plus recevoir les partages de {{name}}",
-    "muted": "Tu ne reçois plus les partages de {{name}}"
+    "muteLabel": "Ne plus recevoir les partages {{name, de}}",
+    "muted": "Tu ne reçois plus les partages {{name, de}}"
   }
 }

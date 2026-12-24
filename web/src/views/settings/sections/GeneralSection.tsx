@@ -65,7 +65,9 @@ const GeneralSection = ({ layout }: { layout: 'desktop' | 'phone' }) => {
   const left = useCountdown()
   const daily = limits?.limits.rules.dailyMinutes ?? null
   const title = t('settings.nav.general')
-  const intro = <RichText i18nKey={own && isYoung(own) ? 'limits.meIntro' : 'settings.me.intro'} />
+  // The time of the day is named only when it shows, under a daily limit.
+  const youngIntro = daily === null ? 'limits.meIntroUntimed' : 'limits.meIntro'
+  const intro = <RichText i18nKey={own && isYoung(own) ? youngIntro : 'settings.me.intro'} />
 
   if (!own)
     return (

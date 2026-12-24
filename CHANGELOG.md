@@ -61,6 +61,14 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 - **Server › To do waits like the reader**: with no request open, the column beside the list shows the same
   centred placeholder as the reader beside the feed, not a small card.
+- **Settings' Sources count follows an add**: the menu now says 3 sources as soon as a third one is added, not
+  after leaving Settings.
+- **French texts elide before a name**: a name starting with a vowel now follows the French elided form, wherever a
+  name comes after it.
+- **Dialogs no longer scroll on a computer for a few lines**: they may take 80% of the screen's height, as on a
+  phone, so Edit profile shows the new username's warning in full.
+- **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
+  show.
 - **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
   My account › Profile; General keeps the time of the day, the guided tour and the reset, and its intro says so.
 - **The 12-hour example reads 09:00 PM**, with its leading zero.

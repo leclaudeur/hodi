@@ -1,7 +1,8 @@
 /* A card (ui/Panel) over the blurred page: a tinted header with the title and the cross, then the body, which alone scrolls
    (from right under the header's line to the dialog's bottom, its padding inside), with the answers
    (DialogActions) held at its foot under an inset line. Two widths only: compact (little to read) and wide (more
-   to read, so that it does not scroll for nothing). Never taller than 60% of the screen, 80% on a phone. */
+   to read, so that it does not scroll for nothing). Never taller than 80% of the screen: at 60%, a form such as
+   Modifier le profil scrolled on a 900px-high computer and hid its last lines. */
 .dialog {
   composes: panel from './Panel.module.css';
 
@@ -12,7 +13,7 @@
   box-sizing: border-box;
   /* The browser's own cap (100% less 6px and 2em) would make a phone's dialog 6px narrower than its 16px margins. */
   max-width: none;
-  max-height: 60dvh;
+  max-height: 80dvh;
   margin: auto;
   padding: 0;
   overflow: hidden;
@@ -141,8 +142,6 @@
 @media (max-width: 600px) {
   .dialog {
     --pad: 16px;
-
-    max-height: 80dvh;
   }
 
   .header {

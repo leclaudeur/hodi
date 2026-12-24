@@ -20,6 +20,7 @@ import type { TFunction } from 'i18next'
 import type { ComponentType, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Profile } from '../../api.ts'
+import { useLimits } from '../../lib/limits.ts'
 import { useMyRequests } from '../../lib/my-requests.ts'
 import { useNotificationSettings } from '../../lib/notifications.ts'
 import { usePreferences } from '../../lib/preferences.ts'
@@ -72,6 +73,8 @@ interface GroupData {
   failing: number
   asked: number
   young: boolean
+  // A young profile under a daily limit: its Général shows the time of the day.
+  timed: boolean
 }
 
 // What is read, and about what.
@@ -125,7 +128,7 @@ const readingGroups = ({ t, sources, failing, asked, preferences }: GroupData): 
 
 // The profile's own: itself, its stats, its account and its sharing.
 const yourGroups = (data: GroupData): Group[] => {
-  const { t, preferences, young } = data
+  const { t, preferences, timed } = data
   return [
     {
       id: 'you',
@@ -134,7 +137,7 @@ const yourGroups = (data: GroupData): Group[] => {
         {
           id: 'general',
           label: t('settings.nav.general'),
-          hint: young ? t('limits.meHint') : t('settings.hints.general'),
+          hint: timed ? t('limits.meHint') : t('settings.hints.general'),
           icon: Settings2
         },
         {
@@ -248,9 +251,11 @@ export const useGroups = (onUnauthorized: () => void): Group[] => {
   // A young profile's settings are its own: the young profiles and the AI are its parents'.
   const young = profile ? isYoung(profile) : false
   const asked = useMyRequests(profile?.kind === 'teen')?.length ?? 0
+  const daily = useLimits()?.limits.rules.dailyMinutes ?? null
+  const timed = young && daily !== null
   const { plugins, web } = usePlugins()
 
-  const data = { t, preferences, notifications, sources, usage, household, profile, failing, asked, young }
+  const data = { t, preferences, notifications, sources, usage, household, profile, failing, asked, young, timed }
   const groups = [...readingGroups(data), ...yourGroups(data), ...deviceGroups(data)]
   // Plugins' own pages, where their manifests place them.
   return placePlugins(groups, menuPlugins(plugins, web), ({ id }) =>
