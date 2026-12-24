@@ -439,8 +439,14 @@ describe('« Validation en deux étapes »', () => {
       const url = `/server/accounts/${env.samAccount.id}`
       const closed = await env.call(url, env.admin, 'DELETE', { password: ADMIN_PASSWORD })
       assert.deepEqual([closed.status, await closed.json()], [403, { error: 'two_factor_setup' }])
+      // Reads too: the server's space is closed to its admin, not only its red buttons.
+      for (const read of ['/server/accounts', '/server/inbox', '/server/overview', '/server/general']) {
+        const answer = await env.call(read, env.admin)
+        assert.deepEqual([read, answer.status, await answer.json()], [read, 403, { error: 'two_factor_setup' }])
+      }
 
       const { secret } = await turnOn(env)
+      assert.equal((await env.call('/server/accounts', env.admin)).status, 200)
       env.clock.now += 30_000
       const proof = { password: ADMIN_PASSWORD, code: appCode(secret, env.clock.now) }
       const off = await env.call('/account/two-factor', env.admin, 'DELETE', proof)
