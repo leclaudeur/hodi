@@ -343,7 +343,7 @@
     "switch": "Changer de profil",
     "timeUpTomorrow": "Le temps de lecture du jour est fini. Tu pourras relire demain.",
     "meHint": "Nom, photo, langue, temps du jour",
-    "meIntro": "Le prénom, la photo, la langue et le temps de lecture du jour. Tu peux aussi revoir la visite guidée, ou remettre les réglages à zéro.",
+    "meIntro": "Le temps de lecture du jour, la visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
     "today": "Aujourd’hui",
     "readingTime": "Temps d’écran restant",
     "readingHint": "{{time}} / jour · réglé par les parents",
@@ -1626,7 +1626,7 @@
     "option24": "24 h",
     "option12": "12 h",
     "example24": "21:00",
-    "example12": "9:00 PM"
+    "example12": "09:00 PM"
   },
   "confirm": {
     "history": {

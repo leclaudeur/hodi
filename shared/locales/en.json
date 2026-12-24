@@ -343,7 +343,7 @@
     "switch": "Switch profile",
     "timeUpTomorrow": "Your reading time is over for today. You can read again tomorrow.",
     "meHint": "Name, photo, language, today’s time",
-    "meIntro": "Your name, your photo, your language and today’s reading time. You can also replay the guided tour, or reset your settings.",
+    "meIntro": "Today’s reading time, the guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
     "today": "Today",
     "readingTime": "Screen time left",
     "readingHint": "{{time}} / day · set by your parents",
@@ -1626,7 +1626,7 @@
     "option24": "24 h",
     "option12": "12 h",
     "example24": "21:00",
-    "example12": "9:00 PM"
+    "example12": "09:00 PM"
   },
   "confirm": {
     "history": {
