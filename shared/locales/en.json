@@ -2248,7 +2248,7 @@
     },
     "notifications": {
       "title": "Alerts",
-      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>Notifications</i>.",
+      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>To do</i>.",
       "core": "Server",
       "thisDevice": "This device",
       "device": "Push on this device",

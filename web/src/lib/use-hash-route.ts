@@ -64,7 +64,8 @@ export const SERVER_SECTIONS = [
   'plugins'
 ] as const
 export type ServerSection = (typeof SERVER_SECTIONS)[number]
-const SERVER_ALIASES: Record<string, (typeof SERVER_SECTIONS)[number]> = { todo: 'inbox' }
+// Other names a section answers to: its menu item's (Alertes) among them.
+const SERVER_ALIASES: Record<string, (typeof SERVER_SECTIONS)[number]> = { todo: 'inbox', alerts: 'notifications' }
 const serverSectionOf = (slug: string) =>
   SERVER_SECTIONS.find(section => section === slug) ?? SERVER_ALIASES[slug] ?? null
 

@@ -2248,7 +2248,7 @@
     },
     "notifications": {
       "title": "Alertes",
-      "intro": "Comment le serveur te prévient de chaque chose : par e-mail, en push sur les appareils où tu es connecté, ou les deux. Tout reste aussi dans <i>Notifications</i>.",
+      "intro": "Comment le serveur te prévient de chaque chose : par e-mail, en push sur les appareils où tu es connecté, ou les deux. Tout reste aussi dans <i>À traiter</i>.",
       "core": "Serveur",
       "thisDevice": "Cet appareil",
       "device": "Push sur cet appareil",
