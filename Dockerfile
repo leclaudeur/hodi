@@ -3,7 +3,7 @@
 # ==========================================
 # The build machine's own processor: its output is the same JavaScript for every target, and npm under emulation can
 # hang for good.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ RUN npm run build
 # Production dependencies, installed on the build machine's processor for the target's: only sharp has a binary, and
 # npm picks its build from --os, --cpu and --libc.
 # ==========================================
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS deps
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS deps
 ARG TARGETARCH
 
 WORKDIR /app
@@ -35,7 +35,7 @@ RUN cpu=$([ "$TARGETARCH" = amd64 ] && echo x64 || echo "$TARGETARCH") \
 # ==========================================
 # Runtime stage: production dependencies and build output only.
 # ==========================================
-FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 ENV NODE_ENV=production
 
