@@ -16,12 +16,29 @@ export interface CatalogueEntry {
   mine: boolean
   // sources.yml's, not on the server yet: adding it fetches it for everyone.
   proposal: boolean
+  // Came into the catalogue lately (config.yml's sources.new_for, decided by the server).
+  isNew?: boolean
 }
 
+export const NEW_PART = 'new'
+export const MINE_PART = 'mine'
+export const REQUESTS_PART = 'requests'
+
+export const isNew = (entry: CatalogueEntry) => entry.isNew === true
+
+// What came in this week, from every topic, sorted as a topic's.
+export const newEntriesOf = (entries: CatalogueEntry[], query: Omit<EntriesQuery, 'topicId'> = { language: 'fr' }) =>
+  entriesOf(
+    entries.filter(entry => isNew(entry)),
+    { ...query, topicId: '' }
+  )
+
 // Alphabétique (A → Z or Z → A), or by readers (most or fewest first).
-export type CatalogueSort = 'az' | 'za' | 'popular' | 'unpopular'
+// Par thème (Nouveautés only): by the name of its first topic, then by its own.
+export type CatalogueSort = 'az' | 'za' | 'popular' | 'unpopular' | 'topic'
 
 export const CATALOGUE_SORTS: CatalogueSort[] = ['az', 'za', 'popular', 'unpopular']
+export const NEW_SORTS: CatalogueSort[] = ['az', 'za', 'topic', 'popular', 'unpopular']
 
 interface CatalogueInput {
   sources: SourceStatus[]
@@ -43,7 +60,8 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
     official: source.official === true,
     topicIds: topicIdsOf(source.id),
     mine: !hiddenSources.includes(source.id),
-    proposal: false
+    proposal: false,
+    ...(source.isNew ? { isNew: true } : {})
   }))
   const offered = proposals
     .filter(proposal => !sources.some(source => source.id === proposal.id))
@@ -65,15 +83,20 @@ interface EntriesQuery {
   language: string
   search?: string
   sort?: CatalogueSort
+  // A topic's name, for Par thème.
+  topicLabel?: (id: string) => string
 }
 
 // A topic's sources, by name or by readers (then by name), those in « Mes sources » kept in their place. The search
 // looks in the topic's, by name and description.
-export const entriesOf = (entries: CatalogueEntry[], { topicId, language, search = '', sort = 'az' }: EntriesQuery) => {
+export const entriesOf = (
+  entries: CatalogueEntry[],
+  { topicId, language, search = '', sort = 'az', topicLabel = id => id }: EntriesQuery
+) => {
   const wanted = foldText(search.trim())
   const shown = entries.filter(
     entry =>
-      entry.topicIds.includes(topicId) &&
+      (topicId === '' || entry.topicIds.includes(topicId)) &&
       (!wanted || foldText(`${entry.name} ${entry.description ?? ''}`).includes(wanted))
   )
   const byName = (a: CatalogueEntry, b: CatalogueEntry) => a.name.localeCompare(b.name, language)
@@ -82,7 +105,9 @@ export const entriesOf = (entries: CatalogueEntry[], { topicId, language, search
     az: byName,
     za: (a, b) => byName(b, a),
     popular: (a, b) => byReaders(b, a) || byName(a, b),
-    unpopular: (a, b) => byReaders(a, b) || byName(a, b)
+    unpopular: (a, b) => byReaders(a, b) || byName(a, b),
+    topic: (a, b) =>
+      topicLabel(a.topicIds[0] ?? '').localeCompare(topicLabel(b.topicIds[0] ?? ''), language) || byName(a, b)
   }
   return [...shown].sort(order[sort])
 }

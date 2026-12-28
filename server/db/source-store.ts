@@ -1,5 +1,6 @@
 import type { Catalog, Language, Source } from '../news/catalog.ts'
 import { type Database, transaction } from './database.ts'
+import { catalogueArrivals } from './catalogue-arrivals.ts'
 import { readerCounts } from './my-sources.ts'
 import { SELECT_FOLLOWED, type SourceRow, toSource, topicsOf } from './source-rows.ts'
 import { followFileReaderOff, ownOldBaseSources, ownOldChannels, tidyOldSourceNames } from './source-upkeep.ts'
@@ -17,6 +18,8 @@ export class SourceStore {
   readonly #db: Database
   // How many people have each source in « Mes sources ».
   readonly readers = () => readerCounts(this.#db)
+  // When each one came into the catalogue, for « Nouveau ».
+  readonly arrivals = () => catalogueArrivals(this.#db)
 
   constructor(db: Database) {
     this.#db = db

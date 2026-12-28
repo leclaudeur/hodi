@@ -497,7 +497,7 @@ test('opens a parent with their Code parental, and a private profile with its pa
 })
 
 test('adds a source from the link of its site', async () => {
-  await page.goto('/#/settings/sources')
+  await page.goto('/#/catalogue/mine')
   // The dashed card, first in Mes sources.
   await page
     .getByRole('listitem')
@@ -523,7 +523,7 @@ test('adds a source from the link of its site', async () => {
 })
 
 test('reports a source, which reaches the server’s admin without who reported it', async () => {
-  await page.goto('/#/settings/sources')
+  await page.goto('/#/catalogue/mine')
   await page.getByRole('button', { name: /^Signaler Gamma/ }).click()
   const dialog = page.getByRole('dialog', { name: /^Signaler Gamma/ })
   const send = dialog.getByRole('button', { name: 'Envoyer' })
@@ -820,20 +820,23 @@ test('shows a teen only the sources its parents gave it', async ({ browser }) =>
 
 test('a teen asks for two sources: a parent accepts one and refuses the other', async () => {
   for (const site of ['delta.example', 'epsilon.example']) {
-    await teen.goto('/#/settings/sources')
+    await teen.goto('/#/catalogue/mine')
     await teen.getByRole('button', { name: 'Demander', exact: true }).click()
     const dialog = teen.getByRole('dialog', { name: 'Demander une source' })
     await dialog.getByRole('textbox', { name: 'Lien du site ou de la chaîne' }).fill(site)
     await dialog.getByRole('button', { name: 'Demander' }).click()
     await expect(dialog).toHaveCount(0)
   }
-  await expect(teen.getByRole('heading', { name: 'Mes demandes 2' })).toBeVisible()
+  // Its two requests, waiting, in the catalogue's Mes demandes.
+  await teen.goto('/#/catalogue/requests')
+  await expect(teen.getByRole('main').getByText('En attente')).toHaveCount(2)
 
-  await page.goto('/#/settings')
+  // The notification on top of Réglages opens the request in the catalogue's Demandes.
   const pending = page.getByRole('region', { name: 'Demandes en attente' })
   const answer = async (name: string, choice: 'Accepter' | 'Refuser') => {
+    await page.goto('/#/settings')
     await pending.getByRole('link', { name: new RegExp(`Zoé demande une source ${name}`) }).click()
-    await expect(page).toHaveURL(/#\/settings\/requests\/\d+$/)
+    await expect(page).toHaveURL(/#\/catalogue\/requests\/\d+$/)
     const dialog = page.getByRole('dialog', { name: 'Demande de source' })
     await expect(dialog).toContainText(name)
     await dialog.getByRole('button', { name: choice }).click()
@@ -843,6 +846,8 @@ test('a teen asks for two sources: a parent accepts one and refuses the other', 
   await expect(page.getByText('Delta ajoutée pour Zoé')).toBeVisible()
   await answer('Epsilon', 'Refuser')
   await expect(page.getByText('Demande refusée')).toBeVisible()
+  await expect(page.getByText('Aucune demande')).toBeVisible()
+  await page.goto('/#/settings')
   await expect(pending).toHaveCount(0)
 
   // For Zoé only: Delta's articles arrive in its fil, never Epsilon's, and nothing new for Alex.
@@ -851,10 +856,12 @@ test('a teen asks for two sources: a parent accepts one and refuses the other', 
     expect(teen.getByRole('link', { name: 'Victoire des Diables rouges' }).first()).toBeVisible()
   )
   await expect(teen.getByText('Un nouveau jeu vidéo belge')).toHaveCount(0)
-  await teen.goto('/#/settings/sources')
-  // Nothing left waiting: no requests' grid.
-  await expect(teen.getByRole('heading', { name: /^Mes demandes/ })).toHaveCount(0)
+  await teen.goto('/#/catalogue/mine')
   await expect(teen.getByRole('heading', { name: 'Ajoutées par les parents 1' })).toBeVisible()
+  // Its parents' answers, in Mes demandes.
+  await teen.goto('/#/catalogue/requests')
+  await expect(teen.getByRole('main').getByText('Acceptée')).toBeVisible()
+  await expect(teen.getByRole('main').getByText('Refusée')).toBeVisible()
   await page.goto('/')
   await expect(page.getByText('Victoire des Diables rouges')).toHaveCount(0)
 })

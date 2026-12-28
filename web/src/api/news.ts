@@ -71,6 +71,9 @@ export interface SourceStatus {
   official?: true
   // How many people have it in « Mes sources », once they are at least 10.
   readers?: number
+  // When it came into the catalogue: validated by the server admin, or added if validation is off.
+  // Came into the catalogue lately: « Nouveau ».
+  isNew?: boolean
 }
 
 export interface TopicSummary {

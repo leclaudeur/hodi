@@ -435,9 +435,7 @@
     "placeholder": "Ex. numerama.com",
     "send": "Demander",
     "sent": "Demande envoyée",
-    "mine": "Mes demandes",
     "pending": "En attente",
-    "pendingLabel": "En attente des parents",
     "byParents": "Ajoutées par les parents",
     "count_one": "{{count}} demande",
     "count_other": "{{count}} demandes",
@@ -584,11 +582,6 @@
         "enjoy": "Bonne lecture.",
         "go": "C’est parti"
       }
-    },
-    "catalogue": {
-      "title": "Le catalogue",
-      "what": "Les sources du serveur, rangées par thème.",
-      "open": "Ouvre le catalogue."
     }
   },
   "offline": {
@@ -2682,14 +2675,15 @@
     "title": "Catalogue",
     "parts": "Sections",
     "intro": "Les sources de ce thème sur le serveur, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
-    "mine": "dans Mes sources",
+    "mine": {
+      "title": "Mes sources"
+    },
     "add": "Ajouter {{name}} à Mes sources",
     "remove": "Retirer {{name}} de Mes sources",
     "openSite": "Ouvrir le site",
     "added": "{{name}} ajoutée à Mes sources",
     "removed": "{{name}} retirée de Mes sources",
     "addFailed": "La source n’a pas pu être ajoutée. Réessaie dans un instant.",
-    "browse": "Parcourir le catalogue",
     "empty": {
       "title": "Aucune source",
       "text": "Rien ne correspond à cette recherche."
@@ -2701,7 +2695,42 @@
       "az": "De A à Z",
       "za": "De Z à A",
       "popular": "Plus populaires",
-      "unpopular": "Moins populaires"
+      "unpopular": "Moins populaires",
+      "topic": "Par thème"
+    },
+    "new": {
+      "badge": "Nouveau",
+      "title": "Nouveautés",
+      "topics": "Thèmes",
+      "intro": "Les sources arrivées sur le serveur ces {{count}} derniers jours, tous thèmes confondus, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
+      "search": "Chercher dans les nouveautés",
+      "empty": {
+        "title": "Rien de neuf",
+        "text": "Les sources arrivées ces derniers jours s’affichent ici."
+      }
+    },
+    "requests": {
+      "title": "Mes demandes",
+      "intro": "Les sources demandées aux parents, et leur réponse. Une source acceptée arrive dans <i>Mes sources</i>.",
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "empty": {
+        "title": "Aucune demande",
+        "text": "Une source demandée aux parents s’affiche ici."
+      }
+    },
+    "mineEmpty": {
+      "title": "Aucune source",
+      "text": "Ajoute-en une depuis un thème du catalogue ou par son lien."
+    },
+    "answers": {
+      "title": "Demandes",
+      "intro": "Les sources demandées par les ados. <i>Voir</i> ouvre une demande : son thème, puis <i>Accepter</i> ou <i>Refuser</i>.",
+      "asks": "Demandée par <b>{{name}}</b>",
+      "empty": {
+        "title": "Aucune demande",
+        "text": "Une source demandée par un ado s’affiche ici."
+      }
     }
   },
   "sourceCard": {

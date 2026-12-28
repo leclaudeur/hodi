@@ -21,7 +21,7 @@ export type Route =
   // section null: the list of sections (phone), the first one (computer). item: one thing of the section
   // (#/settings/plugin/<id>, a plugin's page). path: what follows it, a plugin's own screens under its page
   // (#/settings/plugin/<id>/<path>).
-  | { name: 'settings'; section: SettingsSection | null; item?: string; path?: string; request?: number }
+  | { name: 'settings'; section: SettingsSection | null; item?: string; path?: string }
   | { name: 'dailySummary' }
   | { name: 'story'; topicId: string }
   | { name: 'history' }
@@ -29,8 +29,9 @@ export type Route =
   // Mon compte, a page of its own with its sections (#/account/<part>). part null: its first one. item: one thing
   // of the part (#/account/children/<id>, a young one's card for its parents).
   | { name: 'account'; part: AccountPart | null; item?: string }
-  // The catalogue, a page of its own: a topic's id. part null: the first one.
-  | { name: 'catalogue'; part: string | null }
+  // The catalogue, a page of its own: a topic's id, or Mes sources, Nouveautés, the requests. part null: the first
+  // one. item: one request of the requests (#/catalogue/requests/<id>, a teen's request for its parents).
+  | { name: 'catalogue'; part: string | null; item?: string }
   // The server's admin space. section null: the list of its sections (phone), the first one (computer). item: one
   // thing of the section (#/server/plugins/<id>, a plugin's page). plugin: one of a plugin's own sections of the space,
   // and its screens under it.
@@ -177,8 +178,8 @@ const MOVED_TO_ACCOUNT = new Map<string, AccountPart>([
 ])
 
 const settingsRoute = (second: string, third: string, path: string): Route => {
-  // A teen's request, opened from its notification or the pile on top of Réglages.
-  if (second === 'requests' && /^\d+$/.test(third)) return { name: 'settings', section: null, request: Number(third) }
+  // A teen's request, from a notification sent before the requests moved to the catalogue.
+  if (second === 'requests' && /^\d+$/.test(third)) return { name: 'catalogue', part: 'requests', item: third }
   // Réglages › Plugins went: its list is Serveur › Plugins now, and a plugin's page for profiles is its own entry.
   if (second === 'plugins')
     return third ? { name: 'settings', section: 'plugin', item: third } : { name: 'settings', section: null }
@@ -209,6 +210,12 @@ const serverRoute = (parts: string[]): Route => {
   return { name: 'server', section: serverSectionOf(second), ...(third ? { item: third } : {}) }
 }
 
+const catalogueRoute = (part: string, item: string): Route => ({
+  name: 'catalogue',
+  part: part || null,
+  ...(item ? { item } : {})
+})
+
 export const parseRoute = (hash: string): Route => {
   const parts = englishHash(hash).replace(/^#\/?/, '').split('/').map(decodeURIComponent)
   const [first = '', second = '', third = ''] = parts
@@ -221,7 +228,7 @@ export const parseRoute = (hash: string): Route => {
   if (first === 'server') return serverRoute(parts)
   // The site's « Mon compte » link (get-hodi.com/account) too, whether the account reads in a household or not.
   if (first === 'account') return { name: 'account', part: accountPartOf(second), ...(third ? { item: third } : {}) }
-  if (first === 'catalogue') return { name: 'catalogue', part: second || null }
+  if (first === 'catalogue') return catalogueRoute(second, third)
   const simple = SIMPLE_ROUTES.get(first)
   if (simple) return simple()
   if (first === 'stories' && second) return { name: 'story', topicId: second }
@@ -238,7 +245,7 @@ export const SAVED_HREF = '#/saved'
 export const searchHref = (query = '') => `#/search/${encodeURIComponent(query)}`
 export const SETTINGS_HREF = '#/settings'
 export const settingsHref = (section: SettingsSection) => `#/settings/${SECTION_SLUGS[section]}`
-export const requestHref = (id: number) => `#/settings/requests/${id}`
+export const requestHref = (id: number) => `#/catalogue/requests/${id}`
 // A young one's card, for its parents: under Mon compte › Mes enfants.
 export const youngProfileHref = (id: number) => accountHref('children', String(id))
 // A plugin's own page, the entry its manifest places in Réglages, or one of its screens under it (path 'week/3').

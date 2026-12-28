@@ -240,6 +240,8 @@ sources:
   readers_shown_from: 10
   # A refused source suggested again is asked again only after this.
   review_ask_again_after: 30d
+  # A source is « Nouveau » in the catalogue, and on its Nouveautés page, this long after it comes in.
+  new_for: 7d
   # Reports one account sends in an hour, and how long an ignored source is not reported again.
   reports_per_hour: 10
   report_ignored_for: 30d
@@ -456,6 +458,8 @@ young:
   explain_per_day_default: 5
   # Requests (a source, more time) waiting at once.
   pending_requests: 3
+  # A teen's requests listed in the catalogue's Mes demandes, the waiting ones and the latest answered.
+  requests_listed: 30
   # Items in one list a parent sends.
   ids_max: 300
   # App: the warning shown before time runs out.

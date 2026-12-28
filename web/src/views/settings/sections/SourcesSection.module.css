@@ -64,12 +64,3 @@
   color: var(--text-3);
   font: 400 12px/1 var(--font-mono);
 }
-
-/* Under the grids, the page's whole width, as the add buttons of Profils and Plugins. */
-.addLine {
-  display: flex;
-}
-
-.addLine > * {
-  flex: 1 1 0;
-}

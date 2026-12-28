@@ -435,9 +435,7 @@
     "placeholder": "E.g. theverge.com",
     "send": "Ask",
     "sent": "Request sent",
-    "mine": "My requests",
     "pending": "Pending",
-    "pendingLabel": "Waiting for your parents",
     "byParents": "Added by your parents",
     "count_one": "{{count}} request",
     "count_other": "{{count}} requests",
@@ -584,11 +582,6 @@
         "enjoy": "Happy reading.",
         "go": "Let's go"
       }
-    },
-    "catalogue": {
-      "title": "The catalogue",
-      "what": "The server’s sources, by topic.",
-      "open": "Open the catalogue."
     }
   },
   "offline": {
@@ -2682,14 +2675,15 @@
     "title": "Catalogue",
     "parts": "Sections",
     "intro": "This topic’s sources on the server, all approved by the admin. <i>Add</i> puts one in <i>My sources</i>, where it stays ticked here; <i>Remove</i> takes it out.",
-    "mine": "in your sources",
+    "mine": {
+      "title": "My sources"
+    },
     "add": "Add {{name}} to your sources",
     "remove": "Take {{name}} out of your sources",
     "openSite": "Open the site",
     "added": "{{name}} added to your sources",
     "removed": "{{name}} taken out of your sources",
     "addFailed": "The source could not be added. Try again in a moment.",
-    "browse": "Browse the catalogue",
     "empty": {
       "title": "No source",
       "text": "Nothing matches your search."
@@ -2701,7 +2695,42 @@
       "az": "A to Z",
       "za": "Z to A",
       "popular": "Most popular",
-      "unpopular": "Least popular"
+      "unpopular": "Least popular",
+      "topic": "By topic"
+    },
+    "new": {
+      "badge": "New",
+      "title": "What’s new",
+      "topics": "Topics",
+      "intro": "Sources that joined the server in the last {{count}} days, from every topic, all approved by the admin. <i>Add</i> puts one in <i>My sources</i>, where it stays ticked here; <i>Remove</i> takes it out.",
+      "search": "Search what’s new",
+      "empty": {
+        "title": "Nothing new",
+        "text": "Sources added in the last few days show up here."
+      }
+    },
+    "requests": {
+      "title": "My requests",
+      "intro": "The sources asked of the parents, and their answer. An accepted source arrives in <i>My sources</i>.",
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "empty": {
+        "title": "No requests",
+        "text": "A source asked of the parents shows up here."
+      }
+    },
+    "mineEmpty": {
+      "title": "No sources",
+      "text": "Add one from a catalogue topic or by its link."
+    },
+    "answers": {
+      "title": "Requests",
+      "intro": "The sources teens ask for. <i>See</i> opens a request: its topic, then <i>Accept</i> or <i>Refuse</i>.",
+      "asks": "Asked by <b>{{name}}</b>",
+      "empty": {
+        "title": "No requests",
+        "text": "A source a teen asks for shows up here."
+      }
     }
   },
   "sourceCard": {

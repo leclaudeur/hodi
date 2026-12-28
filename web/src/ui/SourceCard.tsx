@@ -12,6 +12,8 @@ interface SourceCardProps {
   moreTopics: number
   // At the card's top corner: how many read it.
   corner?: ReactNode
+  // At the other top corner: « Nouveau », or when it came in.
+  flag?: ReactNode
   // On its logo: what is wrong with it (a feed that fails, a source little read).
   badge?: ReactNode
   // Already in Mes sources, in the catalogue: an accent border.
@@ -29,6 +31,7 @@ const SourceCard = ({
   topic,
   moreTopics,
   corner,
+  flag,
   badge,
   picked = false,
   start,
@@ -37,6 +40,7 @@ const SourceCard = ({
   const { t } = useTranslation()
   return (
     <li className={picked ? `${styles.card} ${styles.picked}` : styles.card}>
+      {flag && <span className={styles.flag}>{flag}</span>}
       {corner && <span className={styles.corner}>{corner}</span>}
       <span className={styles.logo}>
         <SourceAvatar sourceId={sourceId} sourceName={name} size={44} />

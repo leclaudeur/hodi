@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { usePendingRequests } from '../../lib/requests.ts'
 import { useSourceAnswers } from '../../lib/source-answers.ts'
 import { isYoung, useProfiles } from '../../lib/profiles.ts'
-import { type SettingsSection, settingsHref, useHashRoute } from '../../lib/use-hash-route.ts'
+import { type SettingsSection, settingsHref } from '../../lib/use-hash-route.ts'
 import PhoneHeader from '../../ui/PhoneHeader.tsx'
 import ScrollArea from '../../ui/ScrollArea.tsx'
 import SparkleIcon from '../../ui/SparkleIcon.tsx'
 import columnStyles from '../ListColumn.module.css'
-import RequestDialog from './RequestDialog.tsx'
+import { useFirstSection } from './first-section.ts'
 import RequestAnswers from './RequestAnswers.tsx'
 import RequestsPile from './RequestsPile.tsx'
 import styles from './SettingsNav.module.css'
@@ -101,11 +101,11 @@ const SettingsNav = ({ layout, active, activeItem, onLogout, onUnauthorized }: S
   // A young profile does not log the household's device out.
   const young = profile ? isYoung(profile) : false
   const isPhone = layout === 'phone'
-  const current = active === 'plugin' && activeItem ? `plugin:${activeItem}` : active
+  const first = useFirstSection()
+  const open = active ?? (isPhone ? null : first)
+  const current = open === 'plugin' && activeItem ? `plugin:${activeItem}` : open
   // A teen's requests wait on top for a parent, and one opens from its card or its notification.
   const requests = usePendingRequests(profile?.kind === 'adult')
-  const route = useHashRoute()
-  const opened = route.name === 'settings' && profile?.kind === 'adult' ? route.request : undefined
   // A teen's answered requests, until it leaves Réglages.
   const answers = useSourceAnswers(profile?.kind === 'teen')
   const top = (
@@ -122,7 +122,6 @@ const SettingsNav = ({ layout, active, activeItem, onLogout, onUnauthorized }: S
           <RequestAnswers answers={answers} />
         </section>
       )}
-      {opened !== undefined && <RequestDialog key={opened} requestId={opened} />}
     </>
   )
 

@@ -182,6 +182,7 @@ export const mountReading = (api: express.Router, wiring: Wiring) => {
     sourceViewRoutes({
       ...{ news, users, youth, icons, now },
       readers: sources && (() => sources.store.readers()),
+      arrivals: sources && (() => sources.store.arrivals()),
       unlisted: sources?.reviews && (() => sources.reviews?.unlisted() ?? new Set<string>()),
       official: sources && (() => new Set(allSources(sources.file).map(source => source.id)))
     })

@@ -129,7 +129,7 @@ const mountSourceRequests = (api: express.Router, { options, youthSources }: Wir
           void alerts?.notifyShare(parentId, {
             title: t('requests.push', { name, source: request.source.name }),
             body: request.source.url,
-            url: `#/settings/requests/${request.id}`,
+            url: `#/catalogue/requests/${request.id}`,
             tag: `request:${request.id}`,
             badge: null
           })

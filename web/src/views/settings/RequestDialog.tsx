@@ -4,7 +4,8 @@ import { type YouthTopic, answerSourceRequest, getYouthTopics } from '../../api.
 import { useProfiles } from '../../lib/profiles.ts'
 import { refreshPendingRequests, setPendingRequests, usePendingRequests } from '../../lib/requests.ts'
 import { showError, showSaved } from '../../lib/toast.ts'
-import { SETTINGS_HREF } from '../../lib/use-hash-route.ts'
+import { REQUESTS_PART } from '../../lib/catalogue.ts'
+import { catalogueHref } from '../../lib/use-hash-route.ts'
 import Button from '../../ui/Button.tsx'
 import Dialog from '../../ui/Dialog.tsx'
 import DialogActions from '../../ui/DialogActions.tsx'
@@ -17,7 +18,7 @@ import RichText from '../../ui/RichText.tsx'
 const DEFAULT_TOPIC = 'world'
 
 const close = () => {
-  window.location.hash = SETTINGS_HREF
+  window.location.hash = catalogueHref(REQUESTS_PART)
 }
 
 // The teen's themes the source may go under, and the one it goes under.

@@ -13,9 +13,11 @@ after a restart.
 The database holds the server's sources, and each person reads their own list of them, **My sources**, kept with their
 account (`my_sources`). **Base sources** are the only ones a new adult starts with, in the language chosen at
 setup. They can be taken out of one's list, never deleted. Every other source is a **suggestion**: a
-person adds it from the **Catalogue** (_Settings › Sources › Browse the catalogue_: each theme's sources as cards, by name
-or by readers), or adds any site, feed or YouTube channel with its link, which goes into
-their list only. A source someone added can be deleted by them or by the admin, for everyone. A source in the lists of
+person adds it from the **Catalogue** (_Settings › Sources_ opens it on _My sources_; then each theme's sources as cards,
+by name or by readers), or adds any site, feed or YouTube channel with its link, which goes into
+their list only. A source is **New** for 7 days after it comes into the catalogue (`sources.new_for` in `config.yml`):
+the day the admin accepts it, or the day it is added when validation is off. The catalogue's _What's new_ page lists
+those, from every theme. A source someone added can be deleted by them or by the admin, for everyone. A source in the lists of
 10 people or more shows how many. When a source is added, the server keeps what its site says it is (its
 `og:description`, else its meta description, else the feed's), which the Catalogue's search looks in.
 

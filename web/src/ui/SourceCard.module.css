@@ -34,7 +34,8 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  padding: 20px 16px 0;
+  /* Room above the logo for its corners: « Nouveau » and its readers. */
+  padding: 48px 16px 0;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--column);
@@ -75,8 +76,8 @@
 
 .corner {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 18px;
+  right: 14px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -245,4 +246,29 @@
   color: var(--text-3);
   font-size: 12px;
   line-height: 1.4;
+}
+
+/* « Nouveau », at the top left as the readers at the right. */
+.flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+}
+
+/* Who asks for a source, on a parent's Demandes. */
+.asker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* A request's answer, in the notices' colours. */
+.footerNote[data-status='accepted'] {
+  color: var(--approve-border);
+}
+.footerNote[data-status='refused'] {
+  color: var(--destructive-border);
 }
