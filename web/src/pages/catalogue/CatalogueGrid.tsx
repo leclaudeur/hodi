@@ -8,6 +8,7 @@ import Button from '../../ui/Button.tsx'
 import EmptyState from '../../ui/EmptyState.tsx'
 import Menu, { MenuItem } from '../../ui/Menu.tsx'
 import RoundButton from '../../ui/RoundButton.tsx'
+import NewFlag from '../../ui/NewFlag.tsx'
 import SourceCard from '../../ui/SourceCard.tsx'
 import SourceReaders from '../../ui/SourceReaders.tsx'
 import cardStyles from '../../ui/SourceCard.module.css'
@@ -57,17 +58,6 @@ export const SortMenu = ({
   )
 }
 
-// « Nouveau » in a topic's grid; not on Nouveautés, where every source is.
-const Flag = ({ entry, dated }: { entry: CatalogueEntry; dated: boolean }) => {
-  const { t } = useTranslation()
-  if (dated || !isNew(entry)) return null
-  return (
-    <span className={cardStyles.topic} data-new="">
-      {t('catalogue.new.badge')}
-    </span>
-  )
-}
-
 interface CardProps {
   dated: boolean
   entry: CatalogueEntry
@@ -93,7 +83,8 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }:
       topic={topic}
       moreTopics={moreTopics}
       corner={<SourceReaders readers={entry.readers} />}
-      flag={<Flag entry={entry} dated={dated} />}
+      // Not on Nouveautés, where every source is.
+      flag={<NewFlag shown={!dated && isNew(entry)} />}
       picked={entry.mine}
       start={
         entry.mine ? (
