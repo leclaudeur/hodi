@@ -1,4 +1,4 @@
-import { Inbox } from 'lucide-react'
+import { Check, Inbox, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SourceRequest } from '../../api.ts'
@@ -25,10 +25,24 @@ const AnswerButtons = ({
   const { t } = useTranslation()
   return (
     <>
-      <Button compact look="primary" busy={busy === 'accept'} disabled={busy !== null} onClick={() => onAnswer(true)}>
+      <Button
+        compact
+        look="primary"
+        icon={Check}
+        busy={busy === 'accept'}
+        disabled={busy !== null}
+        onClick={() => onAnswer(true)}
+      >
         {t('requests.accept')}
       </Button>
-      <Button compact look="danger" busy={busy === 'refuse'} disabled={busy !== null} onClick={() => onAnswer(false)}>
+      <Button
+        compact
+        look="danger"
+        icon={X}
+        busy={busy === 'refuse'}
+        disabled={busy !== null}
+        onClick={() => onAnswer(false)}
+      >
         {t('requests.refuse')}
       </Button>
     </>
