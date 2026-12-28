@@ -13,7 +13,8 @@ import { rich } from '../../ui/rich.tsx'
 import AnswerTopic from './AnswerTopic.tsx'
 import OpenSite from './OpenSite.tsx'
 
-// Accepter and Refuser, labelled, on the left as Ajouter and Retirer on the other cards.
+// Accepter and Refuser, labelled, on the left as Ajouter and Retirer on the other cards. Refuser is red as Retirer and,
+// as it, needs no password: the teen can ask again.
 const AnswerButtons = ({
   busy,
   onAnswer
@@ -27,7 +28,7 @@ const AnswerButtons = ({
       <Button compact look="primary" busy={busy === 'accept'} disabled={busy !== null} onClick={() => onAnswer(true)}>
         {t('requests.accept')}
       </Button>
-      <Button compact busy={busy === 'refuse'} disabled={busy !== null} onClick={() => onAnswer(false)}>
+      <Button compact look="danger" busy={busy === 'refuse'} disabled={busy !== null} onClick={() => onAnswer(false)}>
         {t('requests.refuse')}
       </Button>
     </>
