@@ -45,7 +45,3 @@ export const useRequestAnswer = (request: SourceRequest, name: string) => {
 
   return { topics: channel ? null : topics, topic, setTopic, busy, answer }
 }
-
-// The site of a source asked for, shown under its name.
-export const hostOf = (source: { domains: string[]; url: string }) =>
-  source.domains[0] ?? (URL.canParse(source.url) ? new URL(source.url).hostname : '')
