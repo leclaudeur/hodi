@@ -829,7 +829,7 @@ test('a teen asks for two sources: a parent accepts one and refuses the other', 
   }
   // Its two requests, waiting, in the catalogue's Mes demandes.
   await teen.goto('/#/catalogue/requests')
-  await expect(teen.getByRole('main').getByText('En attente')).toHaveCount(2)
+  await expect(teen.getByRole('main').getByText('En attente', { exact: true })).toHaveCount(2)
 
   // The notification on top of Réglages opens the request in the catalogue's Demandes.
   const pending = page.getByRole('region', { name: 'Demandes en attente' })
@@ -860,8 +860,8 @@ test('a teen asks for two sources: a parent accepts one and refuses the other', 
   await expect(teen.getByRole('heading', { name: 'Ajoutées par les parents 1' })).toBeVisible()
   // Its parents' answers, in Mes demandes.
   await teen.goto('/#/catalogue/requests')
-  await expect(teen.getByRole('main').getByText('Acceptée')).toBeVisible()
-  await expect(teen.getByRole('main').getByText('Refusée')).toBeVisible()
+  await expect(teen.getByRole('main').getByText('Acceptée', { exact: true })).toBeVisible()
+  await expect(teen.getByRole('main').getByText('Refusée', { exact: true })).toBeVisible()
   await page.goto('/')
   await expect(page.getByText('Victoire des Diables rouges')).toHaveCount(0)
 })
