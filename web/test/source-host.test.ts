@@ -15,4 +15,9 @@ describe('siteOf', () => {
   it('opens nothing for an address it cannot read', () => {
     expect(siteOf({ domains: [], url: 'not a url' })).toBe('')
   })
+
+  it('opens nothing but a web address', () => {
+    expect(siteOf({ domains: [], url: 'javascript:alert(1)' })).toBe('')
+    expect(siteOf({ domains: [], url: 'data:text/html,hi' })).toBe('')
+  })
 })
