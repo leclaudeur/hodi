@@ -457,18 +457,15 @@
     "waiting_one": "{{count}} en attente",
     "waiting_other": "{{count}} en attente",
     "asks": "{{name}} demande {{source}}",
-    "dialogTitle": "Demande de source",
     "topic": "Thème",
     "accept": "Accepter",
     "refuse": "Refuser",
     "accepted": "{{source}} ajoutée pour {{name}}",
     "refused": "Demande refusée",
     "answerFailed": "La réponse n’a pas pu être envoyée. Réessaie dans un instant.",
-    "gone": "Cette demande a déjà reçu une réponse.",
     "fiche": "Demandes",
     "ficheNone": "Aucune en attente",
     "see": "Voir",
-    "changeTopic": "Changer",
     "asksRow": "<b>{{name}}</b> demande une source",
     "answerAccepted": "<b>Les parents</b> ont accepté",
     "answerRefused": "<b>Les parents</b> ont refusé",
@@ -1750,8 +1747,6 @@
     "sources": "Le catalogue jeunesse, rangé par thème. Les sources de base sont allumées au départ : garde celles qui lui conviennent. <b>Seules les sources allumées</b> arrivent dans son fil.",
     "shareTo": "Choisis une ou plusieurs personnes. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un.",
     "ask": "Colle le lien d’un site ou d’une chaîne YouTube. <b>Les parents</b> reçoivent la demande : s’ils l’acceptent, elle arrive dans le fil ou dans <i>Vidéos</i>.",
-    "request": "<b>{{name}}</b> aimerait ajouter cette source à son fil. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, rangée dans le thème ci-dessous.",
-    "requestChannel": "<b>{{name}}</b> aimerait suivre cette chaîne. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, dans ses <i>Vidéos</i>.",
     "passwordOpen": "<b>{{name}}</b> a son propre compte. Tape son mot de passe pour ouvrir son profil sur cet appareil.",
     "shareToHandle": "Choisis une ou plusieurs personnes, ou ajoute quelqu’un par son <b>@identifiant</b>. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un."
   },
@@ -2725,12 +2720,13 @@
     },
     "answers": {
       "title": "Demandes",
-      "intro": "Les sources demandées par les ados. <i>Voir</i> ouvre une demande : son thème, puis <i>Accepter</i> ou <i>Refuser</i>.",
+      "intro": "Les sources demandées par les ados. Une source acceptée n’apparaît que pour l’ado qui l’a demandée, dans le thème choisi sur sa carte.",
       "asks": "Demandée par <b>{{name}}</b>",
       "empty": {
         "title": "Aucune demande",
         "text": "Une source demandée par un ado s’affiche ici."
-      }
+      },
+      "topic": "Thème : {{topic}}. Changer"
     }
   },
   "sourceCard": {

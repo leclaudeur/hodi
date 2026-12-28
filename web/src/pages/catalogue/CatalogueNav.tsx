@@ -9,6 +9,7 @@ import Button from '../../ui/Button.tsx'
 import Menu, { MenuItem } from '../../ui/Menu.tsx'
 import TopicIcon from '../../ui/TopicIcon.tsx'
 import styles from '../AccountPage.module.css'
+import Count from '../../ui/Count.tsx'
 
 // The parts above the topics: Mes sources, then a parent's Demandes and Nouveautés, or a teen's Mes demandes.
 export interface Special {
@@ -54,7 +55,7 @@ export const Side = ({ parts, specials, current }: NavProps) => {
             <Icon size={14} />
           </span>
           {label}
-          {count > 0 && <span className={styles.count}>{count}</span>}
+          {count > 0 && <Count>{count}</Count>}
         </a>
       ))}
       {parts.length > 0 && <span className={`${styles.group} ${styles.groupNext}`}>{t('catalogue.new.topics')}</span>}

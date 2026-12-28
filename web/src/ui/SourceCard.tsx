@@ -6,10 +6,14 @@ import styles from './SourceCard.module.css'
 interface SourceCardProps {
   sourceId: string
   name: string
+  // Its site, under its name (a request, before the source is in the catalogue).
+  host?: string
   // The theme shown: the one browsed or filtered on first, else its first; null for a channel without one.
   topic: { id: string; label: string } | null
   // Its other themes, as « +2 ».
   moreTopics: number
+  // In place of the theme: a choice of it (a request's).
+  topicSlot?: ReactNode
   // At the card's top corner: how many read it.
   corner?: ReactNode
   // At the other top corner: « Nouveau », or when it came in.
@@ -28,8 +32,10 @@ interface SourceCardProps {
 const SourceCard = ({
   sourceId,
   name,
+  host,
   topic,
   moreTopics,
+  topicSlot,
   corner,
   flag,
   badge,
@@ -49,7 +55,9 @@ const SourceCard = ({
       <h3 className={styles.name} title={name}>
         {name}
       </h3>
-      {topic && (
+      {host && <span className={styles.host}>{host}</span>}
+      {topicSlot}
+      {!topicSlot && topic && (
         <span className={styles.topics}>
           <span className={styles.topic} data-topic={topic.id}>
             {topic.label}

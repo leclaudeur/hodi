@@ -2,6 +2,7 @@ import { Check, Clock, Inbox, Send, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type SourceRequest, getLatestSourceRequests } from '../../api.ts'
+import { hostOf } from '../../lib/answer-request.ts'
 import { useMyRequests } from '../../lib/my-requests.ts'
 import AddSourceCard from '../../ui/AddSourceCard.tsx'
 import Button from '../../ui/Button.tsx'
@@ -24,11 +25,13 @@ const RequestCard = ({ request }: { request: SourceRequest }) => {
     <SourceCard
       sourceId=""
       name={request.source.name}
+      host={hostOf(request.source)}
       topic={null}
       moreTopics={0}
       start={
         <span className={cardStyles.footerNote} data-status={request.status}>
-          <Icon size={13} aria-hidden="true" /> {t(key)}
+          <Icon size={14} aria-hidden="true" />
+          <span>{t(key)}</span>
         </span>
       }
     />

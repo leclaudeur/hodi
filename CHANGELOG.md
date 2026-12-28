@@ -16,12 +16,14 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **New sources in the catalogue**: a source is marked New for its first 7 days, and the catalogue's What's new page
   lists them from every topic, with a By topic sort.
 - **Requests in the catalogue**: a teen follows its requests and their answers in My requests, a parent answers them
-  in Requests, which the notification on top of Settings opens.
+  in Requests, which the notification on top of Settings opens: right on each card, with its site and its topic.
 
 ### Changed
 
 - **My sources moved to the catalogue**, as its first page, with the catalogue's sorts: Settings › Sources opens it
   there (a child's sources stay in Settings).
+- **One count style in every menu**: the sidebars of the app, Server, My account and the catalogue, and the drop-down
+  menus on a phone or a tablet.
 - **The two-step code's screen says where to look**: the authenticator app on the phone, and the code it shows for
   Hodi.
 - **The sidebar's items have as much room left of their icon as above and below it.**

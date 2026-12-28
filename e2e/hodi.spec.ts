@@ -831,16 +831,17 @@ test('a teen asks for two sources: a parent accepts one and refuses the other', 
   await teen.goto('/#/catalogue/requests')
   await expect(teen.getByRole('main').getByText('En attente', { exact: true })).toHaveCount(2)
 
-  // The notification on top of Réglages opens the request in the catalogue's Demandes.
+  // The notification on top of Réglages opens the catalogue's Demandes, where each request is answered on its card.
   const pending = page.getByRole('region', { name: 'Demandes en attente' })
   const answer = async (name: string, choice: 'Accepter' | 'Refuser') => {
     await page.goto('/#/settings')
     await pending.getByRole('link', { name: new RegExp(`Zoé demande une source ${name}`) }).click()
     await expect(page).toHaveURL(/#\/catalogue\/requests\/\d+$/)
-    const dialog = page.getByRole('dialog', { name: 'Demande de source' })
-    await expect(dialog).toContainText(name)
-    await dialog.getByRole('button', { name: choice }).click()
-    await expect(dialog).toHaveCount(0)
+    // Answered on its card, with no dialog: the card goes once answered.
+    const card = page.getByRole('main').getByRole('listitem').filter({ hasText: name })
+    await expect(card).toContainText('Demandée par Zoé')
+    await card.getByRole('button', { name: choice, exact: true }).click()
+    await expect(card).toHaveCount(0)
   }
   await answer('Delta', 'Accepter')
   await expect(page.getByText('Delta ajoutée pour Zoé')).toBeVisible()

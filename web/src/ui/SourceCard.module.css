@@ -103,6 +103,17 @@
   white-space: nowrap;
 }
 
+/* Its site, as a caption: mono and grey, cut short when too long. */
+.host {
+  width: 100%;
+  margin-top: -6px;
+  overflow: hidden;
+  color: var(--text-3);
+  font: 400 12px/1.4 var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .topics {
   display: inline-flex;
   align-items: center;
