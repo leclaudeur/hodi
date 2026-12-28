@@ -210,9 +210,10 @@ const SourcesSection = ({ bare = false, topics, layout, onUnauthorized }: Source
         />
         {list.counts && (
           <div className={sourceStyles.filters}>
-            <StatusSelect value={list.chosen} counts={list.counts} onChange={page.setFilter} />
             <SortMenu value={page.sort} onChange={page.setSort} sorts={NEW_SORTS} />
-            {list.filterTopics.length > 1 && (
+            <StatusSelect value={list.chosen} counts={list.counts} onChange={page.setFilter} />
+            {/* In the catalogue, its sidebar's topics do this. */}
+            {!bare && list.filterTopics.length > 1 && (
               <TopicFilter topics={list.filterTopics} selected={list.chosenTopics} onChange={page.setTopicFilter} />
             )}
           </div>
