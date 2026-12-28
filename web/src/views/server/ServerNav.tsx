@@ -49,7 +49,9 @@ interface Entry {
 
 // A plugin's hook may give anything: only a whole number above 0 shows.
 const Count = ({ count }: { count: unknown }) =>
-  typeof count === 'number' && Number.isFinite(count) && count >= 1 ? <CountBadge>{Math.floor(count)}</CountBadge> : null
+  typeof count === 'number' && Number.isFinite(count) && count >= 1 ? (
+    <CountBadge>{Math.floor(count)}</CountBadge>
+  ) : null
 
 // A plugin section's count, from the hook the plugin gave.
 const PluginCount = ({ useCount }: { useCount: () => number }) => <Count count={useCount()} />
