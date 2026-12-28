@@ -6,8 +6,6 @@ import styles from './SourceCard.module.css'
 interface SourceCardProps {
   sourceId: string
   name: string
-  // Its site, under its name (a request, before the source is in the catalogue).
-  host?: string
   // The theme shown: the one browsed or filtered on first, else its first; null for a channel without one.
   topic: { id: string; label: string } | null
   // Its other themes, as « +2 ».
@@ -32,7 +30,6 @@ interface SourceCardProps {
 const SourceCard = ({
   sourceId,
   name,
-  host,
   topic,
   moreTopics,
   topicSlot,
@@ -55,7 +52,6 @@ const SourceCard = ({
       <h3 className={styles.name} title={name}>
         {name}
       </h3>
-      {host && <span className={styles.host}>{host}</span>}
       {topicSlot}
       {!topicSlot && topic && (
         <span className={styles.topics}>

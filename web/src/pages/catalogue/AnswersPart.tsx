@@ -1,21 +1,19 @@
-import { Check, Inbox, X } from 'lucide-react'
+import { Inbox } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SourceRequest } from '../../api.ts'
 import { useRequestAnswer } from '../../lib/answer-request.ts'
-import { hostOf } from '../../lib/source-host.ts'
 import { useProfiles } from '../../lib/profiles.ts'
 import { usePendingRequests } from '../../lib/requests.ts'
 import Button from '../../ui/Button.tsx'
 import EmptyState from '../../ui/EmptyState.tsx'
-import ProfileAvatar from '../../ui/ProfileAvatar.tsx'
-import RoundButton from '../../ui/RoundButton.tsx'
 import SourceCard from '../../ui/SourceCard.tsx'
 import cardStyles from '../../ui/SourceCard.module.css'
 import { rich } from '../../ui/rich.tsx'
 import AnswerTopic from './AnswerTopic.tsx'
+import OpenSite from './OpenSite.tsx'
 
-// Refuser and Accepter, labelled, or as rounds when the card is too narrow for them beside who asks.
+// Accepter and Refuser, labelled, on the left as Ajouter and Retirer on the other cards.
 const AnswerButtons = ({
   busy,
   onAnswer
@@ -24,53 +22,20 @@ const AnswerButtons = ({
   onAnswer: (accept: boolean) => void
 }) => {
   const { t } = useTranslation()
-  const disabled = busy !== null
   return (
     <>
-      <Button
-        compact
-        className={cardStyles.wideOnly}
-        busy={busy === 'refuse'}
-        disabled={disabled}
-        onClick={() => onAnswer(false)}
-      >
-        {t('requests.refuse')}
-      </Button>
-      <RoundButton
-        size={34}
-        icon={X}
-        className={cardStyles.narrowOnly}
-        label={t('requests.refuse')}
-        busy={busy === 'refuse'}
-        disabled={disabled}
-        onClick={() => onAnswer(false)}
-      />
-      <Button
-        compact
-        look="primary"
-        className={cardStyles.wideOnly}
-        busy={busy === 'accept'}
-        disabled={disabled}
-        onClick={() => onAnswer(true)}
-      >
+      <Button compact look="primary" busy={busy === 'accept'} disabled={busy !== null} onClick={() => onAnswer(true)}>
         {t('requests.accept')}
       </Button>
-      <RoundButton
-        size={34}
-        variant="primary"
-        icon={Check}
-        className={cardStyles.narrowOnly}
-        label={t('requests.accept')}
-        busy={busy === 'accept'}
-        disabled={disabled}
-        onClick={() => onAnswer(true)}
-      />
+      <Button compact busy={busy === 'refuse'} disabled={busy !== null} onClick={() => onAnswer(false)}>
+        {t('requests.refuse')}
+      </Button>
     </>
   )
 }
 
-// One teen's request, answered on its card: the source and its site, the theme it goes under, who asks for it, then
-// Refuser or Accepter. opened: the one its notification points to, outlined and scrolled to.
+// One teen's request, answered on its card: who asks in its corner, the theme it goes under, then Accepter or
+// Refuser. opened: the one its notification points to, outlined and scrolled to.
 const AnswerCard = ({ request, opened }: { request: SourceRequest; opened: boolean }) => {
   const { t } = useTranslation()
   const household = useProfiles({ onError: () => {} })
@@ -84,18 +49,17 @@ const AnswerCard = ({ request, opened }: { request: SourceRequest; opened: boole
     <SourceCard
       sourceId=""
       name={request.source.name}
-      host={hostOf(request.source)}
       topic={null}
       moreTopics={0}
       picked={opened}
-      topicSlot={topics && topics.length > 0 && <AnswerTopic topics={topics} topic={topic} onTopic={setTopic} />}
-      start={
+      flag={
         <span ref={anchor} className={cardStyles.asker}>
-          {profile && <ProfileAvatar profile={profile} size={20} />}
-          <span>{profile && rich(t('catalogue.answers.asks', { name: profile.name }))}</span>
+          {profile && rich(t('catalogue.answers.asks', { name: profile.name }))}
         </span>
       }
-      end={<AnswerButtons busy={busy} onAnswer={accept => void answer(accept)} />}
+      topicSlot={topics && topics.length > 0 && <AnswerTopic topics={topics} topic={topic} onTopic={setTopic} />}
+      start={<AnswerButtons busy={busy} onAnswer={accept => void answer(accept)} />}
+      end={<OpenSite request={request} />}
     />
   )
 }

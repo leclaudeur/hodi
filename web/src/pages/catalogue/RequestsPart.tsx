@@ -2,7 +2,7 @@ import { Check, Clock, Inbox, Send, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type SourceRequest, getLatestSourceRequests } from '../../api.ts'
-import { hostOf } from '../../lib/source-host.ts'
+import OpenSite from './OpenSite.tsx'
 import { useMyRequests } from '../../lib/my-requests.ts'
 import AddSourceCard from '../../ui/AddSourceCard.tsx'
 import Button from '../../ui/Button.tsx'
@@ -25,7 +25,6 @@ const RequestCard = ({ request }: { request: SourceRequest }) => {
     <SourceCard
       sourceId=""
       name={request.source.name}
-      host={hostOf(request.source)}
       topic={null}
       moreTopics={0}
       start={
@@ -34,6 +33,7 @@ const RequestCard = ({ request }: { request: SourceRequest }) => {
           <span>{t(key)}</span>
         </span>
       }
+      end={<OpenSite request={request} />}
     />
   )
 }

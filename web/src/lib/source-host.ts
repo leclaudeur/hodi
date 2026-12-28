@@ -1,3 +1,5 @@
-// The site of a source asked for, shown under its name: its first domain, else its feed's host, else nothing.
-export const hostOf = (source: { domains: string[]; url: string }) =>
-  source.domains[0] ?? (URL.canParse(source.url) ? new URL(source.url).hostname : '')
+// The site of a source asked for, opened from its card: its first domain, else its feed's own site, else nothing.
+export const siteOf = (source: { domains: string[]; url: string }) => {
+  if (source.domains[0]) return `https://${source.domains[0]}/`
+  return URL.canParse(source.url) ? `${new URL(source.url).origin}/` : ''
+}

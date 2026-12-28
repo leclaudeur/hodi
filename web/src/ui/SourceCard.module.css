@@ -103,17 +103,6 @@
   white-space: nowrap;
 }
 
-/* Its site, as a caption: mono and grey, cut short when too long. */
-.host {
-  width: 100%;
-  margin-top: -6px;
-  overflow: hidden;
-  color: var(--text-3);
-  font: 400 12px/1.4 var(--font-mono);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .topics {
   display: inline-flex;
   align-items: center;
@@ -269,11 +258,10 @@
 
 /* Who asks for a source, on a parent's Demandes. */
 .asker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-2);
-  font-size: 12px;
+  /* In the mono of the readers' count, the other corner, and on its line. */
+  padding-top: 6px;
+  color: var(--text-3);
+  font: 400 12px/1 var(--font-mono);
 }
 
 /* A request's answer, in the notices' colours. */
