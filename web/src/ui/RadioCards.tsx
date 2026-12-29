@@ -41,7 +41,7 @@ const RadioCards = ({ label, cards, value, onChange }: RadioCardsProps) => (
         </span>
         <span className={styles.text}>
           <span className={styles.label}>
-            {card.label}
+            <span className={styles.name}>{card.label}</span>
             {card.soon !== undefined && <span className={styles.soon}>{card.soon}</span>}
           </span>
           <span className={styles.hint}>{card.hint}</span>

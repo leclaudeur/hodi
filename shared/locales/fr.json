@@ -154,7 +154,7 @@
     },
     "kindHints": {
       "adult": "Toute l’app. Gère aussi les profils des jeunes.",
-      "teen": "La même app, sources et temps réglés par ses parents.",
+      "teen": "Sources et temps réglés par ses parents.",
       "child": "App simple, sources de ses parents."
     },
     "avatar": "Avatar",
