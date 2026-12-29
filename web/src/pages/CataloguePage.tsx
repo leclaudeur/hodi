@@ -88,7 +88,9 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
           aria-label={placeholder}
         />
         <div className={gridStyles.filters}>
-          {languages.length > 1 && <LanguageMenu languages={languages} value={lang} onChange={setLang} />}
+          {languages.length > 1 && (
+            <LanguageMenu languages={languages} value={lang} onChange={setLang} className={gridStyles.language} />
+          )}
           {isNew ? (
             <SortMenu value={sort} onChange={setSort} sorts={NEW_SORTS} />
           ) : (

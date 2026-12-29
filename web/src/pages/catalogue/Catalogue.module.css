@@ -39,9 +39,15 @@ main.wide {
     max-width: none;
   }
 
-  /* Under the search, the selectors share the whole row, as Mes sources' do. */
+  /* Under the search, the selectors share the whole row, as Mes sources' do; the language takes a row of its own, as
+     there, as « Toutes les langues » and a sort do not fit one. */
   .filters {
     flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .filters > .language {
+    flex-basis: 100%;
   }
 
   .sort {
