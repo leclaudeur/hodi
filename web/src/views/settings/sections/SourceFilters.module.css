@@ -9,13 +9,13 @@
   min-width: 0;
 }
 
-/* The smaller digits stand on the label's baseline, as a footnote would. */
+/* The smaller digits sit 2px above the label's baseline, level with its lowercase letters. */
 .count {
   color: var(--text-3);
   font-weight: 400;
   font-family: var(--font-mono);
   font-size: 11px;
-  translate: 0 0.5px;
+  translate: 0 -1.5px;
 }
 
 .chevron {
