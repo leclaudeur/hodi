@@ -1137,7 +1137,8 @@
       "shortcuts": "Raccourcis clavier",
       "server": "Serveur",
       "about": "À propos",
-      "general": "Général"
+      "general": "Général",
+      "report": "Signaler un problème"
     },
     "hints": {
       "history": "Lus et vus, 7 jours",
@@ -1160,7 +1161,8 @@
       "about": "Version, code source, crédits",
       "plugins": "Ajouter des fonctions",
       "general": "Visite guidée, remise à zéro",
-      "display": "Thème, taille du texte"
+      "display": "Thème, taille du texte",
+      "report": "Un bug, quelque chose qui ne marche pas"
     },
     "titles": {
       "reading": "Lecture",
@@ -1178,7 +1180,8 @@
       "about": "À propos",
       "plugins": "Plugins",
       "plugin": "Plugin",
-      "general": "Général"
+      "general": "Général",
+      "report": "Signaler un problème"
     },
     "themes": {
       "intro": "Les rubriques du fil, dans l’ordre du menu. Glisse-les pour changer cet ordre. Un thème masqué quitte le fil et le menu, mais reste visible pour les autres profils. Un thème sans aucune source n’apparaît pas.",
@@ -1459,6 +1462,35 @@
           "role": "Les polices, sous licence SIL OFL"
         }
       }
+    },
+    "report": {
+      "intro": "Quelque chose ne marche pas comme prévu ? Décris-le ici : le message part chez <b>{{admin}}</b>, qui gère ce serveur, avec les infos techniques si tu les joins.",
+      "introAdmin": "Tu gères ce serveur : le message part directement vers l’équipe de Hodi, en ticket sur GitHub ou par e-mail, avec les infos techniques si tu les joins.",
+      "message": "Ce qui se passe",
+      "placeholder": "Ce que tu faisais, ce qui s’est passé, ce que tu attendais…",
+      "detailsLabel": "Infos techniques",
+      "join": "Joindre les infos techniques",
+      "joinHint": "Rien d’autre ne part : ni article, ni mot de passe",
+      "details": {
+        "version": "Version de Hodi",
+        "browser": "Navigateur",
+        "screen": "Écran et langue",
+        "errors": "Dernières erreurs",
+        "noErrors": "Aucune"
+      },
+      "send": "Signaler",
+      "sent": "Message envoyé à {{admin}}",
+      "failed": "Le message n’est pas parti. Réessaie dans un instant.",
+      "publicNote": "Un ticket sur GitHub est public : n’y mets ni nom, ni e-mail, ni adresse de serveur. Pour un message privé, écris un e-mail.",
+      "mail": "Écrire un e-mail",
+      "github": "Ouvrir sur GitHub",
+      "mine": "Mes signalements",
+      "states": {
+        "sent": "Envoyé",
+        "read": "Lu",
+        "handled": "Traité"
+      },
+      "tooMany": "Tu as déjà envoyé plusieurs signalements aujourd’hui. Réessaie demain."
     }
   },
   "addSource": {
@@ -2274,6 +2306,10 @@
       "shareReport": {
         "label": "Partages signalés",
         "hint": "Quand un compte signale un partage reçu"
+      },
+      "bugReport": {
+        "label": "Problèmes signalés",
+        "hint": "Quand un compte signale un problème"
       }
     },
     "inbox": {
@@ -2292,7 +2328,8 @@
         "code": "Mots de passe",
         "plugin": "Plugins",
         "handled": "Traité",
-        "report": "Signalements"
+        "report": "Signalements",
+        "bug": "Problèmes"
       },
       "failed": "Impossible de charger À traiter",
       "back": "Retour à À traiter",
@@ -2347,6 +2384,20 @@
         "ignore": "Ignorer",
         "ignored": "Signalement ignoré",
         "failed": "Ce choix n’a pas pu être enregistré"
+      },
+      "bug": {
+        "message": "Le message",
+        "details": "Infos jointes",
+        "forward": "Le transmettre à l’équipe de Hodi",
+        "github": "En ticket sur GitHub",
+        "githubHint": "Public et prérempli, sans nom ni e-mail",
+        "githubButton": "Ouvrir",
+        "mail": "Par e-mail",
+        "mailHint": "À {{email}}, prérempli",
+        "mailButton": "Écrire",
+        "done": "Marquer comme traité",
+        "handled": "Signalement traité",
+        "failed": "Ça n’a pas marché. Réessaie dans un instant."
       }
     },
     "blocks": {
@@ -2454,6 +2505,11 @@
       "eyebrow": "Serveur",
       "title": "Partage signalé",
       "text": "Quelqu’un a signalé un partage reçu. Ignore-le ou agis sur le compte qui l’a envoyé."
+    },
+    "bugReport": {
+      "eyebrow": "Serveur",
+      "title": "Problème signalé",
+      "text": "Quelqu’un a signalé un problème dans Hodi. Lis son message et transmets-le à l’équipe de Hodi si besoin."
     }
   },
   "forgot": {
@@ -2686,6 +2742,11 @@
       "text": "Rien ne correspond à cette recherche."
     },
     "searchIn": "Chercher une source dans {{topic}}",
+    "language": {
+      "all": "Toutes les langues",
+      "label": "Langue : {{language}}",
+      "title": "Choisir une langue"
+    },
     "sort": {
       "title": "Trier les sources",
       "label": "Trier : {{sort}}",

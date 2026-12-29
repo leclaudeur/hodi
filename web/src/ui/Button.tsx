@@ -1,5 +1,5 @@
 import { LoaderCircle } from 'lucide-react'
-import type { ButtonHTMLAttributes, ComponentType, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ComponentType, ReactNode, Ref } from 'react'
 import styles from './Button.module.css'
 
 // neutral: most actions. primary: the one action a screen leads to. danger: what deletes or resets.
@@ -17,6 +17,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   wide?: boolean
   // 34px: a row's or a header's smaller button, as tall as the 34px rounds.
   compact?: boolean
+  // A menu's button, focused again when its menu closes.
+  ref?: Ref<HTMLButtonElement>
   // A link styled as a button.
   href?: string
   // The link opens the site in a new tab.

@@ -108,6 +108,7 @@ const serve = ({ config, outside, stores, news, plugins, restart, ...running }: 
     },
     install: stores.install,
     shareReports: stores.shareReports,
+    bugReports: stores.bugReports,
     setupCode: drawSetupCode(stores),
     onHouseholdChange: running.applyHousehold,
     sources: {

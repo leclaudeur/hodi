@@ -15,14 +15,17 @@
   min-width: 0;
 }
 
-/* The state's select, then the topics' field. */
+/* The language, the sort, the state and the topics, at the bar's end; when they do not fit beside the search, they
+   go under it, still on the right, rather than over it. */
 .filters {
   display: flex;
-  flex: 1 1 320px;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: flex-end;
   gap: 10px;
   min-width: 0;
+  margin-left: auto;
 }
 
 @media (max-width: 600px) {
@@ -31,6 +34,11 @@
   }
 
   /* Under the search, the selectors share the whole row. */
+  .filters {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+  }
+
   .filters > * {
     flex: 1 1 0;
     min-width: 0;
@@ -39,6 +47,20 @@
   .filters > * > button {
     justify-content: center;
     width: 100%;
+  }
+
+  /* Three selectors do not fit one row: the language takes its own, above the sort and the state. */
+  .filters:has(> .language) {
+    flex-wrap: wrap;
+  }
+
+  .filters > .language {
+    flex-basis: 100%;
+  }
+
+  /* A child's page also has the topics: they take the last row, so « Tous les thèmes » is not cut. */
+  .filters > .language ~ :nth-child(4) {
+    flex-basis: 100%;
   }
 }
 

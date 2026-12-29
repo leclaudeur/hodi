@@ -52,6 +52,21 @@ describe('source finder', () => {
     })
   })
 
+  it('keeps the language a feed says, whichever it is', async () => {
+    const german = blogFeed.replace('<channel>', '<channel><language>de-DE</language>')
+    assert.notEqual(german, blogFeed)
+    const { find } = finder({
+      'https://blog.example/':
+        '<html><head><link rel="alternate" type="application/rss+xml" href="/flux.xml"></head></html>',
+      'https://blog.example/flux.xml': german,
+      ...articles
+    })
+
+    const result = await find('blog.example')
+
+    assert.equal(result.status === 'ok' && result.source.lang, 'de')
+  })
+
   it('keeps a source whose articles do not open as summaries with a link', async () => {
     const { find } = finder({ 'https://blog.example/feed': blogFeed })
 

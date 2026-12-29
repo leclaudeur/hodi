@@ -59,3 +59,16 @@
 .handled:hover {
   background: none;
 }
+
+/* Someone's own words, as they wrote them, line breaks kept. */
+.quote {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--column);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

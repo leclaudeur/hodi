@@ -1,12 +1,15 @@
 import { Play } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { languageName } from '../lib/languages.ts'
 import SourceAvatar from './SourceAvatar.tsx'
 import styles from './SourceCard.module.css'
 
 interface SourceCardProps {
   sourceId: string
   name: string
+  // The language it writes in, as its first tag (« FR », « DE »).
+  lang?: string
   // The theme shown: the one browsed or filtered on first, else its first; null for a channel without one.
   topic: { id: string; label: string } | null
   // Its other themes, as « +2 ».
@@ -33,6 +36,7 @@ interface SourceCardProps {
 const SourceCard = ({
   sourceId,
   name,
+  lang,
   topic,
   moreTopics,
   topicSlot,
@@ -44,7 +48,7 @@ const SourceCard = ({
   start,
   end
 }: SourceCardProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   return (
     <li className={picked ? `${styles.card} ${styles.picked}` : styles.card}>
       {flag && <span className={styles.flag}>{flag}</span>}
@@ -67,11 +71,18 @@ const SourceCard = ({
         {name}
       </h3>
       {topicSlot}
-      {!topicSlot && topic && (
+      {!topicSlot && (topic || lang) && (
         <span className={styles.topics}>
-          <span className={styles.topic} data-topic={topic.id}>
-            {topic.label}
-          </span>
+          {lang && (
+            <span className={styles.more} title={languageName(lang, i18n.language)}>
+              {lang.toUpperCase()}
+            </span>
+          )}
+          {topic && (
+            <span className={styles.topic} data-topic={topic.id}>
+              {topic.label}
+            </span>
+          )}
           {moreTopics > 0 && (
             <span className={styles.more} title={t('sourceCard.moreTopics', { count: moreTopics })}>
               +{moreTopics}

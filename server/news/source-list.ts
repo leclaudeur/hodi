@@ -6,7 +6,9 @@ import { isYouTubeHost, siteOf } from './feed-cache.ts'
 // contributors to see what is already there. Written from the file by `npm run sources:list`; a test keeps the two
 // in step. Lists rather than tables: GitHub sizes a table to its content, which can't be controlled.
 
-const LANGUAGE_NAMES: Record<Source['lang'], string> = { fr: 'French', en: 'English' }
+// A language's English name from its code; the code itself where the runtime knows none.
+const languageName = (code: string) =>
+  new Intl.DisplayNames(['en'], { type: 'language', fallback: 'code' }).of(code) ?? code
 const KIND_NAMES: Record<Source['kind'], string> = { article: 'Articles', video: 'YouTube', podcast: 'Podcast' }
 
 // A topic's emoji in its heading, by id: a topic missing here simply has none.
@@ -50,7 +52,7 @@ const item = (source: Source) => {
   const site = new URL(siteOf(source))
   // A channel's address says nothing: its kind already names YouTube.
   const label = isYouTubeHost(site.hostname) ? 'channel' : site.hostname.replace(/^www\./, '')
-  const details = [source.kind === 'article' ? null : KIND_NAMES[source.kind], LANGUAGE_NAMES[source.lang]]
+  const details = [source.kind === 'article' ? null : KIND_NAMES[source.kind], languageName(source.lang)]
   // The legend's marks, after the name. A source's base language is always the one it writes in.
   const marks = [
     source.base?.length ? '⭐' : null,

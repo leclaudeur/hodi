@@ -3,13 +3,15 @@ import { getJson } from './http.ts'
 // News: topics, the front page, search, Le fil. Mirrors the server types in server/news.
 
 export type Language = 'fr' | 'en'
+// A source's language: any two-letter code (fr, en, de…).
+export type SourceLanguage = string
 
 export interface FeedItem {
   id: string
   sourceId: string
   sourceName: string
   kind: 'article' | 'video' | 'podcast'
-  lang: Language
+  lang: SourceLanguage
   title: string
   summary: string
   link: string
@@ -56,7 +58,7 @@ export interface SourceStatus {
   id: string
   name: string
   kind: FeedItem['kind']
-  lang: 'fr' | 'en'
+  lang: SourceLanguage
   // The site or channel to visit.
   site: string
   ok: boolean

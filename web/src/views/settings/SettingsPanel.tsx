@@ -14,6 +14,7 @@ import MutedSection from './sections/MutedSection.tsx'
 import NotificationsSection from './sections/NotificationsSection.tsx'
 import SharingSection from './sections/SharingSection.tsx'
 import ShortcutsSection from './sections/ShortcutsSection.tsx'
+import ReportSection from './sections/ReportSection.tsx'
 import SourcesSection from './sections/SourcesSection.tsx'
 import ThemesSection from './sections/ThemesSection.tsx'
 import PluginPage from './sections/plugins/PluginPage.tsx'
@@ -49,6 +50,8 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
       return <SharingSection layout={layout} />
     case 'about':
       return <AboutSection layout={layout} />
+    case 'report':
+      return <ReportSection layout={layout} />
     default:
       return <ShortcutsSection layout={layout} />
   }

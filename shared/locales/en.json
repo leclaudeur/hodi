@@ -1137,7 +1137,8 @@
       "shortcuts": "Keyboard shortcuts",
       "server": "Server",
       "about": "About",
-      "general": "General"
+      "general": "General",
+      "report": "Report a problem"
     },
     "hints": {
       "history": "Read and watched, 7 days",
@@ -1160,7 +1161,8 @@
       "about": "Version, source code, credits",
       "plugins": "Add features",
       "general": "Guided tour, reset",
-      "display": "Theme, text size"
+      "display": "Theme, text size",
+      "report": "A bug, something that does not work"
     },
     "titles": {
       "reading": "Reading",
@@ -1178,7 +1180,8 @@
       "about": "About",
       "plugins": "Plugins",
       "plugin": "Plugin",
-      "general": "General"
+      "general": "General",
+      "report": "Report a problem"
     },
     "themes": {
       "intro": "The sections of your feed, in the menu’s order. Drag them to change that order. A hidden topic leaves your feed and the menu, but stays visible to the other profiles. A topic with no source doesn’t show.",
@@ -1459,6 +1462,35 @@
           "role": "The fonts, SIL OFL licence"
         }
       }
+    },
+    "report": {
+      "intro": "Something not working as it should? Describe it here: the message goes to <b>{{admin}}</b>, who runs this server, with the technical details if you add them.",
+      "introAdmin": "You run this server: the message goes straight to the Hodi team, as a GitHub issue or by e-mail, with the technical details if you add them.",
+      "message": "What happens",
+      "placeholder": "What you were doing, what happened, what you expected…",
+      "detailsLabel": "Technical details",
+      "join": "Add the technical details",
+      "joinHint": "Nothing else goes: no article, no password",
+      "details": {
+        "version": "Hodi version",
+        "browser": "Browser",
+        "screen": "Screen and language",
+        "errors": "Last errors",
+        "noErrors": "None"
+      },
+      "send": "Report",
+      "sent": "Message sent to {{admin}}",
+      "failed": "The message was not sent. Try again in a moment.",
+      "publicNote": "A GitHub issue is public: leave out names, e-mails and server addresses. For a private message, send an e-mail.",
+      "mail": "Send an e-mail",
+      "github": "Open on GitHub",
+      "mine": "My reports",
+      "states": {
+        "sent": "Sent",
+        "read": "Read",
+        "handled": "Handled"
+      },
+      "tooMany": "You already sent several reports today. Try again tomorrow."
     }
   },
   "addSource": {
@@ -2274,6 +2306,10 @@
       "shareReport": {
         "label": "Reported shares",
         "hint": "When an account reports a share it received"
+      },
+      "bugReport": {
+        "label": "Reported problems",
+        "hint": "When an account reports a problem"
       }
     },
     "inbox": {
@@ -2292,7 +2328,8 @@
         "code": "Passwords",
         "plugin": "Plugins",
         "handled": "Handled",
-        "report": "Reports"
+        "report": "Reports",
+        "bug": "Problems"
       },
       "failed": "Couldn’t load To do",
       "back": "Back to To do",
@@ -2347,6 +2384,20 @@
         "ignore": "Ignore",
         "ignored": "Report ignored",
         "failed": "This choice could not be saved"
+      },
+      "bug": {
+        "message": "The message",
+        "details": "Details sent",
+        "forward": "Pass it on to the Hodi team",
+        "github": "As a GitHub issue",
+        "githubHint": "Public and filled in, no name or e-mail",
+        "githubButton": "Open",
+        "mail": "By e-mail",
+        "mailHint": "To {{email}}, filled in",
+        "mailButton": "Write",
+        "done": "Mark as handled",
+        "handled": "Report handled",
+        "failed": "That didn’t work. Try again in a moment."
       }
     },
     "blocks": {
@@ -2454,6 +2505,11 @@
       "eyebrow": "Server",
       "title": "Share reported",
       "text": "Someone reported a share they received. Ignore it or act on the account that sent it."
+    },
+    "bugReport": {
+      "eyebrow": "Server",
+      "title": "Problem reported",
+      "text": "Someone reported a problem in Hodi. Read it and pass it on to Hodi’s team if needed."
     }
   },
   "forgot": {
@@ -2686,6 +2742,11 @@
       "text": "Nothing matches your search."
     },
     "searchIn": "Search for a source in {{topic}}",
+    "language": {
+      "all": "All languages",
+      "label": "Language: {{language}}",
+      "title": "Pick a language"
+    },
     "sort": {
       "title": "Sort the sources",
       "label": "Sort: {{sort}}",

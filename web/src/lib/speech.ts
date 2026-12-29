@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
-import type { Language } from '../api.ts'
+import type { SourceLanguage } from '../api.ts'
 import { CONFIG } from './config.ts'
 
 // loading is kept for a voice that takes time to start; the browser's voices start at once.
@@ -10,7 +10,8 @@ const BLOCKS = 'p, h2, h3, h4, li, blockquote'
 // Marks the block being read, for the reader's styles.
 export const SPEAKING_ATTRIBUTE = 'data-speaking'
 
-const VOICE_LANGS: Record<Language, string> = { fr: 'fr-FR', en: 'en-GB' }
+// Another language: any voice whose tag starts with its code.
+const VOICE_LANGS: Record<string, string> = { fr: 'fr-FR', en: 'en-GB' }
 
 const isSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
@@ -181,7 +182,7 @@ const queueFrom = (blocks: HTMLElement[], start: number, reading: Reading) => {
 // onBlock hears each block as the voice reaches it, for a view that follows the voice.
 export const useSpeech = (
   content: RefObject<HTMLElement | null>,
-  lang: Language,
+  lang: SourceLanguage,
   onBlock?: (block: HTMLElement) => void
 ) => {
   const [state, setState] = useState<SpeechState>('idle')
@@ -240,7 +241,7 @@ export const useSpeech = (
     paused.current = false
     queueFrom(blocks, 0, {
       synth,
-      voiceLang: VOICE_LANGS[lang],
+      voiceLang: VOICE_LANGS[lang] ?? lang,
       isCurrent: () => current === session.current,
       spoken,
       mark,

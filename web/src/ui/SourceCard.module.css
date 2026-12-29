@@ -139,7 +139,7 @@
   white-space: nowrap;
 }
 
-/* « +2 »: its other themes, in a round. */
+/* « +2 »: its other themes, in a round; its language's code (« FR ») the same way. */
 .more {
   display: inline-grid;
   flex: none;
