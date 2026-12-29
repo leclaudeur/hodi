@@ -154,7 +154,7 @@
     },
     "kindHints": {
       "adult": "The whole app. Also manages the young profiles.",
-      "teen": "Sources and time set by their parents.",
+      "teen": "The app, set by their parents.",
       "child": "Simple app, their parents’ sources."
     },
     "avatar": "Avatar",
