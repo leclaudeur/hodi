@@ -1543,6 +1543,7 @@ const MIGRATIONS: string[] = [
     AND CAST(substr(important_key, 14) AS INTEGER) NOT IN (SELECT id FROM share_reports);
   `,
   // Channels are filed under the topics: the Videos page's « Divers » section goes, its channels to a topic.
+  // A channel's row keeps topics NULL (SourceStore writes it for articles only), so section_id is all there is to move.
   `
   UPDATE sources SET section_id = CASE id WHEN 'yt-astre' THEN 'science' ELSE 'culture' END
   WHERE section = 'listen' AND section_id = 'other';
