@@ -8,11 +8,6 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
-### Fixed
-
-- **The guided tour runs to its end again**: it goes on in the catalogue, where it adds the first source, and leads
-  back into the app from there, for adults and teens alike.
-
 ### Added
 
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
@@ -32,6 +27,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **The guided tour runs to its end again**: it goes on in the catalogue, where it adds the first source, and leads
+  back into the app from there, for adults and teens alike.
 - **A video channel's card shows its topic as its tag** (Film & TV, Gaming…), in My sources and the catalogue, and
   What’s new sorts it under that name by topic.
 - **Every row of source cards is as tall as the tallest card**, so a card without a topic or a hint no longer makes
