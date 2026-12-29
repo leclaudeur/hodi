@@ -11,14 +11,14 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 ## [1.0.0-beta.16] - 2026-12-29
 
 Report a problem joins Settings, sources show their language with a filter for it, video channels are filed under the
-topics with a play mark on their logo, and the catalogue fixes found while testing beta.15 are in. Plugins built for
-beta.15 keep running.
+topics with a play mark on their logo, plugins can invite someone to make their account in the app, and the catalogue
+fixes found while testing beta.15 are in. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.9 keep
+running; 1.0.0-beta.10 needs this Hodi.
 
 ### Added
 
 - **An invitation sent to an address starts « I have a code » with it.** The account step shows the address the
   invitation went to; an invitation a plugin sent (a public sign-up page) keeps it fixed, since the plugin checked it.
-
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
   language filter, named in full, once their sources are in more than one language.
 - **Report a problem**, in Settings: a message, with the technical details it shows in full if you leave them
