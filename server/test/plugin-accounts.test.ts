@@ -5,6 +5,7 @@ import { hashPassword } from '../auth/password.ts'
 import { AccountLoginStore } from '../db/account-login-store.ts'
 import { openDatabase } from '../db/database.ts'
 import { PluginStore } from '../db/plugin-store.ts'
+import { SignInCodeStore } from '../db/sign-in-code-store.ts'
 import { UserAccountStore } from '../db/user-account-store.ts'
 import { PluginAccountStore } from '../db/plugin-account-store.ts'
 import { pluginAccounts } from '../plugins/accounts.ts'
@@ -16,12 +17,14 @@ describe('accounts as a plugin sees them', () => {
   const throttle = new LoginThrottle(3)
   const logins = new AccountLoginStore(db)
   const removed: number[] = []
+  const codes = new SignInCodeStore(db, Buffer.from('accounts test secret'))
   const accounts = pluginAccounts({
     accounts: store,
     logins,
     made: new PluginAccountStore(db),
     hooks: { remove: account => removed.push(account.id) },
     throttle,
+    codes,
     now: () => 5
   })
   const seen = (id: number, email: string, more: Partial<PluginAccount> = {}): PluginAccount => ({
@@ -155,5 +158,28 @@ describe('accounts as a plugin sees them', () => {
       accounts.create({ email: 'eve@example.test', password: 'une phrase solide', name: '  ' }, 'q'),
       /invalid_account/
     )
+  })
+
+  it('invite an address with no account, for the plugin alone', () => {
+    // An address with an account gets no code: the plugin sends « tu as déjà un compte » instead.
+    assert.equal(accounts.invite({ email: 'admin@example.test' }, 'v'), null)
+    assert.throws(() => accounts.invite({ email: 'nope' }, 'v'), /invalid_invite/)
+    for (const days of [0, 1.5, '7', 31])
+      assert.throws(() => accounts.invite({ email: 'mia@example.test', days }, 'v'), /invalid_invite/)
+    // Nor one Serveur › Comptes blocked.
+    store.blockEmail('gone@example.test', 5)
+    assert.equal(accounts.invite({ email: 'gone@example.test' }, 'v'), null)
+    assert.throws(() => accounts.invite({ email: 'mia@example.test', extra: 1 }, 'v'), /invalid_invite/)
+    const first = accounts.invite({ email: ' Mia@Example.test ' }, 'v')!
+    const week = accounts.invite({ email: 'mia@example.test', days: 7 }, 'v')!
+    assert.equal(week.expiresAt, 5 + 7 * 24 * 60 * 60 * 1000)
+    // Only the last e-mail's code works, and it carries the plugin and the address the account step starts with.
+    assert.equal(codes.peek(first.code, 5), null)
+    const found = codes.peek(week.code, 5)!
+    assert.equal(found.madeByPlugin, 'v')
+    assert.equal(found.email, 'mia@example.test')
+    // Removing the plugin takes its invitations: no account would be left for it to own.
+    new PluginStore(db).forget('v')
+    assert.equal(codes.peek(week.code, 5), null)
   })
 })

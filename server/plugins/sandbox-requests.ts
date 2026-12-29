@@ -135,6 +135,7 @@ const addAccounts = (requests: Requests, manifest: Manifest, { accounts }: Reque
   requests['accounts.suspend'] = async ([id]) => accounts.suspend(id, plugin)
   requests['accounts.resume'] = async ([id]) => accounts.resume(id, plugin)
   requests['accounts.remove'] = async ([id]) => accounts.remove(id, plugin)
+  requests['accounts.invite'] = async ([invitation]) => accounts.invite(invitation, plugin)
   requests['accounts.create'] = async ([value], context) => vouch(context, await accounts.create(value, manifest.id))
   requests['accounts.checkPassword'] = async ([email, password], context) =>
     vouch(context, await accounts.checkPassword(email, password, clientOf(context, plugin), plugin))

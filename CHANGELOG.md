@@ -16,6 +16,9 @@ beta.15 keep running.
 
 ### Added
 
+- **An invitation sent to an address starts « I have a code » with it.** The account step shows the address the
+  invitation went to; an invitation a plugin sent (a public sign-up page) keeps it fixed, since the plugin checked it.
+
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
   language filter, named in full, once their sources are in more than one language.
 - **Report a problem**, in Settings: a message, with the technical details it shows in full if you leave them
@@ -36,7 +39,8 @@ beta.15 keep running.
 ### Fixed
 
 - **The guided tour runs to its end again**: it goes on in the catalogue, where it adds the first source, and leads
-  back into the app from there, for adults and teens alike.
+  back into the app from there, for adults and teens alike. Its light no longer flickers when a page opens, and it
+  moves on as soon as the source is added.
 - **A video channel's card shows its topic as its tag** (Film & TV, Gaming…), in My sources and the catalogue, and
   What’s new sorts it under that name by topic.
 - **Every row of source cards is as tall as the tallest card**, so a card without a topic or a hint no longer makes

@@ -10,6 +10,16 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+### Added
+
+- **A plugin can invite someone to make their account in the app.** `ctx.accounts.invite({ email, days })` makes an
+  invitation code for an address that has no account yet (null when it has one); the plugin e-mails the code, or the
+  link `<app>/#/code/<code>`. The person then goes through Hodi's own « I have a code » steps, with the code and the
+  address filled in (the address cannot be changed). `days` is 1 to 30, Hodi's day by default; a new invitation to the
+  same address replaces the one before. The account made this way is the plugin's, as with `ctx.accounts.create`.
+- **`onAccountMade`**, a server hook told once, right after an account is made with one of the plugin's invitations:
+  `{ accountId }`. Needs Hodi 1.0.0-beta.16 or later.
+
 ## [1.0.0-beta.9] - 2026-12-29
 
 Needs Hodi 1.0.0-beta.15 or later, like 1.0.0-beta.8. Plugins built with 1.0.0-beta.7 or 1.0.0-beta.8 keep running.

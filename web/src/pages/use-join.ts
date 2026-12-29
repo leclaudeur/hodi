@@ -149,7 +149,10 @@ export const useJoin = (initialCode: string, onDone: (signedIn: boolean) => void
   const check = async (typed: string) => {
     await send(
       async () => {
-        setUse(await checkSignInCode(typed))
+        const found = await checkSignInCode(typed)
+        // An invitation sent to an address starts the account step with it.
+        if (found.kind === 'invite' && found.email) fields.setEmail(found.email)
+        setUse(found)
         setStep('account')
         setBusy(false)
       },

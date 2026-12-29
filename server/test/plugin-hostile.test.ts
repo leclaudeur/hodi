@@ -23,6 +23,7 @@ import { InstallStore } from '../db/install-store.ts'
 import { PluginStore } from '../db/plugin-store.ts'
 import { ProfileStore } from '../db/profile-store.ts'
 import { AccountLoginStore } from '../db/account-login-store.ts'
+import { SignInCodeStore } from '../db/sign-in-code-store.ts'
 import { UserAccountStore } from '../db/user-account-store.ts'
 import { UserDeviceStore } from '../db/user-device-store.ts'
 import { TwoFactorStore } from '../db/two-factor-store.ts'
@@ -331,7 +332,8 @@ describe('hostile plugins', () => {
         logins: new AccountLoginStore(db),
         made: new PluginAccountStore(db),
         hooks: accountHooks(),
-        throttle
+        throttle,
+        codes: new SignInCodeStore(db, Buffer.from('hostile test secret'))
       }),
       mail: pluginMailer({
         store: { get: () => mailSettings },

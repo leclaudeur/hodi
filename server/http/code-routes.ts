@@ -51,7 +51,7 @@ const completeJoin = (
   request: express.Request,
   response: express.Response
 ) => {
-  const { codes, accounts, profiles, now, cookieFor, onProfileCreated, signsInHere } = options
+  const { codes, accounts, profiles, now, cookieFor, onProfileCreated, onPluginAccount, signsInHere } = options
   if (accounts.byEmail(email)) {
     response.status(409).json({ error: 'email_taken' })
     return
@@ -62,6 +62,7 @@ const completeJoin = (
     return
   }
   const account = accounts.create(email, passwordHash, now(), { handle })!
+  if (taken.madeByPlugin !== null) onPluginAccount?.(account.id, taken.madeByPlugin)
   let profileId = taken.profileId
   if (profileId === null) {
     const profile = profiles.create(name!, color!, now())!
@@ -110,6 +111,12 @@ const mountJoinRoute = (router: express.Router, options: ResolvedJoinOptions, { 
     if (!valid) return
     // A reset code changes a password (/reset): no new account.
     if (valid.target && valid.found.reset) {
+      response.status(400).json({ error: 'bad_request' })
+      return
+    }
+    // A plugin's invitation went to one address, which it checked: the account is made with that one.
+    const { email: invited, madeByPlugin } = valid.found
+    if (madeByPlugin !== null && invited !== asked.email) {
       response.status(400).json({ error: 'bad_request' })
       return
     }

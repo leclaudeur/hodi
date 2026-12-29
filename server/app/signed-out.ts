@@ -78,6 +78,7 @@ const mountCodeJoin = (api: express.Router, wiring: Wiring, login: Login) => {
       signsInHere: account => !twoFactor?.isOn(account.id),
       checkSignIn: login.checkSignIn,
       onProfileCreated: id => wiring.profileHooks.created(id),
+      onPluginAccount: (accountId, pluginId) => void wiring.options.plugins?.accountMade(pluginId, { accountId }),
       providers: wiring.options.aiProviders,
       accountAi: wiring.options.accountAi,
       // The language picked on the last step, as the first install's admin keeps theirs.
