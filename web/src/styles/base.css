@@ -330,9 +330,12 @@ img.fade-in[data-loaded] {
   opacity: 1;
 }
 
-/* The page stays still behind an open player or dialog. */
-body:has(dialog[open]) {
+/* The page stays still behind an open player or dialog. On the root, never the body: newer browsers lock the root
+   themselves under a modal, and a body that hides its overflow then scrolls on its own, so the sticky header and
+   sidebars slide away behind the dialog. The gutter keeps a scrollbar's room, so nothing moves sideways. */
+:root:has(dialog[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* Less motion, less battery: animations shrink to nothing when the system asks for it. */

@@ -14,6 +14,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   catalogue, and What’s new sorts it under that name by topic.
 - **Every row of source cards is as tall as the tallest card**, so a card without a topic or a hint no longer makes
   its row shorter.
+- **Opening a dialog no longer slides the header and the sidebar away** behind it, in the browsers that lock the page
+  under a dialog themselves.
 
 ## [1.0.0-beta.15] - 2026-12-29
 
