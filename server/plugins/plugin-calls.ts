@@ -103,7 +103,11 @@ export const signInChecker =
 export const accountMadeTeller =
   ({ loaded, enabled, log }: CallDeps, markInvited: (accountId: number, pluginId: string) => void) =>
   async (pluginId: string, who: { accountId: number }) => {
-    markInvited(who.accountId, pluginId)
+    try {
+      markInvited(who.accountId, pluginId)
+    } catch (error) {
+      log(`[plugin ${pluginId}] account ${who.accountId} not marked as made: ${message(error)}`)
+    }
     const plugin = loaded.find(candidate => candidate.id === pluginId)
     if (!plugin?.sandbox || !plugin.shape?.hooks.includes('onAccountMade') || !enabled(pluginId)) return
     try {

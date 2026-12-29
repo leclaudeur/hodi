@@ -19,6 +19,7 @@ export const PLUGIN_SCHEMA = {
     publicRequestsPerMinute: 'count',
     devRequestsPerMinute: 'count',
     reportRows: 'count',
+    inviteMax: 'duration',
     loadTimeout: 'duration'
   },
   pluginManifest: {

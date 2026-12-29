@@ -164,7 +164,11 @@ describe('accounts as a plugin sees them', () => {
     // An address with an account gets no code: the plugin sends « tu as déjà un compte » instead.
     assert.equal(accounts.invite({ email: 'admin@example.test' }, 'v'), null)
     assert.throws(() => accounts.invite({ email: 'nope' }, 'v'), /invalid_invite/)
-    assert.throws(() => accounts.invite({ email: 'mia@example.test', days: 31 }, 'v'), /invalid_invite/)
+    for (const days of [0, 1.5, '7', 31])
+      assert.throws(() => accounts.invite({ email: 'mia@example.test', days }, 'v'), /invalid_invite/)
+    // Nor one Serveur › Comptes blocked.
+    store.blockEmail('gone@example.test', 5)
+    assert.equal(accounts.invite({ email: 'gone@example.test' }, 'v'), null)
     assert.throws(() => accounts.invite({ email: 'mia@example.test', extra: 1 }, 'v'), /invalid_invite/)
     const first = accounts.invite({ email: ' Mia@Example.test ' }, 'v')!
     const week = accounts.invite({ email: 'mia@example.test', days: 7 }, 'v')!

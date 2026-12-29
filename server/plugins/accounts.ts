@@ -6,6 +6,8 @@ import type { PluginAccountStore } from '../db/plugin-account-store.ts'
 import { type UserAccount, type UserAccountStore, cleanEmail } from '../db/user-account-store.ts'
 import { MAX_PASSWORD_LENGTH, isPassword } from '../http/household-input.ts'
 import { cleanName } from '../db/profile-store.ts'
+import { DAY_MS } from '../../shared/time.ts'
+import { CONFIG } from '../fixed-config.ts'
 import { SIGN_IN_CODE_LIFETIME, type SignInCodeStore } from '../db/sign-in-code-store.ts'
 import type { PluginAccount } from './api.ts'
 
@@ -87,9 +89,8 @@ const newAccountOf = (value: unknown) => {
   return { clean, password: password as string | undefined, login: login as string | undefined, name: cleanFirstName }
 }
 
-// The longest a plugin's invitation holds: a month, as the waiting list's « C'est ton tour ».
-export const MAX_INVITE_DAYS = 30
-const DAY = 24 * 60 * 60 * 1000
+// The longest a plugin's invitation holds, in whole days (config.yml).
+export const MAX_INVITE_DAYS = Math.floor(CONFIG.plugins.inviteMax / DAY_MS)
 
 // An invitation as a plugin asks for it: an address and, maybe, how many days its code holds. Throws on anything else.
 const inviteOf = (value: unknown) => {
@@ -97,7 +98,7 @@ const inviteOf = (value: unknown) => {
   const clean = cleanEmail(email)
   const wholeDays = typeof days === 'number' && Number.isInteger(days) && days >= 1 && days <= MAX_INVITE_DAYS
   if (Object.keys(rest).length > 0 || !clean || (days !== undefined && !wholeDays)) throw new Error('invalid_invite')
-  return { clean, lifetime: days === undefined ? SIGN_IN_CODE_LIFETIME : (days as number) * DAY }
+  return { clean, lifetime: days === undefined ? SIGN_IN_CODE_LIFETIME : (days as number) * DAY_MS }
 }
 
 interface AccountDeps {
