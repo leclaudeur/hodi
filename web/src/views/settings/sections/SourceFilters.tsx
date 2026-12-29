@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../../../api.ts'
 import { useIsPhone } from '../../../lib/use-media.ts'
 import Button from '../../../ui/Button.tsx'
-import Count from '../../../ui/Count.tsx'
 import Menu, { MenuItem } from '../../../ui/Menu.tsx'
 import TopicIcon from '../../../ui/TopicIcon.tsx'
 import styles from './SourceFilters.module.css'
@@ -36,9 +35,7 @@ export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => 
         onClick={() => setOpen(!open)}
       >
         {t(`sources.filters.${value}`)}
-        <Count tone="neutral" className={styles.count}>
-          {counts[value]}
-        </Count>
+        <span className={styles.count}>{counts[value]}</span>
       </Button>
       <Menu
         open={open}
