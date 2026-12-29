@@ -1,13 +1,21 @@
 import { Inbox } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { InboxItem, ShareReportView, SourceReportView, SourceReview } from '../../../api.ts'
-import { isWaiting, reportedShareOf, reportedSourceOf, reviewedSourceOf } from '../../../lib/server-inbox.ts'
+import {
+  bugReportOf,
+  isWaiting,
+  reportedShareOf,
+  reportedSourceOf,
+  reviewedSourceOf
+} from '../../../lib/server-inbox.ts'
 import PanePlaceholder from '../../../ui/PanePlaceholder.tsx'
 import StatusLine from '../../../ui/StatusLine.tsx'
+import { rich } from '../../../ui/rich.tsx'
 import EmptyCard from '../../settings/EmptyCard.tsx'
 import SectionPage from '../../settings/SectionPage.tsx'
 import { textsOf, whenOf } from './InboxList.tsx'
 import styles from './Inbox.module.css'
+import BugReportPanel from './BugReportPanel.tsx'
 import ShareReportPanel from './ShareReportPanel.tsx'
 import SourceReportPanel from './SourceReportPanel.tsx'
 import SourceReviewPanel from './SourceReviewPanel.tsx'
@@ -60,12 +68,13 @@ const InboxItemPage = ({
   const report = reports.find(candidate => candidate.id === reportedId) ?? null
   const shareId = reportedShareOf(item)
   const share = shares.find(candidate => candidate.id === shareId) ?? null
+  const bug = bugReportOf(item)
   return (
     <SectionPage title={texts.title} intro={layout === 'desktop' ? texts.text : undefined} layout={layout}>
       {layout === 'phone' && (
         <div className={styles.phoneHead}>
           <h2 className={styles.phoneTitle}>{texts.title}</h2>
-          <p className={styles.phoneText}>{texts.text}</p>
+          <p className={styles.phoneText}>{rich(texts.text)}</p>
         </div>
       )}
       <span className={styles.meta}>{`${texts.from} · ${whenOf(item.createdAt)}`}</span>
@@ -75,6 +84,7 @@ const InboxItemPage = ({
       {isWaiting(item) && review && <SourceReviewPanel key={review.id} review={review} />}
       {isWaiting(item) && report && <SourceReportPanel key={report.id} report={report} />}
       {isWaiting(item) && share && <ShareReportPanel key={share.id} report={share} />}
+      {isWaiting(item) && bug !== null && <BugReportPanel key={bug} id={bug} />}
     </SectionPage>
   )
 }

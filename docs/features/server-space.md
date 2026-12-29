@@ -43,6 +43,9 @@ to the app.
   well, as it was received with its note and the reason, and its sender, whose account page blocks or deletes it, then
   _Ignore_ (who reported it is never shown). A report keeps its copy of the share (title, link, note, sender's name)
   until the admin ignores it, then 30 days; blocking the share's site leaves that copy as the admin's record. Once done, a request leaves _All_ for _Handled_, the last filter, for 7 days, then goes.
+  A reported problem waits in _To do_ with its sender's name, their message and the details they attached; opening it
+  shows them _Read_. _Pass it on to the Hodi team_ fills in a GitHub issue or an e-mail from it, and _Mark as handled_
+  ends it.
   A notice that asks nothing, such as the weekly report, only goes out by e-mail or push.
   Under a source to review or a reported one, _Block this site_ is for illegal content. Its dialog first says what goes;
   after the admin's password and app code, its site's whole domain is blocked, or on a host many people share (YouTube,

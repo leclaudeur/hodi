@@ -6,6 +6,7 @@ export const WEB_GROUPS = [
   'accounts',
   'ai',
   'app',
+  'bugReports',
   'children',
   'myData',
   'passwords',

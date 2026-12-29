@@ -3,6 +3,7 @@ import { MINE_PART } from '../../lib/catalogue.ts'
 import {
   Activity,
   Bell,
+  Bug,
   ChartColumn,
   CircleUser,
   Settings2,
@@ -234,6 +235,7 @@ const deviceGroups = ({ t, notifications, household }: GroupData): Group[] => [
         icon: Server,
         hidden: !household?.serverAdmin
       },
+      { id: 'report', label: t('settings.nav.report'), hint: t('settings.hints.report'), icon: Bug },
       { id: 'about', label: t('settings.nav.about'), hint: t('settings.hints.about'), icon: Info }
     ]
   }

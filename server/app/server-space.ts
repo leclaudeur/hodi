@@ -16,6 +16,7 @@ import { serverNoticeRoutes } from '../http/server-notice-routes.ts'
 import { type ServerRoutesOptions, serverRoutes } from '../http/server-routes.ts'
 import { accountRemover } from '../http/server-deletion-routes.ts'
 import { allSources } from '../news/catalog.ts'
+import { mountBugDecisions } from './bug-reports.ts'
 import type { Wiring } from './wiring.ts'
 
 const mountPlugins = (api: express.Router, wiring: Wiring) => {
@@ -92,7 +93,7 @@ const mountNotices = (api: express.Router, { options }: Wiring) => {
     serverNoticeRoutes({
       store: serverNotices.store,
       accountOf: response => accountAsking(response, accounts)?.id ?? null,
-      coreKinds: ['code-request', 'source-review', 'source-report', 'share-report', 'weekly-report'],
+      coreKinds: ['code-request', 'source-review', 'source-report', 'share-report', 'bug-report', 'weekly-report'],
       plugins: noticePlugins(plugins),
       mailReady: () => serverMail?.store.get() != null,
       publicKey: serverNotices.publicKey || null,
@@ -184,6 +185,7 @@ export const mountServerSpace = (api: express.Router, wiring: Wiring) => {
   mountReviews(api, wiring)
   mountReportDecisions(api, wiring)
   mountShareDecisions(api, wiring)
+  mountBugDecisions(api, wiring)
   if (!serverStats) return
   const routeOptions: ServerRoutesOptions = {
     stats: serverStats,

@@ -20,6 +20,7 @@ import { SOURCE_REPORT, sourceReportKey, sourceReportNotice } from '../notices/s
 import { SHARE_REPORT, shareReportKey, shareReportNotice } from '../notices/share-report.ts'
 import { SOURCE_REVIEW, sourceReviewKey, sourceReviewNotice } from '../notices/source-review.ts'
 import { withPluginFeeds } from '../plugins/feeds.ts'
+import { mountBugReports } from './bug-reports.ts'
 import type { Wiring } from './wiring.ts'
 
 // Each profile's own state: reading, sharing, the game and its preferences.
@@ -193,6 +194,7 @@ export const mountReading = (api: express.Router, wiring: Wiring) => {
   mountStorage(api, wiring)
   mountReports(api, wiring)
   mountShareReports(api, wiring)
+  mountBugReports(api, wiring)
   mountSources(api, wiring)
   api.use(articleRoutes({ news, users, images, reader: wiring.reader }))
 }

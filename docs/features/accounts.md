@@ -102,6 +102,15 @@ _My account › Data_ downloads a copy of everything Hodi keeps about the accoun
 password. The profile goes with what it read, saved and followed; its children's accounts go too when it is their only
 parent. A source it added that others read becomes the server admin's.
 
+## Report a problem
+
+_Settings › Report a problem_ takes a message and, if the person leaves _Add the technical details_ on, the details it
+shows in full: Hodi's version, the browser, the screen size, the language and the page's last few errors. Nothing else
+is sent. It goes to the server's admin, named on the page, whatever the account (teens and children included), at most
+5 a day. _My reports_ below shows each one as _Sent_, _Read_ once the admin opened it, then _Handled_ (kept 30 days).
+The server's admin has no one above them: their page fills in an e-mail to Hodi's team or a public GitHub issue
+instead, and says to keep names and addresses out of the issue.
+
 ## About
 
 _Settings › About_ shows the version, a link to the source code (AGPL-3.0) and the credits of its images, icons and fonts.

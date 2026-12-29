@@ -1549,6 +1549,24 @@ const MIGRATIONS: string[] = [
   WHERE section = 'listen' AND section_id = 'other';
   UPDATE catalog_sources SET section_id = CASE source_id WHEN 'yt-astre' THEN 'science' ELSE 'culture' END
   WHERE section = 'listen' AND section_id = 'other';
+  `,
+  // Réglages › Signaler un problème: a person's message to the server's admin, with the technical details they joined.
+  // It goes with its account, and leaves À traiter then.
+  `
+  CREATE TABLE bug_reports (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    from_name TEXT NOT NULL,
+    message TEXT NOT NULL,
+    details TEXT,
+    at INTEGER NOT NULL,
+    read_at INTEGER,
+    handled_at INTEGER
+  );
+  CREATE INDEX bug_reports_user ON bug_reports (user_id, at);
+  CREATE TRIGGER bug_reports_leave_inbox AFTER DELETE ON bug_reports BEGIN
+    DELETE FROM server_inbox WHERE important_key = 'bug-report:' || OLD.id AND handled_at IS NULL;
+  END;
   `
 ]
 
