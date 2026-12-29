@@ -102,9 +102,10 @@ const isReddit = (url: URL) => /(^|\.)(reddit\.com|redd\.it)$/i.test(url.hostnam
 
 const isYouTube = (url: URL) => /(^|\.)youtube\.com$/i.test(url.hostname)
 
+// The feed's own language, any of them ("de-DE" is de); French when it says none.
 const languageOf = (xml: string): Source['lang'] => {
-  const declared = /<language>\s*([a-z]{2})/i.exec(xml)?.[1] ?? /xml:lang="([a-z]{2})/i.exec(xml)?.[1]
-  return declared?.toLowerCase() === 'en' ? 'en' : 'fr'
+  const declared = /<language>\s*([a-z]{2})\b/i.exec(xml)?.[1] ?? /xml:lang="([a-z]{2})\b/i.exec(xml)?.[1]
+  return declared?.toLowerCase() ?? 'fr'
 }
 
 const hostOf = (link: string) => new URL(link).hostname.toLowerCase().replace(/^www\./, '')

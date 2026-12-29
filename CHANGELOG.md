@@ -10,10 +10,14 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Added
 
+- **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
+  language filter, named in full, once their sources are in more than one language.
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
 
 ### Changed
 
+- **A source can be in any language**: one added from a link keeps the language its feed says, not just French or
+  English.
 - **Video channels are filed under the topics**: the Videos page's sections are topics, a new channel can go under
   any of them, and the catalogue lists each channel on its topic's page. The Other section is gone: its channels moved
   to Science and Culture.
@@ -26,6 +30,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   its row shorter.
 - **Opening a dialog no longer slides the header and the sidebar away** behind it, in the browsers that lock the page
   under a dialog themselves.
+- **A button's icon keeps its size** when its label runs out of room.
 
 ## [1.0.0-beta.15] - 2026-12-29
 

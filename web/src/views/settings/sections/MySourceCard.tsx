@@ -105,6 +105,7 @@ const MySourceCard = (props: MySourceCardProps) => {
     <SourceCard
       sourceId={source.id}
       name={source.name}
+      lang={source.lang}
       topic={topic}
       moreTopics={moreTopics}
       corner={<SourceReaders readers={source.readers} />}

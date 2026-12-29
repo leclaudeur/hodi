@@ -7,7 +7,7 @@ export interface CatalogueEntry {
   id: string
   name: string
   site: string
-  lang: 'fr' | 'en'
+  lang: SourceStatus['lang']
   // A site's articles, or a channel's videos or episodes.
   kind: SourceStatus['kind']
   description?: string
@@ -96,18 +96,21 @@ interface EntriesQuery {
   sort?: CatalogueSort
   // A topic's name, for Par thème.
   topicLabel?: (id: string) => string
+  // Only the sources in this language; null or missing, every language.
+  lang?: string | null
 }
 
 // A topic's sources, by name or by readers (then by name), those in « Mes sources » kept in their place. The search
 // looks in the topic's, by name and description.
 export const entriesOf = (
   entries: CatalogueEntry[],
-  { topicId, language, search = '', sort = 'az', topicLabel = id => id }: EntriesQuery
+  { topicId, language, search = '', sort = 'az', topicLabel = id => id, lang = null }: EntriesQuery
 ) => {
   const wanted = foldText(search.trim())
   const shown = entries.filter(
     entry =>
       (topicId === '' || entry.topicIds.includes(topicId)) &&
+      (lang === null || entry.lang === lang) &&
       (!wanted || foldText(`${entry.name} ${entry.description ?? ''}`).includes(wanted))
   )
   // A channel goes by its section's name, which is its topic's.

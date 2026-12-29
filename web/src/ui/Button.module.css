@@ -27,6 +27,11 @@
   padding: 0 18px 0 14px;
 }
 
+/* A label that runs out of room squeezes nothing: the icon keeps its size. */
+.button > svg {
+  flex-shrink: 0;
+}
+
 .wide {
   width: 100%;
 }

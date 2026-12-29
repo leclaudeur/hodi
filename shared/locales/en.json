@@ -2686,6 +2686,11 @@
       "text": "Nothing matches your search."
     },
     "searchIn": "Search for a source in {{topic}}",
+    "language": {
+      "all": "All languages",
+      "label": "Language: {{language}}",
+      "title": "Pick a language"
+    },
     "sort": {
       "title": "Sort the sources",
       "label": "Sort: {{sort}}",

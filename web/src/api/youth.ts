@@ -89,7 +89,7 @@ export const sendHeartbeat = () => sendJson<MyLimits>('POST', '/me/time')
 export interface SourceRequest {
   id: number
   profileId: number
-  source: { name: string; url: string; kind: FeedItem['kind']; lang: 'fr' | 'en'; domains: string[] }
+  source: { name: string; url: string; kind: FeedItem['kind']; lang: FeedItem['lang']; domains: string[] }
   status: 'pending' | 'accepted' | 'refused'
   at: number
 }

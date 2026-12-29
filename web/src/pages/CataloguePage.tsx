@@ -15,6 +15,7 @@ import {
 } from '../lib/catalogue.ts'
 import { CONFIG } from '../lib/config.ts'
 import { getLanguage } from '../lib/i18n.ts'
+import { languagesOf } from '../lib/languages.ts'
 import { isYoung, useProfiles } from '../lib/profiles.ts'
 import { usePendingRequests } from '../lib/requests.ts'
 import { backTo } from '../lib/came-from.ts'
@@ -29,6 +30,7 @@ import { Header } from './AccountPage.tsx'
 import AnswersPart from './catalogue/AnswersPart.tsx'
 import gridStyles from './catalogue/Catalogue.module.css'
 import CatalogueGrid, { SortMenu } from './catalogue/CatalogueGrid.tsx'
+import LanguageMenu from './catalogue/LanguageMenu.tsx'
 import { Crumb, Side, specialsOf } from './catalogue/CatalogueNav.tsx'
 import RequestsPart from './catalogue/RequestsPart.tsx'
 import { useCatalogue } from './catalogue/use-catalogue.ts'
@@ -60,6 +62,7 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
   // Each part its own search: a word typed in one does not empty the next.
   const [searches, setSearches] = useState<Record<string, string>>({})
   const [sort, setSort] = useState<CatalogueSort>('az')
+  const [lang, setLang] = useState<string | null>(null)
   const isNew = current === NEW_PART
   const topicSort = sort === 'topic' ? 'az' : sort
   const search = searches[current] ?? ''
@@ -68,8 +71,10 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
   const shown =
     catalogue.entries &&
     (isNew
-      ? newEntriesOf(catalogue.entries, { language, search, sort, topicLabel })
-      : entriesOf(catalogue.entries, { topicId: current, language, search, sort: topicSort }))
+      ? newEntriesOf(catalogue.entries, { language, search, sort, topicLabel, lang })
+      : entriesOf(catalogue.entries, { topicId: current, language, search, sort: topicSort, lang }))
+  // Every language of the catalogue, so a choice stays the same from one topic to the next.
+  const languages = languagesOf(catalogue.entries ?? [], language)
   const placeholder = isNew ? t('catalogue.new.search') : t('catalogue.searchIn', { topic: label })
   return (
     <>
@@ -82,11 +87,16 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
           placeholder={placeholder}
           aria-label={placeholder}
         />
-        {isNew ? (
-          <SortMenu value={sort} onChange={setSort} sorts={NEW_SORTS} />
-        ) : (
-          <SortMenu value={topicSort} onChange={setSort} />
-        )}
+        <div className={gridStyles.filters}>
+          {languages.length > 1 && (
+            <LanguageMenu languages={languages} value={lang} onChange={setLang} className={gridStyles.language} />
+          )}
+          {isNew ? (
+            <SortMenu value={sort} onChange={setSort} sorts={NEW_SORTS} />
+          ) : (
+            <SortMenu value={topicSort} onChange={setSort} />
+          )}
+        </div>
       </div>
       <CatalogueGrid
         dated={isNew}

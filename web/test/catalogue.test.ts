@@ -110,6 +110,28 @@ describe('the catalogue', () => {
     expect(sorted.map(entry => entry.id)).toEqual(['chan', 'blog'])
   })
 
+  it('keeps one language’s sources when one is picked', () => {
+    const entries = catalogueOf({
+      sources: [status('blog'), { ...status('zeit'), lang: 'de' }],
+      proposals: [],
+      topics: [
+        {
+          id: 'tech',
+          label: 'Tech',
+          sources: [
+            { id: 'blog', name: 'blog' },
+            { id: 'zeit', name: 'zeit' }
+          ]
+        }
+      ],
+      hiddenSources: []
+    })
+    const ids = (lang: string | null) =>
+      entriesOf(entries, { topicId: 'tech', language: 'fr', lang }).map(entry => entry.id)
+    expect(ids(null)).toEqual(['blog', 'zeit'])
+    expect(ids('de')).toEqual(['zeit'])
+  })
+
   it('writes a count of readers short', () => {
     expect(readersCount(35, 'fr')).toBe('35')
     expect(readersCount(1100, 'fr')).toBe('1,1 k')

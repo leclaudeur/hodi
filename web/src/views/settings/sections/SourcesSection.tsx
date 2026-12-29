@@ -6,6 +6,9 @@ import type { SourceStatus, TopicInfo } from '../../../api.ts'
 import { type CatalogueSort, NEW_SORTS } from '../../../lib/catalogue.ts'
 import { setMySources, usePreferences } from '../../../lib/preferences.ts'
 import { SortMenu } from '../../../pages/catalogue/CatalogueGrid.tsx'
+import LanguageMenu from '../../../pages/catalogue/LanguageMenu.tsx'
+import { getLanguage } from '../../../lib/i18n.ts'
+import { languagesOf } from '../../../lib/languages.ts'
 import { showSaved } from '../../../lib/toast.ts'
 import { isYoung, useProfiles } from '../../../lib/profiles.ts'
 import { useSourceEngagement, useSourceStatuses } from '../../../lib/settings-data.ts'
@@ -61,12 +64,14 @@ const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void, bare: b
   const actions = useSourceActions({ replace, adding, setAdding, onUnauthorized })
   const [editing, setEditing] = useState<TopicsEdit | null>(null)
   const [sort, setSort] = useState<CatalogueSort>('az')
+  const [lang, setLang] = useState<string | null>(null)
 
   // « Mes sources » only: the others are in the catalogue.
   const mine = sources?.filter(source => !hiddenSources.includes(source.id))
-  const list = filterSources({ sources: mine, topics, hiddenSources, engagement, search, filter, topicFilter })
+  const list = filterSources({ sources: mine, topics, hiddenSources, engagement, search, filter, topicFilter, lang })
+  const languages = languagesOf(mine ?? [], getLanguage())
   const grids = gridsOf(list.shown, sort, id => list.topicsOf(id)[0]?.label ?? '')
-  const browsing = list.chosen === 'all' && list.chosenTopics.length === 0 && !list.wanted
+  const browsing = list.chosen === 'all' && list.chosenTopics.length === 0 && !list.wanted && lang === null
 
   const takeOut = (source: SourceStatus) => {
     setMySources([source.id], false, { quiet: true })
@@ -76,7 +81,21 @@ const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void, bare: b
 
   return {
     ...{ bare, sources, failed, search, setSearch, setFilter, setTopicFilter, adding, setAdding, add, sort, setSort },
-    ...{ reader, asking, setAsking, actions, editing, setEditing, list, grids, browsing, takeOut }
+    ...{
+      reader,
+      asking,
+      setAsking,
+      actions,
+      editing,
+      setEditing,
+      list,
+      grids,
+      browsing,
+      takeOut,
+      lang,
+      setLang,
+      languages
+    }
   }
 }
 
@@ -210,6 +229,14 @@ const SourcesSection = ({ bare = false, topics, layout, onUnauthorized }: Source
         />
         {list.counts && (
           <div className={sourceStyles.filters}>
+            {page.languages.length > 1 && (
+              <LanguageMenu
+                languages={page.languages}
+                value={page.lang}
+                onChange={page.setLang}
+                className={sourceStyles.language}
+              />
+            )}
             <SortMenu value={page.sort} onChange={page.setSort} sorts={NEW_SORTS} />
             <StatusSelect value={list.chosen} counts={list.counts} onChange={page.setFilter} />
             {/* In the catalogue, its sidebar's topics do this. */}

@@ -1,8 +1,9 @@
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown, ListFilter, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../../../api.ts'
 import { useIsPhone } from '../../../lib/use-media.ts'
+import Button from '../../../ui/Button.tsx'
 import Menu, { MenuItem } from '../../../ui/Menu.tsx'
 import TopicIcon from '../../../ui/TopicIcon.tsx'
 import styles from './SourceFilters.module.css'
@@ -17,7 +18,7 @@ interface StatusSelectProps {
   onChange: (value: SourceFilter) => void
 }
 
-// Toutes · Peu ouvertes · En erreur · Masquées, as a select: one capsule, its menu under it. A state with no source
+// Toutes · Peu ouvertes · En erreur, as the sort and the language are: one button with its icon, its menu under it. A state with no source
 // stays in the list, greyed.
 export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => {
   const { t } = useTranslation()
@@ -25,10 +26,9 @@ export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => 
   const button = useRef<HTMLButtonElement>(null)
   return (
     <div className={styles.select}>
-      <button
+      <Button
         ref={button}
-        type="button"
-        className={styles.trigger}
+        icon={ListFilter}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('sources.filterValue', { value: t(`sources.filters.${value}`) })}
@@ -36,8 +36,7 @@ export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => 
       >
         {t(`sources.filters.${value}`)}
         <span className={styles.count}>{counts[value]}</span>
-        <ChevronDown size={16} className={styles.chevron} aria-hidden="true" />
-      </button>
+      </Button>
       <Menu
         open={open}
         onClose={refocus => {
@@ -45,6 +44,7 @@ export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => 
           if (refocus) button.current?.focus()
         }}
         label={t('sources.filter')}
+        align="end"
       >
         {SOURCE_FILTERS.map(key => (
           <MenuItem
