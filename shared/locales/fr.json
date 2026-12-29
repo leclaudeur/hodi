@@ -1484,7 +1484,7 @@
       "sent": "Message envoyé à {{admin}}",
       "failed": "Le message n’est pas parti. Réessaie dans un instant.",
       "publicTitle": "Un ticket GitHub est public",
-      "publicNote": "N’y mets ni nom, ni e-mail, ni adresse de serveur. Pour un message privé, écris un e-mail.",
+      "publicNote": "N’y mets ni nom, ni e-mail, ni adresse de serveur.",
       "mail": "Écrire un e-mail",
       "github": "Ouvrir sur GitHub",
       "mine": "Mes signalements",

@@ -1484,7 +1484,7 @@
       "sent": "Message sent to {{admin}}",
       "failed": "The message was not sent. Try again in a moment.",
       "publicTitle": "A GitHub issue is public",
-      "publicNote": "Leave out names, e-mails and server addresses. For a private message, send an e-mail.",
+      "publicNote": "Leave out names, e-mails and server addresses.",
       "mail": "Send an e-mail",
       "github": "Open on GitHub",
       "mine": "My reports",
