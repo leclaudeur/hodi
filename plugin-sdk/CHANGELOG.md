@@ -15,6 +15,10 @@ and never touch `version`; a small release pull request raises `version` and mov
 - `ReaderButton`'s `done` no longer changes the button's look: a done action still opens something, and the greyed
   border read as disabled. Say the state in the label and the icon.
 
+### Security
+
+- `tar` moves to 8.2.0: `hodi-plugin build` packs with a version free of its 7.x advisories.
+
 ## [1.0.0-beta.8] - 2026-12-23
 
 Needs a Hodi released after 1.0.0-beta.14: an older one refuses a plugin built with this version. Plugins built with
