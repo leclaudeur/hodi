@@ -11,6 +11,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 ### Changed
 
 - **Adding a child starts with its type**: Teen, or Child shown as coming soon, then the name, photo and colour, then the password.
+- **Report a problem warns in a blue notice** that a GitHub issue is public, above the server admin's two buttons.
 
 ## [1.0.0-beta.16] - 2026-12-29
 
