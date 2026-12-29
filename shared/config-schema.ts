@@ -196,7 +196,14 @@ export const CONFIG_SCHEMA = {
     reportsPerDay: 'count',
     reportHandledKeptFor: 'duration'
   },
-  bugReports: { messageMaxLength: 'count', reportsPerDay: 'count', handledKeptFor: 'duration' },
+  bugReports: {
+    messageMaxLength: 'count',
+    reportsPerDay: 'count',
+    handledKeptFor: 'duration',
+    errorsKept: 'count',
+    errorMaxLength: 'count',
+    detailMaxLength: 'count'
+  },
   young: {
     dailyMinutesMin: 'count',
     dailyMinutesMax: 'count',

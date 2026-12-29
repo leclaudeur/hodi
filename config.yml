@@ -454,6 +454,11 @@ bug_reports:
   reports_per_day: 5
   # How long a handled report stays in « Mes signalements ».
   handled_kept_for: 30d
+  # The page's last errors a report can carry, and the characters kept of each.
+  errors_kept: 5
+  error_max_length: 300
+  # Characters kept of each other detail (version, browser, screen, language).
+  detail_max_length: 120
 
 # Teens and children: what a parent may choose.
 young:

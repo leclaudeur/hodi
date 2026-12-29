@@ -10,9 +10,9 @@ export const REPORTS_PER_DAY = CONFIG.bugReports.reportsPerDay
 const HANDLED_KEPT_MS = CONFIG.bugReports.handledKeptFor
 const DAY_MS = 24 * 60 * 60 * 1000
 // A detail is a short line, and a few of the page's last errors.
-const DETAIL_MAX_LENGTH = 120
-const ERROR_MAX_LENGTH = 300
-const MAX_ERRORS = 5
+const DETAIL_MAX_LENGTH = CONFIG.bugReports.detailMaxLength
+const ERROR_MAX_LENGTH = CONFIG.bugReports.errorMaxLength
+const MAX_ERRORS = CONFIG.bugReports.errorsKept
 
 export interface BugDetails {
   version: string
@@ -115,6 +115,7 @@ export class BugReportStore {
 
   // This account's own, the latest first; a handled one leaves after a while.
   mine(userId: number, now: number): BugReport[] {
+    // The only place a handled report is shown, so the place it is forgotten: no timer needed.
     this.#db.prepare('DELETE FROM bug_reports WHERE handled_at < ?').run(now - HANDLED_KEPT_MS)
     return (
       this.#db
