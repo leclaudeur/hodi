@@ -131,6 +131,8 @@ export class PluginStore {
       this.#db.prepare('DELETE FROM account_logins WHERE plugin_id = ?').run(id)
       // The accounts it made stay, as anyone's, and none stays suspended with no one left to resume it.
       this.#db.prepare('UPDATE users SET made_by_plugin = NULL, suspended_at = NULL WHERE made_by_plugin = ?').run(id)
+      // Its invitations' codes work no more: the account one would make has no plugin to belong to.
+      this.#db.prepare('DELETE FROM sign_in_codes WHERE made_by_plugin = ?').run(id)
       this.#db.prepare('DELETE FROM plugin_ai_off WHERE plugin_id = ?').run(id)
       // Its data is gone with it: nothing is left for it to forget.
       this.#db.prepare('DELETE FROM plugin_erasures WHERE plugin_id = ?').run(id)

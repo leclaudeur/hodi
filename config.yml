@@ -594,6 +594,8 @@ plugins:
   dev_requests_per_minute: 60
   # Rows a plugin shows in the weekly report.
   report_rows: 8
+  # The longest a plugin's invitation code (ctx.accounts.invite) may work, in whole days.
+  invite_max: 30d
   # App: a plugin's page waits this long for its code.
   load_timeout: 5s
 

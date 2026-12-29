@@ -1,3 +1,4 @@
+import type { PluginRegistry } from '../../plugins/registry.ts'
 import { AccountAiStore } from '../../db/account-ai-store.ts'
 import type { AiProvider } from '../../news/ai-providers.ts'
 import { mkdtempSync, writeFileSync } from 'node:fs'
@@ -45,7 +46,10 @@ export const FAKE_AI: AiProvider = {
 
 // « Chez nous »: Antho, its admin and the server's, Sam, an adult with an account, and Léa, a child. withUsers: each
 // profile's own data too (preferences, reading), for the tests that read them through the app.
-export const startHousehold = async ({ withUsers = false } = {}) => {
+export const startHousehold = async ({
+  withUsers = false,
+  plugins
+}: { withUsers?: boolean; plugins?: (db: ReturnType<typeof openDatabase>) => Promise<PluginRegistry> } = {}) => {
   const db = openDatabase(':memory:')
   const webDir = mkdtempSync(path.join(tmpdir(), 'hodi-web-'))
   writeFileSync(path.join(webDir, 'index.html'), '<!doctype html><title>Hodi</title>')
@@ -63,6 +67,7 @@ export const startHousehold = async ({ withUsers = false } = {}) => {
   const accounts = new UserAccountStore(db)
   const profiles = new ProfileStore(db)
   const accountAi = new AccountAiStore(db)
+  const registry = plugins ? await plugins(db) : undefined
   const server = createApp(config, {
     news: new NewsService(parseCatalog('topics:\n  - id: monde\n    label: Monde\n    sources: []\n'), {
       fetchText: fakeFetch({}).fetchText,
@@ -77,6 +82,7 @@ export const startHousehold = async ({ withUsers = false } = {}) => {
     accountData: new AccountDataStore(db),
     codes: new SignInCodeStore(db, config.sessionSecret),
     throttle: new LoginThrottle(5, 60_000),
+    ...(registry ? { plugins: registry } : {}),
     ...(withUsers ? { users: (id: number) => new UserStore(db, id) } : {})
   }).listen(0)
   await new Promise(resolve => server.once('listening', resolve))
@@ -122,6 +128,9 @@ export const startHousehold = async ({ withUsers = false } = {}) => {
     accountAi,
     profiles,
     users: (id: number) => new UserStore(db, id),
-    close: () => server.close()
+    close: () => {
+      server.close()
+      void registry?.stop()
+    }
   }
 }

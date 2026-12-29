@@ -1567,6 +1567,10 @@ const MIGRATIONS: string[] = [
   CREATE TRIGGER bug_reports_leave_inbox AFTER DELETE ON bug_reports BEGIN
     DELETE FROM server_inbox WHERE important_key = 'bug-report:' || OLD.id AND handled_at IS NULL;
   END;
+  `,
+  // A plugin's invitation (ctx.accounts.invite): the account its code makes is the plugin's, as one it made itself.
+  `
+  ALTER TABLE sign_in_codes ADD COLUMN made_by_plugin TEXT;
   `
 ]
 

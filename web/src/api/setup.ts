@@ -204,7 +204,15 @@ export type CodeProfile = Pick<Profile, 'id' | 'name' | 'color' | 'kind' | 'avat
 
 // A new account brings its own AI: the providers its AI step offers.
 export type CodeUse =
-  | { kind: 'invite'; invitedBy: CodeProfile | null; providers: AiProviderInfo[] }
+  // email: the address the invitation went to, which the account step starts with; emailLocked for a plugin's
+  // invitation (the public site's « Créer un compte »), which checked it.
+  | {
+      kind: 'invite'
+      invitedBy: CodeProfile | null
+      email: string | null
+      emailLocked: boolean
+      providers: AiProviderInfo[]
+    }
   | { kind: 'profile'; profile: CodeProfile; providers: AiProviderInfo[] }
   | { kind: 'reset'; profile: CodeProfile }
 
