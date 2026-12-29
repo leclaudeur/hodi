@@ -9,11 +9,9 @@
   min-width: 0;
 }
 
-.count {
-  color: var(--text-3);
-  font-weight: 400;
-  font-family: var(--font-mono);
-  font-size: 11px;
+/* Right after the label, not pushed to the button's end as in a menu. */
+.select .count {
+  margin-left: 0;
 }
 
 .chevron {
