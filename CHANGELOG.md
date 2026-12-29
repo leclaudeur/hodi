@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.16] - 2026-12-29
+
+Video channels are filed under the topics, with a play mark on their logo, and the catalogue fixes found while testing
+beta.15. Plugins built for beta.15 keep running.
+
 ### Added
 
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
@@ -857,7 +862,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...HEAD
+[1.0.0-beta.16]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...v1.0.0-beta.16
 [1.0.0-beta.15]: https://github.com/leclaudeur/hodi/compare/e7582b1...v1.0.0-beta.15
 [1.0.0-beta.14]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.13...e7582b1
 [1.0.0-beta.13]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.12...v1.0.0-beta.13
