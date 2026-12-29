@@ -17,6 +17,7 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   lists them from every topic, with a By topic sort.
 - **Requests in the catalogue**: a teen follows its requests and their answers in My requests, a parent answers them
   in Requests, which the notification on top of Settings opens: right on each card, with its site and its topic.
+- **Two new topics in the catalogue: Manga & Anime and Cybersecurity**, with 13 French and English sources.
 
 ### Changed
 
