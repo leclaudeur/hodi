@@ -2,6 +2,7 @@
 // live; the code reads them as CONFIG (server/fixed-config.ts, web/src/lib/config.ts), durations in milliseconds and
 // sizes in bytes.
 
+import { APP_SCHEMA } from './config-schema-app.ts'
 import { PLUGIN_SCHEMA } from './config-schema-plugins.ts'
 
 export type ConfigKind = 'count' | 'ratio' | 'duration' | 'size' | 'text' | 'list'
@@ -263,43 +264,7 @@ export const CONFIG_SCHEMA = {
     maxSourcesDefault: 'count'
   },
   ...PLUGIN_SCHEMA,
-  app: {
-    frontPagePollEvery: 'duration',
-    frontPagePolls: 'count',
-    frontPageStaleAfter: 'duration',
-    dayFeedPollEvery: 'duration',
-    dayFeedPolls: 'count',
-    dayFeedStaleAfter: 'duration',
-    dailySummaryPollEvery: 'duration',
-    dailySummaryPolls: 'count',
-    followedPollEvery: 'duration',
-    followedPolls: 'count',
-    followedVideoWindow: 'duration',
-    searchPollEvery: 'duration',
-    searchPolls: 'count',
-    searchDebounce: 'duration',
-    searchMinLength: 'count',
-    userStateRefreshAfter: 'duration',
-    sharesRefreshEvery: 'duration',
-    serverInboxRefreshEvery: 'duration',
-    listenStaleAfter: 'duration',
-    offlineKept: 'count',
-    offlineStartDelay: 'duration',
-    savedTexts: 'count',
-    summaries: 'count',
-    summariesMaxAge: 'duration',
-    recentSearches: 'count',
-    seenStories: 'count',
-    seenStoriesSendAfter: 'duration',
-    photoSide: 'count',
-    photoQuality: 'ratio',
-    photoPickedMaxSize: 'size',
-    handleCheckDelay: 'duration',
-    warmDelay: 'duration',
-    speechKeepAlive: 'duration',
-    dailySummaryFreshFor: 'duration',
-    restartWait: 'duration'
-  }
+  ...APP_SCHEMA
 } as const satisfies Record<string, Record<string, ConfigKind>>
 
 type ValueOf<K> = K extends 'text' ? string : K extends 'list' ? string[] : number

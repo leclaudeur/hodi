@@ -758,3 +758,9 @@ app:
   speech_keep_alive: 10s
   # How long the app waits for Hodi to come back after a plugin change restarts it.
   restart_wait: 60s
+  # The guided tour: it steps back once what to press stays away this long, says « Passer » alone once a target never
+  # comes, waits this long for a page's own target before its way round, and shows « Ajoutée » this long in a dialog.
+  tour_away_after: 500ms
+  tour_missing_after: 1200ms
+  tour_via_wait: 300ms
+  tour_added_pause: 900ms

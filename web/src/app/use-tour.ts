@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { TOPICS_CHANGED } from '../api.ts'
+import { CONFIG } from '../lib/config.ts'
 import { getPreferences, updatePreferences } from '../lib/preferences.ts'
 import { goToTourStep } from '../lib/tour.ts'
 import type { Step } from './tour-steps.ts'
@@ -7,12 +8,12 @@ import type { Step } from './tour-steps.ts'
 // Room around what to press.
 export const HOLE_PADDING = 6
 // A page or a dialog takes a moment to open: the tour steps back only once it stays away.
-const AWAY_MS = 500
-const ADDED_PAUSE_MS = 900
+const AWAY_MS = CONFIG.app.tourAwayAfter
+const ADDED_PAUSE_MS = CONFIG.app.tourAddedPause
 // A page just opened draws its lists a moment later: the way round waits that long, or it would flash before them.
-const VIA_MS = 300
+const VIA_MS = CONFIG.app.tourViaWait
 // A target that hasn't come after this long won't: the bubble shows anyway, with "Passer".
-const MISSING_MS = 1200
+const MISSING_MS = CONFIG.app.tourMissingAfter
 
 const shownTarget = (selector: string) =>
   [...document.querySelectorAll(selector)].find(element => {
