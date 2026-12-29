@@ -43,8 +43,27 @@
   background: var(--choice-on);
 }
 
+/* Not ready yet: there, but faded, and nothing happens on a press. */
+.choice:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.soon {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 @media (hover: hover) {
-  .choice[aria-checked='false']:hover {
+  .choice[aria-checked='false']:not(:disabled):hover {
     background: var(--choice-on);
   }
 }

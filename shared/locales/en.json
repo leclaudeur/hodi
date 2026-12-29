@@ -1404,6 +1404,7 @@
     "household": {
       "wrongPassword": "The current password is wrong.",
       "passwordFailed": "The password could not be changed. Try again in a moment.",
+      "soon": "Soon",
       "passwordTitle": "Change the password",
       "currentPassword": "Current password",
       "newPassword": "New password",
