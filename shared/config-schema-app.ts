@@ -1,0 +1,46 @@
+import type { ConfigKind } from './config-schema.ts'
+
+// config.yml's app group: how often the web app polls, what it keeps on the device and how its guided tour waits.
+export const APP_SCHEMA = {
+  app: {
+    frontPagePollEvery: 'duration',
+    frontPagePolls: 'count',
+    frontPageStaleAfter: 'duration',
+    dayFeedPollEvery: 'duration',
+    dayFeedPolls: 'count',
+    dayFeedStaleAfter: 'duration',
+    dailySummaryPollEvery: 'duration',
+    dailySummaryPolls: 'count',
+    followedPollEvery: 'duration',
+    followedPolls: 'count',
+    followedVideoWindow: 'duration',
+    searchPollEvery: 'duration',
+    searchPolls: 'count',
+    searchDebounce: 'duration',
+    searchMinLength: 'count',
+    userStateRefreshAfter: 'duration',
+    sharesRefreshEvery: 'duration',
+    serverInboxRefreshEvery: 'duration',
+    listenStaleAfter: 'duration',
+    offlineKept: 'count',
+    offlineStartDelay: 'duration',
+    savedTexts: 'count',
+    summaries: 'count',
+    summariesMaxAge: 'duration',
+    recentSearches: 'count',
+    seenStories: 'count',
+    seenStoriesSendAfter: 'duration',
+    photoSide: 'count',
+    photoQuality: 'ratio',
+    photoPickedMaxSize: 'size',
+    handleCheckDelay: 'duration',
+    warmDelay: 'duration',
+    speechKeepAlive: 'duration',
+    dailySummaryFreshFor: 'duration',
+    restartWait: 'duration',
+    tourAwayAfter: 'duration',
+    tourMissingAfter: 'duration',
+    tourViaWait: 'duration',
+    tourAddedPause: 'duration'
+  }
+} as const satisfies Record<string, Record<string, ConfigKind>>
