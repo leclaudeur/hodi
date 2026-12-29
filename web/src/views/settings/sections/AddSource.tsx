@@ -8,8 +8,7 @@ import {
   type TopicInfo,
   UnauthorizedError,
   addSource,
-  findSource,
-  getListen
+  findSource
 } from '../../../api.ts'
 import { readingLine } from '../../../lib/found-source.ts'
 import Button from '../../../ui/Button.tsx'
@@ -17,7 +16,6 @@ import Chip from '../../../ui/Chip.tsx'
 import FormStatus from '../../../ui/FormStatus.tsx'
 import StatusLine from '../../../ui/StatusLine.tsx'
 import TextField from '../../../ui/TextField.tsx'
-import TopicCapsule from '../../../ui/TopicCapsule.tsx'
 import styles from '../Settings.module.css'
 import addStyles from './AddSource.module.css'
 import TopicField from './TopicField.tsx'
@@ -43,9 +41,7 @@ const useAddSource = ({ topicHint = null, onAdded, onUnauthorized }: Omit<AddSou
   const [link, setLink] = useState('')
   const [searching, setSearching] = useState(false)
   const [found, setFound] = useState<FindSourceResult | null>(null)
-  // Where videos go: the sections of Vidéos.
-  const [sections, setSections] = useState<{ id: string; label: string }[]>([])
-  // Articles go to one topic or several, videos to one section.
+  // Articles go to one topic or several, channels to one.
   const [targets, setTargets] = useState<string[]>([])
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,10 +61,7 @@ const useAddSource = ({ topicHint = null, onAdded, onUnauthorized }: Omit<AddSou
     try {
       const result = await findSource(link.trim())
       setFound(result)
-      if (result.status === 'ok' && result.source.kind === 'article' && topicHint) setTargets([topicHint])
-      if (result.status === 'ok' && result.source.kind !== 'article' && sections.length === 0) {
-        setSections((await getListen()).sections.map(({ id, label }) => ({ id, label })))
-      }
+      if (result.status === 'ok' && topicHint) setTargets([topicHint])
     } catch (failure) {
       fail(failure, t(notFound('failed')))
     } finally {
@@ -98,36 +91,26 @@ const useAddSource = ({ topicHint = null, onAdded, onUnauthorized }: Omit<AddSou
     }
   }
 
-  return { link, setLink, searching, found, sections, targets, setTargets, adding, error, search, add }
+  return { link, setLink, searching, found, targets, setTargets, adding, error, search, add }
 }
 
 type AddSourceState = ReturnType<typeof useAddSource>
 
-// Which topics a found site goes to, or which section of Vidéos a channel, then « Ajouter ».
+// Which topics a found site goes to, or which one a channel, then « Ajouter ».
 const TargetChoice = ({ found, topics, state }: { found: Found; topics: TopicInfo[]; state: AddSourceState }) => {
   const { t } = useTranslation()
   const { targets, setTargets, adding } = state
   const article = found.source.kind === 'article'
   return (
     <>
-      <h3 className={styles.label}>{t(article ? 'addSource.whichTopics' : 'addSource.whichSection')}</h3>
-      {article ? (
-        <TopicField topics={topics} selected={targets} onChange={setTargets} label={t('addSource.topics')} />
-      ) : (
-        <div className={addStyles.choices}>
-          {state.sections.map(choice => (
-            <TopicCapsule
-              key={choice.id}
-              topicId={choice.id}
-              label={choice.label}
-              size="filter"
-              selected={targets.includes(choice.id)}
-              // A second click takes the choice back.
-              onClick={() => setTargets(targets.includes(choice.id) ? [] : [choice.id])}
-            />
-          ))}
-        </div>
-      )}
+      <h3 className={styles.label}>{t(article ? 'addSource.whichTopics' : 'addSource.whichTopic')}</h3>
+      <TopicField
+        topics={topics}
+        selected={targets}
+        onChange={setTargets}
+        label={t('addSource.topics')}
+        {...(article ? {} : { max: 1 })}
+      />
       <div className={addStyles.actions}>
         <span className={addStyles.count}>
           {found.limit === null

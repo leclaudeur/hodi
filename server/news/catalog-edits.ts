@@ -2,7 +2,7 @@ import type { Catalog, Source, Topic } from './catalog.ts'
 
 // The server's catalogue changed from Sources: the in-memory lists the feeds and topics are read from.
 
-// A source added: listed with its topics (or its section of "Vidéos") from now on. False when one is unknown.
+// A source added: listed with its topics (a channel with one, on Videos) from now on. False when one is unknown.
 export const addToCatalog = (catalog: Catalog, source: Source, section: 'topic' | 'listen', sectionIds: string[]) => {
   const groups: { id: string; sources: Source[] }[] = section === 'topic' ? catalog.topics : catalog.listen
   const targets = sectionIds.map(id => groups.find(candidate => candidate.id === id))

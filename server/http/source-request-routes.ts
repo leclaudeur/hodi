@@ -128,8 +128,7 @@ export const sourceRequestRoutes = ({
     if (parentsOnly(response)) response.json({ requests: pending() })
   })
 
-  // accept: true or false; topicIds: where a source new to the household goes (Monde unless said). A channel goes to
-  // a section of "Vidéos" (Divers unless said).
+  // accept: true or false; topicIds: where a source new to the household goes (Monde unless said), a channel too.
   router.post('/:id', (request, response) => {
     if (!parentsOnly(response)) return
     const entry = youth.request(idParam(request.params.id))
@@ -141,9 +140,8 @@ export const sourceRequestRoutes = ({
       return
     }
     const section = entry.source.kind === 'video' ? 'listen' : 'topic'
-    const fallback = section === 'listen' ? 'other' : 'world'
-    const known = new Set((section === 'listen' ? news.catalog.listen : news.catalog.topics).map(group => group.id))
-    const topics = topicIds ?? [known.has(fallback) ? fallback : [...known][0]!]
+    const known = new Set(news.catalog.topics.map(topic => topic.id))
+    const topics = topicIds ?? [known.has('world') ? 'world' : [...known][0]!]
     if (typeof accept !== 'boolean' || topics.length === 0 || topics.some(id => !known.has(id))) {
       response.status(400).json({ error: 'bad_request' })
       return

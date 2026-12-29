@@ -12,10 +12,12 @@ interface TopicFieldProps {
   selected: string[]
   onChange: (ids: string[]) => void
   label: string
+  // A channel goes under one topic only.
+  max?: number
 }
 
 // A source's topics, as tags in their colours.
-const TopicField = ({ topics, selected, onChange, label }: TopicFieldProps) => {
+const TopicField = ({ topics, selected, onChange, label, max = MAX_SOURCE_TOPICS }: TopicFieldProps) => {
   const { t, i18n } = useTranslation()
   // A-Z in the reader's language, as every other list of themes to pick from.
   const sorted = [...topics].sort((a, b) => a.label.localeCompare(b.label, i18n.language))
@@ -33,7 +35,7 @@ const TopicField = ({ topics, selected, onChange, label }: TopicFieldProps) => {
       label={label}
       placeholder={t('addSource.typeTopic')}
       morePlaceholder={t('addSource.anotherTopic')}
-      max={MAX_SOURCE_TOPICS}
+      max={max}
     />
   )
 }

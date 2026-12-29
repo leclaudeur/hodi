@@ -29,6 +29,8 @@ export interface SourceStatus {
   official?: true
   // How many people read it, once there are enough of them (source-view-routes.ts).
   readers?: number
+  // A channel's « Écouter et regarder » theme (source-view-routes.ts).
+  section?: { id: string; label: string }
 }
 
 // reader: opens in the reader. link: summary only, read on the site (source with reader: false).

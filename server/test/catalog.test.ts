@@ -13,8 +13,7 @@ topics:
         url: https://korben.info/feed
         domains: [korben.info]
 listen:
-  - id: actu
-    label: Actu
+  - id: tech
     sources:
       - id: yt-test
         name: Test
@@ -105,6 +104,25 @@ describe('parseCatalog', () => {
     assert.equal(korben('').topics[0]?.sources[0]?.base, undefined)
     assert.throws(() => korben('        base: true'), /base: expected a list/)
     assert.throws(() => korben('        base: [nl]'), /base\[0\]: expected one of fr, en/)
+  })
+
+  it('files channels under the topics: one section per topic, named after it', () => {
+    const catalog = parseCatalog(
+      valid.replace('listen:', '  - id: world\n    label: { fr: Monde, en: World }\n    sources: []\nlisten:')
+    )
+
+    assert.deepEqual(
+      catalog.listen.map(section => [section.id, section.label, section.sources.length]),
+      [
+        ['tech', 'Tech', 1],
+        ['world', 'Monde', 0]
+      ]
+    )
+    assert.deepEqual(catalog.listen[1]?.labels, { fr: 'Monde', en: 'World' })
+    assert.throws(
+      () => parseCatalog(valid.replace('  - id: tech\n    sources:', '  - id: actu\n    sources:')),
+      /listen\[0\]\.id: expected the id of a topic/
+    )
   })
 
   it('loads the sources.yml shipped with the app, with base sources in each language', () => {

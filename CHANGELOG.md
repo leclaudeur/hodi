@@ -8,6 +8,25 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Added
+
+- **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
+
+### Changed
+
+- **Video channels are filed under the topics**: the Videos page's sections are topics, a new channel can go under
+  any of them, and the catalogue lists each channel on its topic's page. The Other section is gone: its channels moved
+  to Science and Culture.
+
+### Fixed
+
+- **A video channel's card shows its topic as its tag** (Film & TV, Gaming…), in My sources and the catalogue, and
+  What’s new sorts it under that name by topic.
+- **Every row of source cards is as tall as the tallest card**, so a card without a topic or a hint no longer makes
+  its row shorter.
+- **Opening a dialog no longer slides the header and the sidebar away** behind it, in the browsers that lock the page
+  under a dialog themselves.
+
 ## [1.0.0-beta.15] - 2026-12-29
 
 The catalogue holds all source management: My sources, What’s new and Requests come first. Everything the beta.14 test runs

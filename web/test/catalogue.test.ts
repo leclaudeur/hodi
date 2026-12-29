@@ -94,6 +94,22 @@ describe('the catalogue', () => {
     expect(newIds('topic')).toEqual(['alpha', 'zeta', 'blog'])
   })
 
+  it("files a channel under its Videos section's topic, by name for Par thème", () => {
+    const fresh = catalogueOf({
+      sources: [
+        status('blog', { isNew: true }),
+        status('chan', { isNew: true, kind: 'video', section: { id: 'film-tv', label: 'Films / Séries' } })
+      ],
+      proposals: [],
+      topics: [{ id: 'tech', label: 'Tech', sources: [{ id: 'blog', name: 'blog' }] }],
+      hiddenSources: []
+    })
+    expect(fresh.find(entry => entry.id === 'chan')?.topicIds).toEqual(['film-tv'])
+    expect(entriesOf(fresh, { topicId: 'film-tv', language: 'fr' }).map(entry => entry.id)).toEqual(['chan'])
+    const sorted = newEntriesOf(fresh, { language: 'fr', sort: 'topic', topicLabel: () => 'Tech' })
+    expect(sorted.map(entry => entry.id)).toEqual(['chan', 'blog'])
+  })
+
   it('writes a count of readers short', () => {
     expect(readersCount(35, 'fr')).toBe('35')
     expect(readersCount(1100, 'fr')).toBe('1,1 k')

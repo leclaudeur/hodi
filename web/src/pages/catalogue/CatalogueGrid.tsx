@@ -72,16 +72,15 @@ interface CardProps {
 // accent and Retirer in its footer.
 const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }: CardProps) => {
   const { t } = useTranslation()
-  const { topic, moreTopics } = cardTopicOf(
-    entry.topicIds.flatMap(id => topics.filter(candidate => candidate.id === id)),
-    [current]
-  )
+  const found = entry.topicIds.flatMap(id => topics.filter(candidate => candidate.id === id))
+  const { topic, moreTopics } = cardTopicOf(found.length === 0 && entry.section ? [entry.section] : found, [current])
   return (
     <SourceCard
       sourceId={entry.id}
       name={entry.name}
       topic={topic}
       moreTopics={moreTopics}
+      video={entry.kind !== 'article'}
       corner={<SourceReaders readers={entry.readers} />}
       // Not on Nouveautés, where every source is.
       flag={<NewFlag shown={!dated && isNew(entry)} />}

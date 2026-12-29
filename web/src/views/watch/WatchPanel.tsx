@@ -113,9 +113,7 @@ const WatchPanel = ({ itemId, layout, onBack, onUnauthorized }: WatchPanelProps)
       )}
 
       <header className={styles.header}>
-        {found && found.sectionId !== 'other' && (
-          <TopicCapsule topicId={found.sectionId} label={found.sectionLabel} href={null} />
-        )}
+        {found && <TopicCapsule topicId={found.sectionId} label={found.sectionLabel} href={null} />}
         <h1 className={styles.title}>{item.title}</h1>
         <p className={styles.byline}>
           <span className={styles.channel}>

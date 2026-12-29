@@ -83,8 +83,7 @@ topics:
     label: Monde
     sources: []
 listen:
-  - id: actu
-    label: Actu
+  - id: world
     sources:
       - id: yt-test
         name: Test
@@ -471,7 +470,7 @@ describe('app', () => {
       sections: { id: string; label: string; items: unknown[] }[]
       sources: { id: string; ok: boolean }[]
     }
-    assert.deepEqual(listen.sections, [{ id: 'actu', label: 'Actu', items: [] }])
+    assert.deepEqual(listen.sections, [{ id: 'world', label: 'Monde', items: [] }])
     assert.deepEqual(listen.sources, [
       {
         id: 'yt-test',
@@ -486,13 +485,20 @@ describe('app', () => {
       }
     ])
 
-    const sources = (await (await get('/sources')).json()) as { sources: { id: string; ok: boolean }[] }
+    const sources = (await (await get('/sources')).json()) as {
+      sources: { id: string; ok: boolean; section?: { id: string; label: string } }[]
+    }
     assert.deepEqual(
       sources.sources.map(source => [source.id, source.ok]),
       [
         ['bx1', true],
         ['yt-test', false]
       ]
+    )
+    // A channel is in no topic: its « Écouter et regarder » theme is its card's tag.
+    assert.deepEqual(
+      sources.sources.map(source => source.section),
+      [undefined, { id: 'world', label: 'Monde' }]
     )
   })
 

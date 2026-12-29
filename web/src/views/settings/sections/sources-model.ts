@@ -37,7 +37,12 @@ export const filterSources = ({
   filter,
   topicFilter
 }: FilterInput) => {
-  const topicsOf = (sourceId: string) => topicsOfSource(topics, sourceId)
+  // A channel is in no topic: its « Écouter et regarder » theme stands in.
+  const topicsOf = (sourceId: string): TopicInfo[] => {
+    const found = topicsOfSource(topics, sourceId)
+    const section = found.length === 0 ? sources?.find(source => source.id === sourceId)?.section : undefined
+    return section ? [{ ...section, sources: [] }] : found
+  }
   const hidden = (id: string) => hiddenSources.includes(id)
   const lowOf = (id: string) => {
     const row = engagement?.sources.find(candidate => candidate.id === id)

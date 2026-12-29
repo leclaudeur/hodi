@@ -1,5 +1,5 @@
 # ==========================================
-# Hodi sources: the themes, their sources, and the channels of "Écouter et regarder".
+# Hodi sources: the themes, their sources, and the channels of the Videos page.
 # Every field is described in docs/sources.md ("Fields"); in short:
 #
 # topics: one tab per theme.
@@ -18,8 +18,9 @@
 #       (Réglages > Profils > Gérer > Sources).
 #     young_base: [teen, child]: these young profiles start with it turned on (it is in their catalogue too).
 #     adults: false: made for young readers, never suggested to the adults.
-# listen: "Écouter et regarder", one section per theme (id, label, sources), with YouTube channels (kind: video,
-#   the default here) and podcasts (kind: podcast), from the last 60 days. YouTube Shorts are left out.
+# listen: the Videos page, one section per theme (id: a theme's id above, which names it; sources), with YouTube
+#   channels (kind: video, the default here) and podcasts (kind: podcast), from the last 60 days. YouTube Shorts are
+#   left out.
 #
 # The file fills the database once, when the household is set up: later edits to its feeds change nothing on an
 # existing install (a renamed theme shows after `docker compose restart app`). After an edit, run `npm run sources:list` to update docs/source-list.md.
@@ -802,7 +803,6 @@ topics:
 
 listen:
   - id: film-tv
-    label: { fr: Films / Séries, en: Film & TV }
     sources:
       # Followed
       - id: yt-mestre-thibaut
@@ -852,7 +852,6 @@ listen:
         lang: en
 
   - id: gaming
-    label: { fr: Jeux vidéo, en: Gaming }
     sources:
       # Followed
       - id: yt-ign
@@ -903,7 +902,6 @@ listen:
         lang: en
 
   - id: science
-    label: Science
     sources:
       # Followed
       - id: yt-max-bird
@@ -928,9 +926,11 @@ listen:
       - id: yt-scilabus
         name: Scilabus
         url: https://www.youtube.com/feeds/videos.xml?channel_id=UCeR8BYZS7IHYjk_9Mh5JgkA
+      - id: yt-astre
+        name: ASTRE
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYh5Fx5M2_yl7sFGY4QQDZg
 
   - id: ai
-    label: { fr: IA, en: AI }
     sources:
       # Suggested
       - id: yt-defend-intelligence
@@ -957,7 +957,6 @@ listen:
         lang: en
 
   - id: tech
-    label: Tech
     sources:
       # Followed
       - id: yt-aywen
@@ -1016,8 +1015,7 @@ listen:
         url: https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA
         lang: en
 
-  - id: other
-    label: { fr: Divers, en: Other }
+  - id: culture
     sources:
       # Followed
       - id: yt-what-a-fail
@@ -1026,8 +1024,5 @@ listen:
       - id: yt-ego
         name: EGO
         url: https://www.youtube.com/feeds/videos.xml?channel_id=UCxH16958KSxT4Z9yL_9JYtw
-      - id: yt-astre
-        name: ASTRE
-        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYh5Fx5M2_yl7sFGY4QQDZg
 
   # Podcasts: add them to a section with kind: podcast once their feed URLs are confirmed.

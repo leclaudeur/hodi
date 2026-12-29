@@ -89,7 +89,7 @@ export const sourceListMarkdown = (catalog: Catalog) => {
     ...sections(catalog.topics),
     '## Videos and podcasts',
     '',
-    ...sections(catalog.listen),
+    ...sections(catalog.listen.filter(section => section.sources.length > 0)),
     '[← Back to the sources](sources.md)',
     ''
   ].join('\n')

@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import SourceAvatar from './SourceAvatar.tsx'
@@ -18,6 +19,8 @@ interface SourceCardProps {
   flag?: ReactNode
   // On its logo: what is wrong with it (a feed that fails, a source little read).
   badge?: ReactNode
+  // A video channel: a play round on its logo's other side.
+  video?: boolean
   // Already in Mes sources, in the catalogue: an accent border.
   picked?: boolean
   // Its footer, under a line across the card: the main action on the left, the others on the right.
@@ -36,6 +39,7 @@ const SourceCard = ({
   corner,
   flag,
   badge,
+  video = false,
   picked = false,
   start,
   end
@@ -47,6 +51,16 @@ const SourceCard = ({
       {corner && <span className={styles.corner}>{corner}</span>}
       <span className={styles.logo}>
         <SourceAvatar sourceId={sourceId} sourceName={name} size={44} />
+        {video && (
+          <span
+            className={`${styles.badge} ${styles.video}`}
+            title={t('sourceCard.video')}
+            role="img"
+            aria-label={t('sourceCard.video')}
+          >
+            <Play size={10} fill="currentColor" aria-hidden="true" />
+          </span>
+        )}
         {badge}
       </span>
       <h3 className={styles.name} title={name}>

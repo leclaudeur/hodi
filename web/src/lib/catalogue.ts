@@ -8,6 +8,8 @@ export interface CatalogueEntry {
   name: string
   site: string
   lang: 'fr' | 'en'
+  // A site's articles, or a channel's videos or episodes.
+  kind: SourceStatus['kind']
   description?: string
   readers?: number
   official: boolean
@@ -18,6 +20,8 @@ export interface CatalogueEntry {
   proposal: boolean
   // Came into the catalogue lately (config.yml's sources.new_for, decided by the server).
   isNew?: boolean
+  // A channel's Videos section: its topic, named, for a reader who does not see that topic.
+  section?: { id: string; label: string }
 }
 
 export const NEW_PART = 'new'
@@ -48,20 +52,25 @@ interface CatalogueInput {
 }
 
 export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: CatalogueInput): CatalogueEntry[] => {
-  const topicIdsOf = (id: string) =>
-    topics.filter(topic => topic.sources.some(source => source.id === id)).map(topic => topic.id)
+  // A channel is under its Videos section's topic.
+  const topicIdsOf = (source: SourceStatus) => {
+    const found = topics.filter(topic => topic.sources.some(candidate => candidate.id === source.id))
+    return found.length === 0 && source.section ? [source.section.id] : found.map(topic => topic.id)
+  }
   const followed = sources.map(source => ({
     id: source.id,
     name: source.name,
     site: source.site,
     lang: source.lang,
+    kind: source.kind,
     ...(source.description ? { description: source.description } : {}),
     ...(source.readers ? { readers: source.readers } : {}),
     official: source.official === true,
-    topicIds: topicIdsOf(source.id),
+    topicIds: topicIdsOf(source),
     mine: !hiddenSources.includes(source.id),
     proposal: false,
-    ...(source.isNew ? { isNew: true } : {})
+    ...(source.isNew ? { isNew: true } : {}),
+    ...(source.section ? { section: source.section } : {})
   }))
   const offered = proposals
     .filter(proposal => !sources.some(source => source.id === proposal.id))
@@ -70,6 +79,8 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
       name: proposal.name,
       site: proposal.site,
       lang: proposal.lang,
+      // sources.yml's topics hold sites only.
+      kind: 'article' as const,
       official: true,
       topicIds: [proposal.topicId],
       mine: false,
@@ -99,6 +110,9 @@ export const entriesOf = (
       (topicId === '' || entry.topicIds.includes(topicId)) &&
       (!wanted || foldText(`${entry.name} ${entry.description ?? ''}`).includes(wanted))
   )
+  // A channel goes by its section's name, which is its topic's.
+  const themeOf = (entry: CatalogueEntry) =>
+    entry.section?.label ?? (entry.topicIds[0] === undefined ? '' : topicLabel(entry.topicIds[0]))
   const byName = (a: CatalogueEntry, b: CatalogueEntry) => a.name.localeCompare(b.name, language)
   const byReaders = (a: CatalogueEntry, b: CatalogueEntry) => (a.readers ?? 0) - (b.readers ?? 0)
   const order: Record<CatalogueSort, (a: CatalogueEntry, b: CatalogueEntry) => number> = {
@@ -106,8 +120,7 @@ export const entriesOf = (
     za: (a, b) => byName(b, a),
     popular: (a, b) => byReaders(b, a) || byName(a, b),
     unpopular: (a, b) => byReaders(a, b) || byName(a, b),
-    topic: (a, b) =>
-      topicLabel(a.topicIds[0] ?? '').localeCompare(topicLabel(b.topicIds[0] ?? ''), language) || byName(a, b)
+    topic: (a, b) => themeOf(a).localeCompare(themeOf(b), language) || byName(a, b)
   }
   return [...shown].sort(order[sort])
 }

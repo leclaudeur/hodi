@@ -106,9 +106,10 @@ const Dialog = ({
   useModalLayer(dialog, open, layerId, covered)
 
   // While it is open, only it scrolls: a wheel or a swipe over the page behind (or past the end of its own list) moves
-  // nothing, as the browser alone lets the columns behind scroll on some screens (Safari, a touch screen).
+  // nothing, as the browser alone lets the columns behind scroll on some screens (Safari, a touch screen). The page's
+  // own scroll is locked on the root by styles/base.css: RemoveScroll's lock on the body would unstick the header.
   return (
-    <RemoveScroll enabled={open} ref={dialog} forwardProps allowPinchZoom>
+    <RemoveScroll enabled={open} ref={dialog} forwardProps allowPinchZoom removeScrollBar={false}>
       <dialog
         className={`${styles.dialog} ${styles[size]} ${hasPrevious ? styles.stacked : ''} ${covered ? styles.covered : ''} ${className}`}
         aria-labelledby={title ? titleId : labelledBy}
