@@ -83,6 +83,7 @@ export const SETTINGS_SECTIONS = [
   'plugin',
   'account',
   'shortcuts',
+  'report',
   'about'
 ] as const
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
@@ -101,6 +102,7 @@ const SECTION_SLUGS: Record<SettingsSection, string> = {
   sharing: 'sharing',
   account: 'account',
   shortcuts: 'shortcuts',
+  report: 'report',
   about: 'about'
 }
 

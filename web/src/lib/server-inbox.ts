@@ -3,9 +3,9 @@ import type { InboxItem } from '../api.ts'
 // À traiter: the requests the server asks its admins to act on, by kind for the list's capsules. Once done, a request
 // leaves them for « Traité », the last capsule, where the server keeps it a week.
 
-export type InboxKind = 'source' | 'report' | 'code' | 'plugin'
+export type InboxKind = 'source' | 'report' | 'bug' | 'code' | 'plugin'
 
-export const INBOX_KINDS: InboxKind[] = ['source', 'report', 'code', 'plugin']
+export const INBOX_KINDS: InboxKind[] = ['source', 'report', 'bug', 'code', 'plugin']
 
 // Tout (null), one kind, or what is handled.
 export type InboxFilter = InboxKind | 'handled' | null
@@ -14,7 +14,8 @@ const CORE_KINDS: Record<string, InboxKind> = {
   'core:source-review': 'source',
   'core:source-report': 'report',
   'core:share-report': 'report',
-  'core:code-request': 'code'
+  'core:code-request': 'code',
+  'core:bug-report': 'bug'
 }
 
 // A plugin's own requests are « plugin ».
@@ -52,6 +53,12 @@ export const reviewedSourceOf = (item: Pick<InboxItem, 'url'>) =>
 // The source a report item is about.
 export const reportedSourceOf = (item: Pick<InboxItem, 'url'>) =>
   item.url.startsWith(`${INBOX_PREFIX}report-`) ? item.url.slice(`${INBOX_PREFIX}report-`.length) : null
+
+// The problem report an item is about.
+export const bugReportOf = (item: Pick<InboxItem, 'url'>) => {
+  const match = /^#\/server\/inbox\/bug-(\d+)$/.exec(item.url)
+  return match ? Number(match[1]) : null
+}
 
 // The reported share an item is about.
 export const reportedShareOf = (item: Pick<InboxItem, 'url'>) => {

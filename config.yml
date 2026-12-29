@@ -446,6 +446,15 @@ shares:
   reports_per_day: 5
   report_handled_kept_for: 30d
 
+# Réglages › Signaler un problème.
+bug_reports:
+  # A report's message, in characters.
+  message_max_length: 2000
+  # Reports one account sends in a day.
+  reports_per_day: 5
+  # How long a handled report stays in « Mes signalements ».
+  handled_kept_for: 30d
+
 # Teens and children: what a parent may choose.
 young:
   # Daily time, in minutes: the bounds, the step, and the default.

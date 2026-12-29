@@ -12,6 +12,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
   language filter, named in full, once their sources are in more than one language.
+- **Report a problem**, in Settings: a message, with the technical details it shows in full if you leave them
+  attached, goes to the server's admin, who finds it in To do and can pass it on to Hodi's team on GitHub or by
+  e-mail. My reports shows whether it was read, then handled.
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
 
 ### Changed

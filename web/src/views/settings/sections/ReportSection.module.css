@@ -1,0 +1,46 @@
+/* The message, as the app's fields: their border, colours and type, a few lines tall. */
+.message {
+  width: 100%;
+  min-height: 132px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  outline: none;
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.message::placeholder {
+  color: var(--text-3);
+}
+
+.message:focus {
+  border-color: var(--rust-border);
+}
+
+/* The admin's own report: where it goes, then the two ways, side by side. */
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.public {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons > * {
+  flex: 1 1 0;
+}

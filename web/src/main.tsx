@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { OverlayScrollbars } from 'overlayscrollbars'
 import App from './App.tsx'
+import { watchErrors } from './lib/bug-report.ts'
 import { watchCameFrom } from './lib/came-from.ts'
 import { loadSanitizer, warmDeferred } from './lib/deferred.ts'
 import { languageReady } from './lib/i18n.ts'
@@ -12,6 +13,7 @@ import './styles/index.ts'
 
 warmDeferred([loadSettingsPanel])
 watchCameFrom()
+watchErrors()
 // Opened on an article: its sanitizer comes now, with the article's text, rather than once the reader asks.
 if (location.hash.startsWith('#/article/')) void loadSanitizer().catch(() => {})
 
