@@ -50,9 +50,10 @@ export const useCatalogue = (onUnauthorized: () => void) => {
         showError(t('catalogue.addFailed'))
         return
       }
+      // Told at once: the topics' menu and the guided tour need not wait for the lists below to reload.
+      window.dispatchEvent(new Event(TOPICS_CHANGED))
       replace(await getSources())
       await load()
-      window.dispatchEvent(new Event(TOPICS_CHANGED))
       showSaved(t('catalogue.added', { name: entry.name }))
     } catch (error) {
       if (error instanceof UnauthorizedError) onUnauthorized()
