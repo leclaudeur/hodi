@@ -172,28 +172,24 @@ const SignedIn = ({ status, setStatus }: { status: Status; setStatus: (status: S
     return <TimeUpPage limits={limits.limits} />
   }
 
-  // Mon compte: a page of its own, as the legal pages.
-  if (route.name === 'account') return <AccountPage />
-
-  // The catalogue of the server's sources: a page of its own, as Mon compte. The tour goes through it to add a source.
-  if (route.name === 'catalogue')
-    return (
-      <>
-        <CataloguePage />
-        <Tour />
-      </>
-    )
-
   // The server's admin space: its own layout, none of the app's.
   if (route.name === 'server')
     return <ServerSpace section={route.section} item={route.item} pluginSection={route.plugin} />
 
+  // The tour goes from the app to the catalogue and back: mounted once over them, it keeps its light and its topic.
   return (
     <>
-      <HomePage onLoggedOut={() => setStatus('anonymous')} />
+      <SignedInPage route={route.name} onLoggedOut={() => setStatus('anonymous')} />
       <Tour />
     </>
   )
+}
+
+// Mon compte and the catalogue are pages of their own, as the legal pages; the rest is the app.
+const SignedInPage = ({ route, onLoggedOut }: { route: string; onLoggedOut: () => void }) => {
+  if (route === 'account') return <AccountPage />
+  if (route === 'catalogue') return <CataloguePage />
+  return <HomePage onLoggedOut={onLoggedOut} />
 }
 
 const App = () => {
