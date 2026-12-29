@@ -201,7 +201,7 @@ const Foot = ({ current, step, count, teen, onCheer }: FootProps) => {
 
 interface StepBubbleProps extends FootProps {
   hole: Hole | null
-  roundabout: boolean
+  roundabout: string[] | null
 }
 
 // A step's bubble beside what to press, or alone in the middle when it stays away.
@@ -223,7 +223,7 @@ export const StepBubble = ({ hole, roundabout, ...foot }: StepBubbleProps) => {
         </h2>
       </div>
       <p id="tour-text" className={styles.text}>
-        <Lines text={roundabout && current.via ? current.via.text : current.text} />
+        <Lines text={roundabout ?? current.text} />
       </p>
       <Foot {...foot} />
     </div>
