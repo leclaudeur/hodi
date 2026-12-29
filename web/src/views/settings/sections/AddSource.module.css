@@ -30,12 +30,6 @@
   list-style: disc;
 }
 
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

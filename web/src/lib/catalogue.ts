@@ -20,7 +20,7 @@ export interface CatalogueEntry {
   proposal: boolean
   // Came into the catalogue lately (config.yml's sources.new_for, decided by the server).
   isNew?: boolean
-  // A channel's « Écouter et regarder » theme, its tag as it has no topic.
+  // A channel's Videos section: its topic, named, for a reader who does not see that topic.
   section?: { id: string; label: string }
 }
 
@@ -52,8 +52,11 @@ interface CatalogueInput {
 }
 
 export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: CatalogueInput): CatalogueEntry[] => {
-  const topicIdsOf = (id: string) =>
-    topics.filter(topic => topic.sources.some(source => source.id === id)).map(topic => topic.id)
+  // A channel is under its Videos section's topic.
+  const topicIdsOf = (source: SourceStatus) => {
+    const found = topics.filter(topic => topic.sources.some(candidate => candidate.id === source.id))
+    return found.length === 0 && source.section ? [source.section.id] : found.map(topic => topic.id)
+  }
   const followed = sources.map(source => ({
     id: source.id,
     name: source.name,
@@ -63,7 +66,7 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
     ...(source.description ? { description: source.description } : {}),
     ...(source.readers ? { readers: source.readers } : {}),
     official: source.official === true,
-    topicIds: topicIdsOf(source.id),
+    topicIds: topicIdsOf(source),
     mine: !hiddenSources.includes(source.id),
     proposal: false,
     ...(source.isNew ? { isNew: true } : {}),
@@ -107,9 +110,9 @@ export const entriesOf = (
       (topicId === '' || entry.topicIds.includes(topicId)) &&
       (!wanted || foldText(`${entry.name} ${entry.description ?? ''}`).includes(wanted))
   )
-  // A channel goes by its « Écouter et regarder » theme.
+  // A channel goes by its section's name, which is its topic's.
   const themeOf = (entry: CatalogueEntry) =>
-    entry.topicIds[0] === undefined ? (entry.section?.label ?? '') : topicLabel(entry.topicIds[0])
+    entry.section?.label ?? (entry.topicIds[0] === undefined ? '' : topicLabel(entry.topicIds[0]))
   const byName = (a: CatalogueEntry, b: CatalogueEntry) => a.name.localeCompare(b.name, language)
   const byReaders = (a: CatalogueEntry, b: CatalogueEntry) => (a.readers ?? 0) - (b.readers ?? 0)
   const order: Record<CatalogueSort, (a: CatalogueEntry, b: CatalogueEntry) => number> = {

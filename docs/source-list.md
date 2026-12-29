@@ -220,6 +220,37 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 
 ## Videos and podcasts
 
+### 💻 Tech
+
+- **Aywen** · [channel](https://www.youtube.com/channel/UCZo7D6E3ejS7KpsmpfVRRzw) · YouTube · French
+- **Sebastian Lague** · [channel](https://www.youtube.com/channel/UCmtyQOKKmrMVaKuRXz02jbQ) · YouTube · English
+- **overfl0w** · [channel](https://www.youtube.com/channel/UCKpOpDFWOZQ2QXjDkVU3WTQ) · YouTube · French
+- **Grafikart** · [channel](https://www.youtube.com/channel/UCj_iGliGCkLcHSZ8eqVNPDQ) · YouTube · French
+- **ThinMatrix** · [channel](https://www.youtube.com/channel/UCUkRj4qoT1bsWpE_C8lZYoQ) · YouTube · English
+- **V2F** · [channel](https://www.youtube.com/channel/UCnxEvD2eagj2VgtkFL5wDHA) · YouTube · French
+- **Jojol** · [channel](https://www.youtube.com/channel/UCJy0lX8ThZ7lCtst7JnegWQ) · YouTube · French
+- **FrenchHardware** · [channel](https://www.youtube.com/channel/UCU8_onYYhNxwGUB3hA34C4Q) · YouTube · French
+- **Guillaume** · [channel](https://www.youtube.com/channel/UCDBYphtxNDXGQe5eyHYZ6Fw) · YouTube · French
+- **Mathis et Gauthier** · [channel](https://www.youtube.com/channel/UCQSA6pCffm7epqxFqouL0Xg) · YouTube · French
+- **Micode** · [channel](https://www.youtube.com/channel/UCYnvxJ-PKiGXo_tYXpWAC-w) · YouTube · French
+- **Underscore_** · [channel](https://www.youtube.com/channel/UCWedHS9qKebauVIK2J7383g) · YouTube · French
+- **Benjamin Code** · [channel](https://www.youtube.com/channel/UCLOAPb7ATQUs_nDs9ViLcMw) · YouTube · French
+- **Cocadmin** · [channel](https://www.youtube.com/channel/UCVRJ6D343dX-x730MRP8tNw) · YouTube · French
+- **Monsieur Bidouille** · [channel](https://www.youtube.com/channel/UCSULDz1yaHLVQWHpm4g_GHA) · YouTube · French
+- **Graven** · [channel](https://www.youtube.com/channel/UCIHVyohXw6j2T-83-uLngEg) · YouTube · French
+- **Fireship** · [channel](https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA) · YouTube · English
+
+### 🔬 Science
+
+- **Max Bird** · [channel](https://www.youtube.com/channel/UC-4WUubuVGowG_R7gdgesPA) · YouTube · French
+- **Dr Nozman** · [channel](https://www.youtube.com/channel/UCWnfDPdZw6A23UtuBpYBbAg) · YouTube · French
+- **DirtyBiology** · [channel](https://www.youtube.com/channel/UCtqICqGbPSbTN09K1_7VZ3Q) · YouTube · French
+- **Science Étonnante** · [channel](https://www.youtube.com/channel/UCaNlbnghtwlsGF-KzAFThqA) · YouTube · French
+- **AstronoGeek** · [channel](https://www.youtube.com/channel/UC5X4e8ScZI2AFd_vkjSoyoQ) · YouTube · French
+- **Balade Mentale** · [channel](https://www.youtube.com/channel/UCS_7tplUgzJG4DhA16re5Yg) · YouTube · French
+- **Scilabus** · [channel](https://www.youtube.com/channel/UCeR8BYZS7IHYjk_9Mh5JgkA) · YouTube · French
+- **ASTRE** · [channel](https://www.youtube.com/channel/UCYh5Fx5M2_yl7sFGY4QQDZg) · YouTube · French
+
 ### 🎬 Film & TV
 
 - **Mestre Thibaut** · [channel](https://www.youtube.com/channel/UC2KS7d-AX_qTnazWE1Ey9tA) · YouTube · French
@@ -254,16 +285,6 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **MisterMV** · [channel](https://www.youtube.com/channel/UCus9EeXDcLaCJhVXYd6PJcg) · YouTube · French
 - **Digital Foundry** · [channel](https://www.youtube.com/channel/UC9PBzalIcEQCsiIkq36PyUA) · YouTube · English
 
-### 🔬 Science
-
-- **Max Bird** · [channel](https://www.youtube.com/channel/UC-4WUubuVGowG_R7gdgesPA) · YouTube · French
-- **Dr Nozman** · [channel](https://www.youtube.com/channel/UCWnfDPdZw6A23UtuBpYBbAg) · YouTube · French
-- **DirtyBiology** · [channel](https://www.youtube.com/channel/UCtqICqGbPSbTN09K1_7VZ3Q) · YouTube · French
-- **Science Étonnante** · [channel](https://www.youtube.com/channel/UCaNlbnghtwlsGF-KzAFThqA) · YouTube · French
-- **AstronoGeek** · [channel](https://www.youtube.com/channel/UC5X4e8ScZI2AFd_vkjSoyoQ) · YouTube · French
-- **Balade Mentale** · [channel](https://www.youtube.com/channel/UCS_7tplUgzJG4DhA16re5Yg) · YouTube · French
-- **Scilabus** · [channel](https://www.youtube.com/channel/UCeR8BYZS7IHYjk_9Mh5JgkA) · YouTube · French
-
 ### 🤖 AI
 
 - **Defend Intelligence** · [channel](https://www.youtube.com/channel/UCnEHCrot2HkySxMTmDPhZyg) · YouTube · French
@@ -273,30 +294,9 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **Matthew Berman** · [channel](https://www.youtube.com/channel/UCawZsQWqfGSbCI5yjkdVkTA) · YouTube · English
 - **Two Minute Papers** · [channel](https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg) · YouTube · English
 
-### 💻 Tech
-
-- **Aywen** · [channel](https://www.youtube.com/channel/UCZo7D6E3ejS7KpsmpfVRRzw) · YouTube · French
-- **Sebastian Lague** · [channel](https://www.youtube.com/channel/UCmtyQOKKmrMVaKuRXz02jbQ) · YouTube · English
-- **overfl0w** · [channel](https://www.youtube.com/channel/UCKpOpDFWOZQ2QXjDkVU3WTQ) · YouTube · French
-- **Grafikart** · [channel](https://www.youtube.com/channel/UCj_iGliGCkLcHSZ8eqVNPDQ) · YouTube · French
-- **ThinMatrix** · [channel](https://www.youtube.com/channel/UCUkRj4qoT1bsWpE_C8lZYoQ) · YouTube · English
-- **V2F** · [channel](https://www.youtube.com/channel/UCnxEvD2eagj2VgtkFL5wDHA) · YouTube · French
-- **Jojol** · [channel](https://www.youtube.com/channel/UCJy0lX8ThZ7lCtst7JnegWQ) · YouTube · French
-- **FrenchHardware** · [channel](https://www.youtube.com/channel/UCU8_onYYhNxwGUB3hA34C4Q) · YouTube · French
-- **Guillaume** · [channel](https://www.youtube.com/channel/UCDBYphtxNDXGQe5eyHYZ6Fw) · YouTube · French
-- **Mathis et Gauthier** · [channel](https://www.youtube.com/channel/UCQSA6pCffm7epqxFqouL0Xg) · YouTube · French
-- **Micode** · [channel](https://www.youtube.com/channel/UCYnvxJ-PKiGXo_tYXpWAC-w) · YouTube · French
-- **Underscore_** · [channel](https://www.youtube.com/channel/UCWedHS9qKebauVIK2J7383g) · YouTube · French
-- **Benjamin Code** · [channel](https://www.youtube.com/channel/UCLOAPb7ATQUs_nDs9ViLcMw) · YouTube · French
-- **Cocadmin** · [channel](https://www.youtube.com/channel/UCVRJ6D343dX-x730MRP8tNw) · YouTube · French
-- **Monsieur Bidouille** · [channel](https://www.youtube.com/channel/UCSULDz1yaHLVQWHpm4g_GHA) · YouTube · French
-- **Graven** · [channel](https://www.youtube.com/channel/UCIHVyohXw6j2T-83-uLngEg) · YouTube · French
-- **Fireship** · [channel](https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA) · YouTube · English
-
-### 📦 Other
+### 🎭 Culture
 
 - **What a Fail !** · [channel](https://www.youtube.com/channel/UC48oj72zQHh4bvLYSHhyzpg) · YouTube · French
 - **EGO** · [channel](https://www.youtube.com/channel/UCxH16958KSxT4Z9yL_9JYtw) · YouTube · French
-- **ASTRE** · [channel](https://www.youtube.com/channel/UCYh5Fx5M2_yl7sFGY4QQDZg) · YouTube · French
 
 [← Back to the sources](sources.md)

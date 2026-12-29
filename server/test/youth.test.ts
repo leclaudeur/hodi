@@ -401,10 +401,7 @@ topics:
   - id: economie
     label: Économie
     sources: []
-listen:
-  - id: other
-    label: Divers
-    sources: []
+listen: []
 `)
     // The household's sources in the database's catalogue, read by its admin, as on an install.
     const sourceStore = new SourceStore(db)
@@ -741,14 +738,14 @@ listen:
     assert.deepEqual(await latestOf(max.id), [])
   })
 
-  it('lets a teen ask for a YouTube channel, which goes to "Vidéos"', async () => {
+  it('lets a teen ask for a YouTube channel, which goes to "Vidéos" under a topic', async () => {
     const zoe = profiles.list().find(profile => profile.name === 'Zoé')!
     const asked = await call('POST', '/me/source-requests', zoe.id, { url: 'https://youtube.example/@chaine' })
     assert.equal(asked.status, 201)
     const request = (await asked.json()) as { id: number }
-    // Its section is one of "Vidéos", not a theme.
+    // Under one topic the server has.
     assert.equal(
-      (await call('POST', `/source-requests/${request.id}`, 1, { accept: true, topicIds: ['world'] })).status,
+      (await call('POST', `/source-requests/${request.id}`, 1, { accept: true, topicIds: ['nowhere'] })).status,
       400
     )
     assert.equal((await call('POST', `/source-requests/${request.id}`, 1, { accept: true })).status, 200)

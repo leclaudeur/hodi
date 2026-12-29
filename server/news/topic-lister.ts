@@ -226,16 +226,19 @@ export class TopicLister {
     await feeds.refreshAll(sources)
 
     const oldest = new Date(now() - this.#options.windows().videoDays * DAY_MS).toISOString()
-    const sections = catalog.listen.map(section => ({
-      id: section.id,
-      label: labelIn(section, language),
-      items: dedupe([
-        ...section.sources.flatMap(source => feeds.get(source.id)?.items ?? []),
-        ...this.storedItems(section.sources, oldest)
-      ])
-        .filter(item => item.publishedAt === null || item.publishedAt >= oldest)
-        .sort(byNewest)
-    }))
+    // Every topic has a section; only those with channels make the feed.
+    const sections = catalog.listen
+      .filter(section => section.sources.length > 0)
+      .map(section => ({
+        id: section.id,
+        label: labelIn(section, language),
+        items: dedupe([
+          ...section.sources.flatMap(source => feeds.get(source.id)?.items ?? []),
+          ...this.storedItems(section.sources, oldest)
+        ])
+          .filter(item => item.publishedAt === null || item.publishedAt >= oldest)
+          .sort(byNewest)
+      }))
 
     return { sections: videoLengths?.apply(sections) ?? sections, sources: feeds.statuses(sources) }
   }

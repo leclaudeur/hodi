@@ -42,7 +42,7 @@ export interface Topic extends Labelled {
   young?: YoungKind[]
 }
 
-// A group of channels in "Écouter et regarder" (Actu, Science...).
+// The channels of a topic, on the Videos page: every topic has one, named after it.
 export interface ListenSection extends Labelled {
   id: string
   sources: Source[]
@@ -149,6 +149,36 @@ const parseSource = (value: unknown, where: string, defaultKind: SourceKind): So
   }
 }
 
+// Channels are filed under the topics: a section's id is a topic's, and its name is that topic's. Every topic gets
+// a section, empty or not, so a channel added later can go under any of them.
+const parseListen = (value: unknown, topics: Topic[], unique: (source: Source, where: string) => Source) => {
+  const given = new Map<string, Source[]>()
+  asList(value ?? [], 'listen').forEach((section, sectionIndex) => {
+    const where = `listen[${sectionIndex}]`
+    const raw = asRecord(section, where)
+    const id = asString(raw.id, `${where}.id`)
+
+    if (!topics.some(topic => topic.id === id)) fail(`${where}.id`, 'expected the id of a topic')
+    if (given.has(id)) fail('listen', 'duplicate section id')
+    given.set(
+      id,
+      asList(raw.sources, `${where}.sources`).map((source, index) => {
+        const parsed = parseSource(source, `${where}.sources[${index}]`, 'video')
+
+        if (parsed.kind === 'article') fail(`${where}.sources[${index}].kind`, 'expected video or podcast')
+
+        return unique(parsed, `${where}.sources[${index}]`)
+      })
+    )
+  })
+  return topics.map(({ id, label, labels }) => ({
+    id,
+    label,
+    ...(labels ? { labels } : {}),
+    sources: given.get(id) ?? []
+  }))
+}
+
 export const parseCatalog = (yamlText: string): Catalog => {
   const root = asRecord(parse(yamlText), 'root')
   const ids = new Set<string>()
@@ -179,29 +209,7 @@ export const parseCatalog = (yamlText: string): Catalog => {
 
   if (new Set(topics.map(topic => topic.id)).size !== topics.length) fail('topics', 'duplicate topic id')
 
-  const listen = asList(root.listen ?? [], 'listen').map((value, sectionIndex) => {
-    const where = `listen[${sectionIndex}]`
-    const raw = asRecord(value, where)
-    const id = asString(raw.id, `${where}.id`)
-
-    if (!ID_PATTERN.test(id)) fail(`${where}.id`, 'use lowercase letters, digits and dashes')
-
-    return {
-      id,
-      ...parseLabels(raw.label, `${where}.label`, fail),
-      sources: asList(raw.sources, `${where}.sources`).map((source, index) => {
-        const parsed = parseSource(source, `${where}.sources[${index}]`, 'video')
-
-        if (parsed.kind === 'article') fail(`${where}.sources[${index}].kind`, 'expected video or podcast')
-
-        return unique(parsed, `${where}.sources[${index}]`)
-      })
-    }
-  })
-
-  if (new Set(listen.map(section => section.id)).size !== listen.length) fail('listen', 'duplicate section id')
-
-  return { topics, listen }
+  return { topics, listen: parseListen(root.listen, topics, unique) }
 }
 
 export const listenSources = (catalog: Catalog) => catalog.listen.flatMap(section => section.sources)

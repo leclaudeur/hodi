@@ -34,8 +34,10 @@ server checks the file when it starts, and names the field at fault (`topics[0].
 
 ### A theme or a section
 
-- **`id`** (required): lowercase letters, digits and dashes, unique among the themes, or among the sections.
-- **`label`** (required): its name, the same in every language (`Tech`) or one per language (`{ fr: Monde, en: World }`).
+- **`id`** (required): lowercase letters, digits and dashes, unique among the themes, or among the sections. A
+  section's id is a theme's: its channels go under that theme, and it takes the theme's name.
+- **`label`** (required, themes only): its name, the same in every language (`Tech`) or one per language
+  (`{ fr: Monde, en: World }`).
 - **`young`**: themes only, the young profiles that see it: `[teen]`, `[child]` or both. Missing, they see none.
 - **`sources`** (required): its sources, described below.
 

@@ -1088,10 +1088,12 @@ topics:
 
 describe('NewsService.getListen', () => {
   const listenCatalog = parseCatalog(`
-topics: []
-listen:
+topics:
   - id: science
     label: Science
+    sources: []
+listen:
+  - id: science
     sources:
       - id: yt-test
         name: Test

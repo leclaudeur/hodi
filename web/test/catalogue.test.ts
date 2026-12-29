@@ -94,7 +94,7 @@ describe('the catalogue', () => {
     expect(newIds('topic')).toEqual(['alpha', 'zeta', 'blog'])
   })
 
-  it('files a channel, in no topic, under its « Écouter et regarder » theme for Par thème', () => {
+  it("files a channel under its Videos section's topic, by name for Par thème", () => {
     const fresh = catalogueOf({
       sources: [
         status('blog', { isNew: true }),
@@ -104,7 +104,8 @@ describe('the catalogue', () => {
       topics: [{ id: 'tech', label: 'Tech', sources: [{ id: 'blog', name: 'blog' }] }],
       hiddenSources: []
     })
-    expect(fresh.find(entry => entry.id === 'chan')?.section).toEqual({ id: 'film-tv', label: 'Films / Séries' })
+    expect(fresh.find(entry => entry.id === 'chan')?.topicIds).toEqual(['film-tv'])
+    expect(entriesOf(fresh, { topicId: 'film-tv', language: 'fr' }).map(entry => entry.id)).toEqual(['chan'])
     const sorted = newEntriesOf(fresh, { language: 'fr', sort: 'topic', topicLabel: () => 'Tech' })
     expect(sorted.map(entry => entry.id)).toEqual(['chan', 'blog'])
   })

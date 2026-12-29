@@ -1541,6 +1541,13 @@ const MIGRATIONS: string[] = [
   END;
   DELETE FROM server_inbox WHERE handled_at IS NULL AND important_key LIKE 'share-report:%'
     AND CAST(substr(important_key, 14) AS INTEGER) NOT IN (SELECT id FROM share_reports);
+  `,
+  // Channels are filed under the topics: the Videos page's « Divers » section goes, its channels to a topic.
+  `
+  UPDATE sources SET section_id = CASE id WHEN 'yt-astre' THEN 'science' ELSE 'culture' END
+  WHERE section = 'listen' AND section_id = 'other';
+  UPDATE catalog_sources SET section_id = CASE source_id WHEN 'yt-astre' THEN 'science' ELSE 'culture' END
+  WHERE section = 'listen' AND section_id = 'other';
   `
 ]
 

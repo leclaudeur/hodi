@@ -32,8 +32,7 @@ ${extra}
         url: https://delta.example/feed
         domains: [delta.example]
 listen:
-  - id: actu
-    label: Actu
+  - id: world
     sources:
       - id: chaine
         name: Chaîne
@@ -76,8 +75,11 @@ describe('source store', () => {
     assert.deepEqual(catalog.topics[0]?.sources[0], alpha)
     // No channel is a base one: each starts as nobody's.
     assert.deepEqual(
-      catalog.listen.map(listen => listen.sources),
-      [[]]
+      catalog.listen.map(listen => [listen.id, listen.sources]),
+      [
+        ['world', []],
+        ['tech', []]
+      ]
     )
     assert.deepEqual(
       store.proposals(file(BETA)).map(({ source, topicId }) => [source.id, topicId]),
@@ -189,7 +191,7 @@ describe('source store', () => {
     store.load(file(), NOW, 'fr')
     // As the catalogue was before: every channel of the file, nobody's.
     db.prepare("DELETE FROM seeds WHERE name = 'own-channels'").run()
-    store.add({ ...file().listen[0]!.sources[0]!, addedBy: 1 }, 'listen', ['actu'], NOW)
+    store.add({ ...file().listen[0]!.sources[0]!, addedBy: 1 }, 'listen', ['world'], NOW)
     db.prepare("UPDATE catalog_sources SET added_by = NULL WHERE source_id = 'chaine'").run()
 
     store.load(file(), NOW + 1, 'fr')
