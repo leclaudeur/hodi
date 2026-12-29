@@ -12,6 +12,7 @@ import {
 import { askToConfirm } from '../../lib/confirm.ts'
 import { contentDays } from '../../lib/content-days.ts'
 import { clockTime } from '../../lib/format.ts'
+import { useCurrentProfile } from '../../lib/profiles.ts'
 import { serverHref } from '../../lib/use-hash-route.ts'
 import Notice from '../../ui/Notice.tsx'
 import RichText from '../../ui/RichText.tsx'
@@ -119,10 +120,23 @@ const CodeAsked = ({ at, name, onMake }: { at: number; name: string; onMake: () 
   )
 }
 
+// Only once the person asked, from the notice above: nobody takes an account over on their own. One's own password
+// changes in Mon compte; another admin's, as anyone's, on request.
+const ResetRow = ({ own }: { own: boolean }) => {
+  const { t } = useTranslation()
+  return (
+    <SettingRow
+      label={t('server.people.account.resetLabel')}
+      hint={t(own ? 'server.people.account.own' : 'server.people.account.resetOnRequest')}
+    />
+  )
+}
+
 // One account: what it is, and the one thing the server's admin does for it, a code for a new password.
 const AccountPage = ({ id, layout }: { id: string; layout: 'desktop' | 'phone' }) => {
   const { t } = useTranslation()
   const { people: loaded } = usePeople()
+  const me = useCurrentProfile()
   // The code made once the server admin's password was right, shown in its dialog.
   const [made, setMade] = useState<{ code: string; expiresAt: number } | null>(null)
   const account = loaded?.accounts.find(entry => String(entry.id) === id)
@@ -159,11 +173,7 @@ const AccountPage = ({ id, layout }: { id: string; layout: 'desktop' | 'phone' }
         <>
           <h2 className={styles.label}>{t('server.people.account.reset')}</h2>
           <div className={styles.card}>
-            {/* Only once the person asked, from the notice above: nobody takes an account over on their own. */}
-            <SettingRow
-              label={t('server.people.account.resetLabel')}
-              hint={t(account.serverAdmin ? 'server.people.account.own' : 'server.people.account.resetOnRequest')}
-            />
+            <ResetRow own={account.profile.id === me?.id} />
           </div>
           <CodeDialog
             target={made ? { id: account.profile.id, name: account.profile.name, reset: true } : undefined}

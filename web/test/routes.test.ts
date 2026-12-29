@@ -111,6 +111,7 @@ describe('hash routes', () => {
   it('opens a page from its obvious other name rather than a default one', () => {
     expect(parseRoute('#/account/statistics')).toEqual({ name: 'account', part: 'stats' })
     expect(parseRoute('#/server/todo')).toEqual({ name: 'server', section: 'inbox' })
+    expect(parseRoute('#/server/alerts')).toEqual({ name: 'server', section: 'notifications' })
     expect(parseRoute('#/shared')).toEqual({ name: 'shares' })
   })
 

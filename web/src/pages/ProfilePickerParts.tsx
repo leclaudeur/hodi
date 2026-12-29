@@ -135,7 +135,7 @@ const Tile = ({ profile, opening, chosen }: { profile: Profile; opening: Opening
         <ProfileAvatar profile={profile} size={96} plain />
         {profile.locked && (
           <span className={styles.lock}>
-            <Lock size={13} aria-label={t('profiles.locked')} />
+            <Lock size={13} aria-label={t(profile.lock === 'code' ? 'profiles.lockedCode' : 'profiles.locked')} />
           </span>
         )}
       </span>

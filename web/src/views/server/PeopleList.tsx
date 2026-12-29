@@ -32,45 +32,45 @@ interface ListRow {
   flag?: string
 }
 
-// The rows of Réglages' list, as they are: the initial, the name, one line under it; the chevron on a phone; a line
-// between rows on a computer, as between articles.
+// The rows of Réglages' list, as they are: the initial, the name, one line under it; the chevron on a phone. A line
+// between rows, as between articles: on a phone across the page, as Le fil's.
 const Rows = ({ rows, active }: { rows: ListRow[]; active?: string }) => {
   const phone = !useIsDesktop()
+  const list = (
+    <ul className={`${navStyles.entries} ${phone ? serverStyles.phoneList : serverStyles.lined}`}>
+      {rows.map(row => (
+        <li key={row.id}>
+          <a
+            className={`${navStyles.entry} ${row.id === active ? navStyles.active : ''}`}
+            href={`${serverHref('accounts')}/${row.id}`}
+            aria-current={row.id === active ? 'page' : undefined}
+          >
+            <span
+              className={`${navStyles.icon} ${serverStyles.mark}`}
+              data-topic={row.color || undefined}
+              aria-hidden="true"
+            >
+              {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
+            </span>
+            <span className={navStyles.text}>
+              <span className={navStyles.label}>{row.name}</span>
+              <span className={navStyles.hint}>{row.hint}</span>
+            </span>
+            {row.flag && (
+              <Chip tone="warning" size="row">
+                {row.flag}
+              </Chip>
+            )}
+            {phone && <ChevronRight size={16} aria-hidden="true" className={navStyles.chevron} />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+  if (phone) return list
   return (
-    <div className={`${navStyles.nav} ${phone ? navStyles.phone : navStyles.desktop}`}>
-      <div className={phone ? navStyles.groups : undefined}>
-        <div className={navStyles.group}>
-          <ul className={`${navStyles.entries} ${phone ? '' : serverStyles.lined}`}>
-            {rows.map(row => (
-              <li key={row.id}>
-                <a
-                  className={`${navStyles.entry} ${row.id === active ? navStyles.active : ''}`}
-                  href={`${serverHref('accounts')}/${row.id}`}
-                  aria-current={row.id === active ? 'page' : undefined}
-                >
-                  <span
-                    className={`${navStyles.icon} ${serverStyles.mark}`}
-                    data-topic={row.color || undefined}
-                    aria-hidden="true"
-                  >
-                    {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
-                  </span>
-                  <span className={navStyles.text}>
-                    <span className={navStyles.label}>{row.name}</span>
-                    <span className={navStyles.hint}>{row.hint}</span>
-                  </span>
-                  {row.flag && (
-                    <Chip tone="warning" size="row">
-                      {row.flag}
-                    </Chip>
-                  )}
-                  {phone && <ChevronRight size={16} aria-hidden="true" className={navStyles.chevron} />}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <div className={`${navStyles.nav} ${navStyles.desktop}`}>
+      <div className={navStyles.group}>{list}</div>
     </div>
   )
 }
@@ -122,13 +122,14 @@ const PeopleSearch = ({ phone, label, query, onQuery }: SearchProps) => (
   </div>
 )
 
-// Under the accounts, full width: a code for someone to make an account on this server.
+// Under the accounts, full width; on a phone floating at the screen's bottom, as Le fil's « Charger ».
 const InviteButton = () => {
   const { t } = useTranslation()
+  const phone = !useIsDesktop()
   const [inviting, setInviting] = useState(false)
   return (
     <div className={serverStyles.invite}>
-      <Button icon={UserPlus} wide onClick={() => setInviting(true)}>
+      <Button icon={UserPlus} look={phone ? 'glass' : 'neutral'} wide={!phone} onClick={() => setInviting(true)}>
         {t('profiles.code.invite')}
       </Button>
       <CodeDialog target={inviting ? null : undefined} onClose={() => setInviting(false)} make={createInviteCode} />
@@ -181,15 +182,16 @@ const PeopleList = ({ active }: { active?: string }) => {
   const list = listOf(
     { failed: loadFailed, empty: loaded !== null && rows.length === 0 && needle !== '', query },
     t
-  ) ?? (
-    <>
-      <Rows rows={rows} active={active} />
-      {phone && invite}
-    </>
-  )
+  ) ?? <Rows rows={rows} active={active} />
 
   return phone ? (
-    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')}>
+    <MobilePage
+      title={title}
+      meta={meta}
+      backHref={SERVER_HREF}
+      backLabel={t('server.backToServer')}
+      footer={invite ?? undefined}
+    >
       {loaded && search}
       <div className={serverStyles.phoneRows}>{list}</div>
     </MobilePage>

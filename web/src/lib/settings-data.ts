@@ -14,17 +14,32 @@ import {
 // Kept for the visit and asked again each time a settings screen opens.
 
 const lastValues = new Map<string, unknown>()
+// Every screen showing the same value, so that the menu's count follows the page that changed it.
+const listeners = new Map<string, Set<(next: unknown) => void>>()
+
+const share = (key: string, next: unknown) => {
+  lastValues.set(key, next)
+  listeners.get(key)?.forEach(listener => listener(next))
+}
 
 const useCached = <T>(key: string, load: () => Promise<T>, onUnauthorized?: () => void) => {
   const [value, setValue] = useState<T | null>(() => (lastValues.get(key) as T | undefined) ?? null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    const listener = (next: unknown) => setValue(next as T)
+    const set = listeners.get(key) ?? new Set()
+    listeners.set(key, set.add(listener))
+    return () => {
+      set.delete(listener)
+    }
+  }, [key])
+
+  useEffect(() => {
     let cancelled = false
     load()
       .then(next => {
-        lastValues.set(key, next)
-        if (!cancelled) setValue(next)
+        if (!cancelled) share(key, next)
       })
       .catch((error: unknown) => {
         if (cancelled) return
@@ -37,10 +52,7 @@ const useCached = <T>(key: string, load: () => Promise<T>, onUnauthorized?: () =
   }, [key, load, onUnauthorized])
 
   // A newer value from another request (after "Vider").
-  const replace = (next: T) => {
-    lastValues.set(key, next)
-    setValue(next)
-  }
+  const replace = (next: T) => share(key, next)
 
   return { value, failed: failed && value === null, replace }
 }

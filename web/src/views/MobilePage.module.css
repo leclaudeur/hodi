@@ -33,8 +33,12 @@
   position: fixed;
   z-index: 10;
   right: 0;
-  /* 12px above the navigation bar (a tablet held across has none, and its sidebar on the left). */
-  bottom: var(--screen-footer-bottom, calc(max(24px, env(safe-area-inset-bottom) + 8px) + 56px));
+  /* 12px above the navigation bar; without it (Serveur, a tablet held across), at the screen's bottom, so a long
+     list never hides it. --nav-room is the bar's height and gap, set only where it shows. */
+  bottom: var(
+    --screen-footer-bottom,
+    calc(var(--nav-room, calc(max(24px, env(safe-area-inset-bottom) + 8px) - 12px)) + 12px)
+  );
   left: var(--screen-left, 0);
   display: flex;
   justify-content: center;

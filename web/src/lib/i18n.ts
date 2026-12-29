@@ -1,6 +1,7 @@
 import i18next from 'i18next'
 import { initReactI18next, useTranslation } from 'react-i18next'
 import fr from '../../../shared/locales/fr.json' with { type: 'json' }
+import { addFormats } from '../../../shared/elision.ts'
 import { I18N_BASE_OPTIONS, type Language, isLanguage } from '../../../shared/i18n.ts'
 
 export { LANGUAGES, type Language, isLanguage } from '../../../shared/i18n.ts'
@@ -66,6 +67,7 @@ void i18next.use(initReactI18next).init({
   lng: 'fr',
   initAsync: false
 })
+addFormats(i18next)
 document.documentElement.lang = i18next.language
 i18next.on('languageChanged', language => {
   document.documentElement.lang = language

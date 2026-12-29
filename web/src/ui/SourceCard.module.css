@@ -188,6 +188,11 @@
   .footerSide:has(> :nth-child(4)) {
     gap: 4px;
   }
+
+  /* Rounds only, five or more (an admin's own source): one even row across the card, not two clusters. */
+  .footer:has(> .footerSide > :nth-child(4)) > .footerSide {
+    display: contents;
+  }
 }
 
 /* The logo in a round: the avatar's square corners rounded off. */

@@ -7,13 +7,15 @@ interface PanePlaceholderProps {
   icon: ReactNode
   title: string
   children: ReactNode
+  // The keys line, only while the list beside has something they move to.
+  keys?: boolean
 }
 
 const GLOWS = 5
 
 // The desktop reader beside a list, until something is opened: an empty list's tile, title and line (the same
 // styles as EmptyState), then the keys to get there. Behind, soft blurs of the theme's colours drift slowly.
-const PanePlaceholder = ({ icon, title, children }: PanePlaceholderProps) => {
+const PanePlaceholder = ({ icon, title, children, keys = true }: PanePlaceholderProps) => {
   const { t } = useTranslation()
   // Each glow starts somewhere else on its path every time, so the drift never looks the same twice.
   const [starts] = useState(() => Array.from({ length: GLOWS }, () => Math.random()))
@@ -32,7 +34,7 @@ const PanePlaceholder = ({ icon, title, children }: PanePlaceholderProps) => {
         </span>
         <h2 className={emptyStyles.title}>{title}</h2>
         <p className={emptyStyles.text}>{children}</p>
-        <span className={`${styles.hint} mono`}>{t('pane.keys')}</span>
+        {keys && <span className={`${styles.hint} mono`}>{t('pane.keys')}</span>}
       </div>
     </div>
   )

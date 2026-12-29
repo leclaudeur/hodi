@@ -10,6 +10,11 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+### Changed
+
+- `ReaderButton`'s `done` no longer changes the button's look: a done action still opens something, and the greyed
+  border read as disabled. Say the state in the label and the icon.
+
 ### Security
 
 - `tar` moves to 8.2.0: `hodi-plugin build` packs with a version free of its 7.x advisories.

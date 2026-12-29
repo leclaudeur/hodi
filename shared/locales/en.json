@@ -293,6 +293,7 @@
     "loadFailed": "The profiles couldn’t be loaded. Reload the page in a moment.",
     "who": "Who’s in?",
     "locked": "Protected by a password",
+    "lockedCode": "Protected by the parental code",
     "add": "Add",
     "admin": "Admin",
     "code": {
@@ -342,8 +343,9 @@
     "before": "You can read from {{time}}.",
     "switch": "Switch profile",
     "timeUpTomorrow": "Your reading time is over for today. You can read again tomorrow.",
-    "meHint": "Name, photo, language, today’s time",
-    "meIntro": "Your name, your photo, your language and today’s reading time. You can also replay the guided tour, or reset your settings.",
+    "meHint": "Time of the day, tour, reset",
+    "meIntro": "Today’s reading time, the guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
+    "meIntroUntimed": "The guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
     "today": "Today",
     "readingTime": "Screen time left",
     "readingHint": "{{time}} / day · set by your parents",
@@ -1626,7 +1628,7 @@
     "option24": "24 h",
     "option12": "12 h",
     "example24": "21:00",
-    "example12": "9:00 PM"
+    "example12": "09:00 PM"
   },
   "confirm": {
     "history": {
@@ -2247,7 +2249,7 @@
     },
     "notifications": {
       "title": "Alerts",
-      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>Notifications</i>.",
+      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>To do</i>.",
       "core": "Server",
       "thisDevice": "This device",
       "device": "Push on this device",
@@ -2458,12 +2460,12 @@
     "sourceReport": {
       "eyebrow": "Server",
       "title": "Source reported: {{name}}",
-      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue in To do."
+      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue."
     },
     "shareReport": {
       "eyebrow": "Server",
       "title": "Share reported",
-      "text": "Someone reported a share they received. Ignore it or act on the account that sent it in To do."
+      "text": "Someone reported a share they received. Ignore it or act on the account that sent it."
     }
   },
   "forgot": {
