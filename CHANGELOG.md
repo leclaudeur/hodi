@@ -16,6 +16,8 @@ beta.15. Plugins built for beta.15 keep running.
 ### Added
 
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
+- **16 French sources in the catalogue**: 01net and IT-Connect in Tech; Elle, Marie Claire, Journal des Femmes, Public,
+  Voici, Closer and more in Lifestyle; Psychologies and FemininBio in Health; Femme Actuelle in Food.
 
 ### Changed
 
