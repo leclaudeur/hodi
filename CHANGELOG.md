@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.17] - 2026-12-29
+
+Adding a child now goes in steps that start with its type, and Report a problem says in a blue notice that a GitHub
+issue is public. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Changed
 
 - **Adding a child starts with its type**: Teen, or Child shown as coming soon, then the name, photo and colour, then the password.
@@ -884,7 +889,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...HEAD
+[1.0.0-beta.17]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...v1.0.0-beta.17
 [1.0.0-beta.16]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...v1.0.0-beta.16
 [1.0.0-beta.15]: https://github.com/leclaudeur/hodi/compare/e7582b1...v1.0.0-beta.15
 [1.0.0-beta.14]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.13...e7582b1
