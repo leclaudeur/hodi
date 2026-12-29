@@ -180,7 +180,7 @@ topics:
         domains: [arstechnica.com]
 
   - id: cybersecurity
-    label: { fr: Cyber & Cybersécurité, en: Cyber & Cybersecurity }
+    label: { fr: Cybersécurité, en: Cybersecurity }
     sources:
       - id: it-connect-security
         name: IT-Connect Sécurité

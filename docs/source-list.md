@@ -46,7 +46,7 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **The Verge** · [theverge.com](https://theverge.com/) · English
 - **Ars Technica** · [arstechnica.com](https://arstechnica.com/) · English
 
-### 🛡️ Cyber & Cybersecurity
+### 🛡️ Cybersecurity
 
 - **IT-Connect Sécurité** · [it-connect.fr](https://it-connect.fr/) · French
 - **ZATAZ** · [zataz.com](https://zataz.com/) · French
