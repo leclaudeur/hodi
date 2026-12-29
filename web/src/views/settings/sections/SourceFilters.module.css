@@ -9,31 +9,9 @@
   min-width: 0;
 }
 
-/* As a text field: a 44 px capsule on the controls' colour. */
-.trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: var(--button-height);
-  padding: 0 14px 0 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--control);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .trigger:hover {
-    background: var(--control-hover);
-  }
-}
-
 .count {
   color: var(--text-3);
+  font-weight: 400;
   font-family: var(--font-mono);
   font-size: 11px;
 }
