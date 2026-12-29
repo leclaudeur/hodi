@@ -35,6 +35,8 @@ const TOPIC_EMOJIS: Record<string, string> = {
   fashion: '👗',
   climate: '🌱',
   animals: '🐾',
+  cybersecurity: '🛡️',
+  'manga-anime': '🍥',
   other: '📦'
 }
 

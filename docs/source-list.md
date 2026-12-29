@@ -46,7 +46,7 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **The Verge** · [theverge.com](https://theverge.com/) · English
 - **Ars Technica** · [arstechnica.com](https://arstechnica.com/) · English
 
-### Cyber & Cybersecurity
+### 🛡️ Cyber & Cybersecurity
 
 - **IT-Connect Sécurité** · [it-connect.fr](https://it-connect.fr/) · French
 - **ZATAZ** · [zataz.com](https://zataz.com/) · French
@@ -78,7 +78,7 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **/Film** · [slashfilm.com](https://slashfilm.com/) · English
 - **CinemaBlend** · [cinemablend.com](https://cinemablend.com/) · English
 
-### Manga/Anime
+### 🍥 Manga & Anime
 
 - **AnimOtaku** · [animotaku.fr](https://animotaku.fr/) · French
 - **Adala News** · [adala-news.fr](https://adala-news.fr/) · French

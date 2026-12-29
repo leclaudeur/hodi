@@ -311,7 +311,7 @@ topics:
       # Les Toiles Héroïques and CinéSéries refuse requests from the server; The Direct has no feed.
 
   - id: manga-anime
-    label: Manga/Anime
+    label: Manga & Anime
     sources:
       - id: animotaku
         name: AnimOtaku
