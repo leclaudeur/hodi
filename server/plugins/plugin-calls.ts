@@ -98,6 +98,21 @@ export const signInChecker =
     return answers.find(answer => answer !== null) ?? null
   }
 
+// « J'ai un code » made an account with this plugin's invitation: the account is the plugin's, and the plugin hears of
+// it (its terms accepted, its admin told). A plugin that is off or fails keeps the account all the same.
+export const accountMadeTeller =
+  ({ loaded, enabled, log }: CallDeps, markInvited: (accountId: number, pluginId: string) => void) =>
+  async (pluginId: string, who: { accountId: number }) => {
+    markInvited(who.accountId, pluginId)
+    const plugin = loaded.find(candidate => candidate.id === pluginId)
+    if (!plugin?.sandbox || !plugin.shape?.hooks.includes('onAccountMade') || !enabled(pluginId)) return
+    try {
+      await plugin.sandbox.call('hook', 'onAccountMade', who, callContext(false))
+    } catch (error) {
+      log(`[plugin ${pluginId}] onAccountMade failed: ${message(error)}`)
+    }
+  }
+
 // « Télécharger une copie »: what each plugin with exportData keeps of this person, by plugin id.
 export const dataExporter =
   ({ loaded, log }: CallDeps) =>

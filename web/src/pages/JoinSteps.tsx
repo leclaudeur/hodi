@@ -48,7 +48,7 @@ const NewPassword = ({ join }: { join: Join }) => (
     confirm={join.fields.confirm}
     onPassword={join.fields.setPassword}
     onConfirm={join.fields.setConfirm}
-    autoFocus={join.use?.kind === 'reset'}
+    autoFocus={join.use?.kind === 'reset' || (join.use?.kind === 'invite' && join.use.emailLocked)}
   />
 )
 
@@ -144,6 +144,8 @@ export const joinSteps = (use: AccountUse) => (use.kind === 'invite' ? 4 : 3)
 const AccountFields = ({ join }: { join: Join }) => {
   const { t } = useTranslation()
   const { fields } = join
+  // The public site's invitation went to this address, which it checked: it is the account's.
+  const locked = join.use?.kind === 'invite' && join.use.emailLocked
   return (
     <>
       <label className={householdStyles.field}>
@@ -154,7 +156,8 @@ const AccountFields = ({ join }: { join: Join }) => {
           autoComplete="username"
           aria-label={t('setup.account.email')}
           placeholder={t('setup.account.emailPlaceholder')}
-          autoFocus
+          autoFocus={!locked}
+          readOnly={locked}
           required
           value={fields.email}
           aria-invalid={fields.emailError !== null}

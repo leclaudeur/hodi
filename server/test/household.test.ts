@@ -333,6 +333,9 @@ describe('joining the household with a code', () => {
     assert.deepEqual(await checked.json(), {
       kind: 'invite',
       invitedBy: { id: profiles.list()[0]!.id, name: 'Antho', color: 'tech', kind: 'adult', avatar: null },
+      // Sent to nobody's address: the person types theirs.
+      email: null,
+      emailLocked: false,
       providers: [{ id: 'fake', name: 'Fausse IA', keysUrl: 'https://example.com/keys' }]
     })
 

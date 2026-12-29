@@ -118,6 +118,11 @@ export interface PluginContext {
   // list() answers the accounts this plugin made, newest first. suspend(), resume() and remove() only take one of
   // them, else refuse with 'not_allowed': a suspended account is signed out everywhere and signs in nowhere (the
   // page shows the plugin's signIn.suspended text) until resumed; remove() deletes it as Serveur › Comptes does.
+  // invite() makes a « J'ai un code » invitation for an address that has no account (null when it has one): the
+  // plugin sends the code, or the link <app>/#/code/<code>, which opens the app's own steps with the code and the
+  // address filled in. The address cannot be changed there, and the account made is the plugin's, as with create();
+  // onAccountMade tells it when. The code holds for days (1 to 30) or Hodi's day by default; a new invitation to the
+  // same address replaces the one before. 'invalid_invite' for anything else.
   accounts: {
     list: () => Promise<PluginAccount[]>
     suspend: (id: number) => Promise<void>
@@ -134,6 +139,7 @@ export interface PluginContext {
     checkPassword: (email: string, password: string) => Promise<PluginAccount | null>
     findByLogin: (login: string) => Promise<PluginAccount | null>
     addLogin: (accountId: number, login: string) => Promise<boolean>
+    invite: (invitation: { email: string; days?: number }) => Promise<{ code: string; expiresAt: number } | null>
   }
 }
 
@@ -260,6 +266,9 @@ export interface ServerPlugin {
   // again every minute until it returns without throwing: make it safe to run twice.
   onProfileDeleted?: (deleted: { profileId: number }, ctx: PluginContext) => Promise<void>
   onAccountDeleted?: (deleted: { accountId: number }, ctx: PluginContext) => Promise<void>
+  // An account made in « J'ai un code » with this plugin's invitation (ctx.accounts.invite), once, right after: it is
+  // the plugin's already. Told while the plugin is on; a failure is logged and the account stays.
+  onAccountMade?: (made: { accountId: number }, ctx: PluginContext) => Promise<void>
   // « Télécharger une copie » in Réglages › Compte et données: what the plugin keeps of this person, as JSON (512 KB
   // at most), put in the copy under plugins.<id>. profileId is the person's profile, null without one.
   exportData?: (who: { accountId: number; profileId: number | null }, ctx: PluginContext) => Promise<unknown>

@@ -26,6 +26,8 @@ export interface CodeJoinOptions extends JoinSettingsOptions {
   resetPassword?: (account: UserAccount, passwordHash: string, request: express.Request) => string | null
   // What a new profile starts with, as one added in Réglages > Profils.
   onProfileCreated?: (profileId: number) => void
+  // A plugin's invitation (ctx.accounts.invite) made this account: it becomes the plugin's, which hears of it.
+  onPluginAccount?: (accountId: number, pluginId: string) => void
   // The plugins' say on an existing account signing in again with a new password.
   checkSignIn?: CheckSignIn
   // false for an account with « Validation en deux étapes » on: what the code does is done, but this device signs in
@@ -86,13 +88,14 @@ export const codeHelpers = ({ codes, accounts, profiles, install, throttle, now,
     return { code: code!, found, target }
   }
 
-  const describe = ({ profileId, createdBy, reset }: SignInCode) => {
+  const describe = ({ profileId, createdBy, reset, email, madeByPlugin }: SignInCode) => {
     if (profileId !== null) {
       const profile = profiles.find(profileId)!
       return { kind: reset ? 'reset' : 'profile', profile: publicProfile(profile) }
     }
     const by = createdBy === null ? null : profiles.find(createdBy)
-    return { kind: 'invite', invitedBy: by ? publicProfile(by) : null }
+    // The address the invitation went to, which the account step starts with: fixed for a plugin's, which checked it.
+    return { kind: 'invite', invitedBy: by ? publicProfile(by) : null, email, emailLocked: madeByPlugin !== null }
   }
 
   return { validCode, describe }

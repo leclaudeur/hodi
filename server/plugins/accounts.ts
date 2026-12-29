@@ -6,10 +6,12 @@ import type { PluginAccountStore } from '../db/plugin-account-store.ts'
 import { type UserAccount, type UserAccountStore, cleanEmail } from '../db/user-account-store.ts'
 import { MAX_PASSWORD_LENGTH, isPassword } from '../http/household-input.ts'
 import { cleanName } from '../db/profile-store.ts'
+import { SIGN_IN_CODE_LIFETIME, type SignInCodeStore } from '../db/sign-in-code-store.ts'
 import type { PluginAccount } from './api.ts'
 
 // ctx.accounts: the people's accounts, as a plugin may see and make them. It never hands over anything that could
-// sign someone in (a hash, a session generation, a code), and a password check costs a plugin what a wrong sign-in
+// sign someone in (a hash, a session generation, a code for an account that exists): an invitation's code only makes a
+// new account, for an address that has none. And a password check costs a plugin what a wrong sign-in
 // costs anyone: the same throttle as « Connexion », for the same address.
 
 // What removing an account takes beyond its row (its profiles, the plugins told), filled in by the app once made.
@@ -40,6 +42,11 @@ export interface PluginAccounts {
   suspend: (id: unknown, pluginId: string) => void
   resume: (id: unknown, pluginId: string) => void
   remove: (id: unknown, pluginId: string) => void
+  // « J'ai un code » for this address: the code, which the plugin sends, and when it expires; null when the address has
+  // an account already. The account it makes is this plugin's, as one made with create().
+  invite: (value: unknown, pluginId: string) => { code: string; expiresAt: number } | null
+  // Hodi's side, never the sandbox's: the account an invitation's code just made is the plugin's.
+  markInvited: (accountId: number, pluginId: string) => void
 }
 
 const unavailable = () => {
@@ -57,7 +64,9 @@ export const NO_ACCOUNTS: PluginAccounts = {
   list: unavailable,
   suspend: unavailable,
   resume: unavailable,
-  remove: unavailable
+  remove: unavailable,
+  invite: unavailable,
+  markInvited: unavailable
 }
 
 const idOf = (value: unknown) => (typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : null)
@@ -76,6 +85,19 @@ const newAccountOf = (value: unknown) => {
   const cleanFirstName = name === undefined ? null : cleanName(name)
   if (name !== undefined && cleanFirstName === null) throw new Error('invalid_account')
   return { clean, password: password as string | undefined, login: login as string | undefined, name: cleanFirstName }
+}
+
+// The longest a plugin's invitation holds: a month, as the waiting list's « C'est ton tour ».
+export const MAX_INVITE_DAYS = 30
+const DAY = 24 * 60 * 60 * 1000
+
+// An invitation as a plugin asks for it: an address and, maybe, how many days its code holds. Throws on anything else.
+const inviteOf = (value: unknown) => {
+  const { email, days, ...rest } = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>
+  const clean = cleanEmail(email)
+  const wholeDays = typeof days === 'number' && Number.isInteger(days) && days >= 1 && days <= MAX_INVITE_DAYS
+  if (Object.keys(rest).length > 0 || !clean || (days !== undefined && !wholeDays)) throw new Error('invalid_invite')
+  return { clean, lifetime: days === undefined ? SIGN_IN_CODE_LIFETIME : (days as number) * DAY }
 }
 
 interface AccountDeps {
@@ -143,12 +165,33 @@ const madeAccounts = ({
   }
 }
 
+// ctx.accounts.invite, and Hodi's side of it once the invitation's code made the account.
+const invitations = ({
+  accounts,
+  made,
+  codes,
+  now
+}: Pick<AccountDeps, 'accounts' | 'made' | 'now'> & { codes: SignInCodeStore }): Pick<
+  PluginAccounts,
+  'invite' | 'markInvited'
+> => ({
+  invite: (value, pluginId) => {
+    const { clean, lifetime } = inviteOf(value)
+    if (accounts.byEmail(clean) || accounts.isBlocked(clean)) return null
+    const invite = { name: clean, email: clean }
+    const { code, expiresAt } = codes.create({ createdBy: null, invite, madeByPlugin: pluginId, lifetime }, now())
+    return { code, expiresAt }
+  },
+  markInvited: (accountId, pluginId) => made.markMade(accountId, pluginId)
+})
+
 export const pluginAccounts = ({
   accounts,
   logins,
   made,
   hooks,
   throttle,
+  codes,
   now = Date.now
 }: {
   accounts: UserAccountStore
@@ -157,6 +200,8 @@ export const pluginAccounts = ({
   hooks: AccountHooks
   // The one « Connexion » uses: a plugin's failed checks count with the failed sign-ins of the same address.
   throttle: LoginThrottle
+  // « J'ai un code »'s codes, for ctx.accounts.invite.
+  codes: SignInCodeStore
   now?: () => number
 }): PluginAccounts => {
   // Compared with when no account has the e-mail, so that a wrong address takes as long as a wrong password.
@@ -186,6 +231,7 @@ export const pluginAccounts = ({
       if (login !== undefined) logins.add(pluginId, login, account.id, now())
       return view(account, pluginId)
     },
+    ...invitations({ accounts, made, codes, now }),
     findByLogin: (login, pluginId) => {
       if (!isLogin(login)) throw new Error('invalid_login')
       const id = logins.accountOf(pluginId, login)

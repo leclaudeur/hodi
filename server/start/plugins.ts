@@ -2,6 +2,7 @@ import type { Database } from '../db/database.ts'
 import type { ForgetRecord } from '../db/forget-log.ts'
 import type { InstallStore } from '../db/install-store.ts'
 import type { ProfileStore } from '../db/profile-store.ts'
+import type { SignInCodeStore } from '../db/sign-in-code-store.ts'
 import type { UserAccountStore } from '../db/user-account-store.ts'
 import type { UserStore } from '../db/user-store.ts'
 import { sharePeople } from '../http/share-people.ts'
@@ -40,6 +41,8 @@ interface PluginWiring {
   accountHooks: AccountHooks
   throttle: LoginThrottle
   mailSettings: MailSettingsStore
+  // « J'ai un code »'s codes: a plugin's invitations (ctx.accounts.invite) are some.
+  codes: SignInCodeStore
   serverSettings: ServerSettingsStore
 }
 
@@ -84,7 +87,8 @@ export const startPlugins = async (wiring: PluginWiring) => {
       logins: new AccountLoginStore(db),
       made: new PluginAccountStore(db),
       hooks: wiring.accountHooks,
-      throttle: wiring.throttle
+      throttle: wiring.throttle,
+      codes: wiring.codes
     }),
     // A plugin's notification, on the devices of a profile that want it (Réglages › Notifications › Plugins).
     notifier: pluginNotifier({

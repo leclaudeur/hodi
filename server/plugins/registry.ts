@@ -19,7 +19,15 @@ import { callContext } from './call-context.ts'
 import { pluginErasures } from './erasures.ts'
 import { type LoadDeps, type RequestDeps, loadPlugin, pruneKeptData } from './load-plugin.ts'
 import type { ReportRow } from './report-rows.ts'
-import { aiActionRunner, articleTeller, dataExporter, weeklyReporter, dueTasks, signInChecker } from './plugin-calls.ts'
+import {
+  accountMadeTeller,
+  aiActionRunner,
+  articleTeller,
+  dataExporter,
+  weeklyReporter,
+  dueTasks,
+  signInChecker
+} from './plugin-calls.ts'
 import type { WebParts } from './web-parts.ts'
 import { CONFIG } from '../fixed-config.ts'
 
@@ -81,6 +89,9 @@ export interface PluginRegistry {
   // now and again until it answered, so that it deletes what it kept.
   profileDeleted: (profileId: number) => void
   accountDeleted: (accountId: number) => void
+  // « J'ai un code » made an account with a plugin's invitation (ctx.accounts.invite): it becomes that plugin's, and
+  // its onAccountMade is told.
+  accountMade: (pluginId: string, who: { accountId: number }) => Promise<void>
   // Asks the plugins still waiting to forget someone, again. Hodi asks every minute and once started.
   runErasures: () => Promise<void>
   // « Télécharger une copie »: what each plugin with exportData keeps of this person, by plugin id. A plugin that
@@ -205,11 +216,12 @@ const snapshotter = (loaded: LoadedPlugin[], dataDir: string) => async (id: stri
 export const loadPlugins = async (options: LoadPluginsOptions): Promise<PluginRegistry> => {
   const { dataDir, store, scheduleTasks = false } = options
   const lines = logLines()
+  const requestDeps = requestDepsOf(options)
   const deps: LoadDeps = {
     dir: options.dir,
     dataDir,
     store,
-    requests: requestDepsOf(options),
+    requests: requestDeps,
     timeoutMs: options.timeoutMs,
     trustedKeys: options.trustedKeys ?? TRUSTED_KEYS,
     now: options.now ?? Date.now,
@@ -266,6 +278,7 @@ export const loadPlugins = async (options: LoadPluginsOptions): Promise<PluginRe
     checkSignIn: signInChecker(calls),
     profileDeleted: profileId => erase('onProfileDeleted', { profileId }),
     accountDeleted: accountId => erase('onAccountDeleted', { accountId }),
+    accountMade: accountMadeTeller(calls, requestDeps.accounts.markInvited),
     runErasures,
     exportData: dataExporter(calls),
     weeklyReports: weeklyReporter(calls),

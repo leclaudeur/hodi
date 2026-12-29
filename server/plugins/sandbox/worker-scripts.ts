@@ -147,7 +147,8 @@ export const ctx = Object.freeze({
           list: async () => JSON.parse(await bridge.host('accounts.list', json([]))),
           suspend: async id => { JSON.parse(await bridge.host('accounts.suspend', json([id]))) },
           resume: async id => { JSON.parse(await bridge.host('accounts.resume', json([id]))) },
-          remove: async id => { JSON.parse(await bridge.host('accounts.remove', json([id]))) }
+          remove: async id => { JSON.parse(await bridge.host('accounts.remove', json([id]))) },
+          invite: async invitation => JSON.parse(await bridge.host('accounts.invite', json([invitation])))
         })
       }
     : {})
@@ -156,7 +157,15 @@ export const setSettings = text => { settings = Object.freeze(JSON.parse(text)) 
 `
 
 // The hooks a plugin may export: Hodi calls them, no route does.
-const HOOKS = ['onArticle', 'checkSignIn', 'onProfileDeleted', 'onAccountDeleted', 'exportData', 'weeklyReport']
+const HOOKS = [
+  'onArticle',
+  'checkSignIn',
+  'onProfileDeleted',
+  'onAccountDeleted',
+  'onAccountMade',
+  'exportData',
+  'weeklyReport'
+]
 
 // Runs a call into the plugin: a route of one of its groups, or a hook. Its answer comes back as JSON text.
 export const RUNTIME = `

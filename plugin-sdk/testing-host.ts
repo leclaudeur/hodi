@@ -5,6 +5,7 @@ import { InstallStore } from '../server/db/install-store.ts'
 import type { MailSettings } from '../server/db/mail-settings-store.ts'
 import { PluginStore } from '../server/db/plugin-store.ts'
 import { ProfileStore } from '../server/db/profile-store.ts'
+import { SignInCodeStore } from '../server/db/sign-in-code-store.ts'
 import { UserAccountStore } from '../server/db/user-account-store.ts'
 import { UserStore } from '../server/db/user-store.ts'
 import { sharePeople } from '../server/http/share-people.ts'
@@ -93,7 +94,8 @@ const openServer = (options: TestPluginOptions, now: () => number) => {
     db,
     accounts: new UserAccountStore(db),
     store: new PluginStore(db),
-    profiles: new ProfileStore(db)
+    profiles: new ProfileStore(db),
+    codes: new SignInCodeStore(db, Buffer.from('a test secret, only for this test'))
   }
 }
 
@@ -127,7 +129,7 @@ export const startSmallHodi = async (
   recorded: Recorded,
   now: () => number
 ) => {
-  const { db, accounts, store, profiles } = openServer(options, now)
+  const { db, accounts, store, profiles, codes } = openServer(options, now)
   const { mails, notifications, serverNotices, questions, log } = recorded
   const answer = options.ai
   // One for the AiButton's route and ctx.ai, as in Hodi: the hourly count is theirs together.
@@ -154,7 +156,8 @@ export const startSmallHodi = async (
       logins: new AccountLoginStore(db),
       made: new PluginAccountStore(db),
       hooks: removals,
-      throttle: new LoginThrottle()
+      throttle: new LoginThrottle(),
+      codes
     }),
     mail: pluginMailer({
       store: { get: () => (options.mail === false ? null : MAIL) },
@@ -199,5 +202,5 @@ export const startSmallHodi = async (
     )
     registry.accountDeleted(account.id)
   }
-  return { db, accounts, store, profiles, ai, registry }
+  return { db, accounts, store, profiles, codes, ai, registry }
 }

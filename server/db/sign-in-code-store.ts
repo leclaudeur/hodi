@@ -22,6 +22,10 @@ export interface SignInCode {
   // "Mot de passe oublié": the profile's account chooses a new password.
   reset: boolean
   expiresAt: number
+  // An invitation's address, which the account step starts with; null when it went to nobody's address.
+  email: string | null
+  // A plugin's invitation (ctx.accounts.invite): its account is the plugin's, with this very address.
+  madeByPlugin: string | null
 }
 
 // What an invitation was given: a name, and the address its code was sent to.
@@ -42,13 +46,19 @@ interface SignInCodeRow {
   created_by: number | null
   reset: number
   expires_at: number
+  invite_email: string | null
+  made_by_plugin: string | null
 }
+
+const CODE_COLUMNS = 'profile_id, created_by, reset, expires_at, invite_email, made_by_plugin'
 
 const toCode = (row: SignInCodeRow): SignInCode => ({
   profileId: row.profile_id,
   createdBy: row.created_by,
   reset: row.reset === 1,
-  expiresAt: row.expires_at
+  expiresAt: row.expires_at,
+  email: row.invite_email,
+  madeByPlugin: row.made_by_plugin
 })
 
 // Eight characters of the alphabet, drawn at random: about 40 bits. The setup code is one too.
@@ -90,7 +100,9 @@ export class SignInCodeStore {
       profileId = null,
       createdBy,
       reset = false,
-      invite = null
+      invite = null,
+      madeByPlugin = null,
+      lifetime = SIGN_IN_CODE_LIFETIME
     }: {
       profileId?: number | null
       // null: the server's admin, before their profile is made.
@@ -98,20 +110,29 @@ export class SignInCodeStore {
       reset?: boolean
       // « Inviter un adulte »: the name it is known by in Personnes invitées, and the address it went to.
       invite?: Invite | null
+      // ctx.accounts.invite: the plugin that asked, and how long its code holds.
+      madeByPlugin?: string | null
+      lifetime?: number
     },
     now: number
   ) {
     this.#db.prepare('DELETE FROM sign_in_codes WHERE expires_at <= ?').run(now)
     if (profileId !== null) this.#db.prepare('DELETE FROM sign_in_codes WHERE profile_id = ?').run(profileId)
-    const expiresAt = now + SIGN_IN_CODE_LIFETIME
+    // A plugin's new invitation to the same address replaces the one before: only the last e-mail's code works.
+    if (madeByPlugin !== null)
+      this.#db
+        .prepare('DELETE FROM sign_in_codes WHERE made_by_plugin = ? AND invite_email = ?')
+        .run(madeByPlugin, invite?.email ?? null)
+    const expiresAt = now + lifetime
     // A code that happens to be in use already is drawn again: few are ever valid at once.
     for (;;) {
       const code = drawCode()
       const { changes } = this.#db
         .prepare(
           `INSERT OR IGNORE INTO sign_in_codes
-             (code_hash, account_id, profile_id, created_by, reset, created_at, expires_at, invite_name, invite_email)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+             (code_hash, account_id, profile_id, created_by, reset, created_at, expires_at, invite_name, invite_email,
+              made_by_plugin)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .run(
           this.#hash(code),
@@ -122,7 +143,8 @@ export class SignInCodeStore {
           now,
           expiresAt,
           invite?.name ?? null,
-          invite?.email ?? null
+          invite?.email ?? null,
+          madeByPlugin
         )
       if (changes === 1) return { code, expiresAt }
     }
@@ -131,9 +153,7 @@ export class SignInCodeStore {
   // What the code opens, while it is valid; it stays valid.
   peek(code: string, now: number): SignInCode | null {
     const row = this.#db
-      .prepare(
-        'SELECT profile_id, created_by, reset, expires_at FROM sign_in_codes WHERE code_hash = ? AND expires_at > ?'
-      )
+      .prepare(`SELECT ${CODE_COLUMNS} FROM sign_in_codes WHERE code_hash = ? AND expires_at > ?`)
       .get(this.#hash(code), now) as SignInCodeRow | undefined
     return row ? toCode(row) : null
   }
@@ -143,7 +163,7 @@ export class SignInCodeStore {
     const row = this.#db
       .prepare(
         `DELETE FROM sign_in_codes WHERE code_hash = ? AND expires_at > ?
-         RETURNING profile_id, created_by, reset, expires_at`
+         RETURNING ${CODE_COLUMNS}`
       )
       .get(this.#hash(code), now) as SignInCodeRow | undefined
     return row ? toCode(row) : null

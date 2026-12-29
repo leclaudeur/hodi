@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { hashPassword } from '../server/auth/password.ts'
 import type { ProfileKind } from '../server/db/profile-store.ts'
+import { signInCodeOf } from '../server/db/sign-in-code-store.ts'
 import type { MailMessage } from '../server/mail/mailer.ts'
 import type { ServerNotice } from '../server/notices/server-notifier.ts'
 import type { HttpAnswer } from '../server/news/fetch-text.ts'
@@ -85,6 +86,10 @@ export interface TestPlugin {
   admin: TestPerson
   // Someone else on the server. An adult gets an account (e-mail and password), a teen or a child does not.
   addPerson: (person: { name: string; kind?: ProfileKind; email?: string; password?: string }) => Promise<TestPerson>
+  // Someone goes through « J'ai un code » with one of the plugin's invitations (ctx.accounts.invite), as in the app:
+  // their account and profile are made, the account is the plugin's and onAccountMade is told. Throws on a code that
+  // is no plugin's invitation, as the app refuses it.
+  joinWithCode: (code: string, person?: { name?: string; password?: string }) => Promise<TestPerson>
   // An account with no profile yet, as one a sign-up page would make: Hodi gives it one as it signs in.
   addAccount: (account: { email: string; password?: string }) => Promise<number>
   // Its routes, as Hodi serves them: route('GET /notes'), publicRoute('POST /signup', { body }), serverRoute(…).
@@ -137,7 +142,8 @@ const buildForTest = async (folder: string, options: TestPluginOptions) => {
 type SmallHodi = Awaited<ReturnType<typeof startSmallHodi>>
 
 // People: the first admin, then whoever the test adds.
-const peopleOf = ({ db, accounts, profiles }: SmallHodi, now: () => number) => {
+const peopleOf = (hodi: SmallHodi, now: () => number) => {
+  const { db, accounts, profiles } = hodi
   const addAccount = async ({ email, password = DEFAULT_PASSWORD }: { email: string; password?: string }) => {
     const account = accounts.create(email, await hashPassword(password), now())
     if (!account) throw new Error(`${email} already has an account`)
@@ -161,7 +167,21 @@ const peopleOf = ({ db, accounts, profiles }: SmallHodi, now: () => number) => {
     db.prepare("UPDATE profiles SET name = 'Admin', role = 'admin' WHERE id = ?").run(first!.id)
     return { profileId: first!.id, accountId: adminAccount, email: 'admin@example.test', kind: 'adult', admin: true }
   }
-  return { addAccount, addPerson, addAdmin }
+  // « J'ai un code », as the app's steps end it: the code taken, the account and its profile made, the plugin told.
+  const joinWithCode: TestPlugin['joinWithCode'] = async (
+    typed,
+    { name = 'Invité', password = DEFAULT_PASSWORD } = {}
+  ) => {
+    const code = signInCodeOf(typed)
+    const found = code ? hodi.codes.take(code, now()) : null
+    if (!found?.madeByPlugin || !found.email) throw new Error('invalid_code')
+    const accountId = await addAccount({ email: found.email, password })
+    const profile = profiles.create(name, 'world', now())!
+    accounts.linkProfile(accountId, profile.id)
+    await hodi.registry.accountMade(found.madeByPlugin, { accountId })
+    return { profileId: profile.id, accountId, email: found.email, kind: 'adult', admin: false }
+  }
+  return { addAccount, addPerson, addAdmin, joinWithCode }
 }
 
 // What Hodi would start by itself, and what it tells the plugin of people's deletions.
@@ -207,7 +227,7 @@ export const testPlugin = async (folder = '.', options: TestPluginOptions = {}):
   }
   if (options.settings) store.updateSettings(id, options.settings)
 
-  const { addAccount, addPerson, addAdmin } = peopleOf(hodi, now)
+  const { addAccount, addPerson, addAdmin, joinWithCode } = peopleOf(hodi, now)
   const admin = await addAdmin()
   const { server, base } = await serveKit({ ...hodi, signedIn: recorded.signedIn })
   const send = sendTo(base, id)
@@ -218,6 +238,7 @@ export const testPlugin = async (folder = '.', options: TestPluginOptions = {}):
     admin,
     addPerson,
     addAccount,
+    joinWithCode,
     route: (route, call = {}) => send('/plugins', route, call, asHeaders(call.as)),
     publicRoute: (route, call = {}) => send('/public/plugins', route, call, {}),
     serverRoute: (route, call = {}) => send('/server/plugins', route, call, { 'x-test-server-admin': '1' }),

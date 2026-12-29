@@ -10,6 +10,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Added
 
+- **An invitation sent to an address starts « I have a code » with it.** The account step shows the address the
+  invitation went to; an invitation a plugin sent (a public sign-up page) keeps it fixed, since the plugin checked it.
+
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
   language filter, named in full, once their sources are in more than one language.
 - **Report a problem**, in Settings: a message, with the technical details it shows in full if you leave them
