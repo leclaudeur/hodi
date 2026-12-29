@@ -11,14 +11,27 @@ import { CONFIG } from '../fixed-config.ts'
 // A source's readers show from READERS_SHOWN on: below that, a count would point at the few people reading it.
 export const READERS_SHOWN = CONFIG.sources.readersShownFrom
 
-// Its readers, once there are enough of them, and whether it comes from sources.yml (the catalogue's Officielles).
-const withReaders = (sources: SourceStatus[], counts: Map<string, number> | undefined, official: Set<string>) =>
+// « Nouveau » in the catalogue for NEW_FOR after it comes in.
+export const NEW_FOR = CONFIG.sources.newFor
+
+interface Extras {
+  counts?: Map<string, number>
+  official: Set<string>
+  arrivals?: Map<string, number>
+  now: number
+}
+
+// Its readers, once there are enough of them, whether it comes from sources.yml (the catalogue's Officielles), and
+// whether it came into the catalogue lately.
+const withReaders = (sources: SourceStatus[], { counts, official, arrivals, now }: Extras) =>
   sources.map(source => {
     const readers = counts?.get(source.id) ?? 0
+    const arrived = arrivals?.get(source.id)
     return {
       ...source,
       ...(readers >= READERS_SHOWN ? { readers } : {}),
-      ...(official.has(source.id) ? { official: true } : {})
+      ...(official.has(source.id) ? { official: true } : {}),
+      ...(arrived !== undefined && now - arrived < NEW_FOR ? { isNew: true } : {})
     }
   })
 
@@ -30,6 +43,7 @@ export const sourceViewRoutes = ({
   icons,
   readers,
   official,
+  arrivals,
   unlisted,
   now
 }: {
@@ -38,6 +52,8 @@ export const sourceViewRoutes = ({
   youth?: YouthStore
   icons?: SourceIcons
   readers?: () => Map<string, number>
+  // When each source came into the catalogue.
+  arrivals?: () => Map<string, number>
   // The ids of sources.yml's sources.
   official?: () => Set<string>
   // Out of the catalogue (À traiter, refused): listed only for those who read them.
@@ -73,7 +89,12 @@ export const sourceViewRoutes = ({
 
   // A young profile sees only the sources its parents gave it.
   router.get('/sources', (_request, response) => {
-    const all = withReaders(news.getSourceStatuses(), readers?.(), official?.() ?? new Set())
+    const all = withReaders(news.getSourceStatuses(), {
+      counts: readers?.(),
+      official: official?.() ?? new Set(),
+      arrivals: arrivals?.(),
+      now: now()
+    })
     const allowed = kindOf(response) === 'adult' || !youth ? null : new Set(youth.allowedSources(profileIdOf(response)))
     if (allowed) {
       response.json({ sources: all.filter(source => allowed.has(source.id)) })

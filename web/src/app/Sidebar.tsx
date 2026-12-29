@@ -5,6 +5,7 @@ import Logo from '../ui/Logo.tsx'
 import ProfileButton from '../ui/ProfileButton.tsx'
 import ProfileSwitcher from './ProfileSwitcher.tsx'
 import { useIsServerAdmin } from '../lib/profiles.ts'
+import { useTwoFactorOn } from '../lib/two-factor.ts'
 import { SERVER_HREF, SETTINGS_HREF, searchHref, topicHref } from '../lib/use-hash-route.ts'
 import { useInboxWaiting } from '../views/server/inbox/use-inbox.ts'
 import RoundButton from '../ui/RoundButton.tsx'
@@ -12,6 +13,7 @@ import ScrollArea from '../ui/ScrollArea.tsx'
 import TopicIcon from '../ui/TopicIcon.tsx'
 import { HISTORY_LINK, type NavLink, type Section, countOf, useMainLinks, useNavCounts } from './nav.ts'
 import styles from './Sidebar.module.css'
+import Count, { type CountTone } from '../ui/Count.tsx'
 
 interface SidebarProps {
   // The section or topic shown, highlighted.
@@ -19,7 +21,7 @@ interface SidebarProps {
   topics: TopicSummary[] | null
 }
 
-const COUNT_TONES: Partial<Record<Section, string | undefined>> = { saved: '', shares: styles.info }
+const COUNT_TONES: Partial<Record<Section, CountTone>> = { saved: 'neutral', shares: 'info' }
 
 // A main list's link, with its counter, or the last emoji received on "Partages" when nothing sent is left to open.
 const SectionLink = ({
@@ -48,13 +50,11 @@ const SectionLink = ({
           <Icon size={14} aria-hidden="true" />
         </span>
         <span className={styles.label}>{label}</span>
-        {count > 0 && active !== id && (
-          <span className={`${styles.count} ${COUNT_TONES[id] ?? styles.accent}`}>{count}</span>
-        )}
+        {count > 0 && active !== id && <Count tone={COUNT_TONES[id]}>{count}</Count>}
         {id === 'shares' && count === 0 && active !== id && counts.reaction && (
-          <span className={`${styles.count} ${styles.reaction}`} aria-label={t('nav.newReaction')}>
+          <Count tone="neutral" className={styles.reaction} aria-label={t('nav.newReaction')}>
             {counts.reaction}
-          </span>
+          </Count>
         )}
       </a>
     </li>
@@ -65,7 +65,9 @@ const SectionLink = ({
 const ServerLink = () => {
   const { t } = useTranslation()
   const admin = useIsServerAdmin() === true
-  const waiting = useInboxWaiting(admin)
+  // The server answers its admin only once « Validation en deux étapes » is on: no count to ask for before.
+  const twoFactor = useTwoFactorOn()
+  const waiting = useInboxWaiting(admin && twoFactor)
   if (!admin) return null
   const label = t('settings.nav.server')
   return (
@@ -75,7 +77,7 @@ const ServerLink = () => {
           <Server size={14} aria-hidden="true" />
         </span>
         <span className={styles.label}>{label}</span>
-        {waiting > 0 && <span className={`${styles.count} ${styles.accent}`}>{waiting}</span>}
+        {waiting > 0 && <Count>{waiting}</Count>}
       </a>
     </li>
   )

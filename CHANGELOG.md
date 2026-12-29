@@ -13,10 +13,18 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - **A Server item in the sidebar** for the server's admin, last of the main lists, with the count of requests waiting
   in To do: no need to go through Settings any more.
 - **A plugin's server section can show a count** beside its name, as To do does (Diagnostic: reports not read yet).
+- **New sources in the catalogue**: a source is marked New for its first 7 days, and the catalogue's What's new page
+  lists them from every topic, with a By topic sort.
+- **Requests in the catalogue**: a teen follows its requests and their answers in My requests, a parent answers them
+  in Requests, which the notification on top of Settings opens: right on each card, with its site and its topic.
 - **Two new topics in the catalogue: Manga/Anime and Cyber & Cybersecurity**, with 13 French and English sources.
 
 ### Changed
 
+- **My sources moved to the catalogue**, as its first page, with the catalogue's sorts: Settings › Sources opens it
+  there (a child's sources stay in Settings).
+- **One count style in every menu**: the sidebars of the app, Server, My account and the catalogue, and the drop-down
+  menus on a phone or a tablet.
 - **The two-step code's screen says where to look**: the authenticator app on the phone, and the code it shows for
   Hodi.
 - **The sidebar's items have as much room left of their icon as above and below it.**
@@ -60,6 +68,34 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **Server › To do waits like the reader**: with no request open, the column beside the list shows the same
+  centred placeholder as the reader beside the feed, not a small card.
+- **Settings' Sources count follows an add**: the menu now says 3 sources as soon as a third one is added, not
+  after leaving Settings.
+- **French texts elide before a name**: a name starting with a vowel now follows the French elided form, wherever a
+  name comes after it.
+- **Dialogs no longer scroll on a computer for a few lines**: they may take 80% of the screen's height, as on a
+  phone, so Edit profile shows the new username's warning in full.
+- **Evenly spaced source cards**: on a narrow card with five round buttons (an admin's own source), they spread
+  evenly across the card instead of forming two groups.
+- **Reported stays a live button**: once an article is reported, its button looks like Report again, since it still
+  opens the reports to add another one.
+- **Server › To do and Accounts on a phone read like the feed**: rows across the page with a line between them, a
+  line under To do's filters as under Accounts' search, and their button floats at the bottom of the screen, as the
+  feed's, rather than after the whole list.
+- **Server › To do moves with the keyboard**: on a computer, ↑ ↓ (or J K) go through the requests and Enter opens
+  one, as in the feed; its empty column says so like the reader's.
+- **A teen without a daily limit**: General's intro and its menu line no longer mention a time of the day it does not
+  show.
+- **A teen's General no longer repeats My account**: their name, photo, language, time format and badges are only in
+  My account › Profile; General keeps the time of the day, the guided tour and the reset, and its intro says so.
+- **The 12-hour example reads 09:00 PM**, with its leading zero.
+- **An account page says « Yours changes in My account » only on one's own account**, not on another admin's.
+- **A profile locked by the parental code says so to screen readers**, where profiles are picked and in the profile
+  menu.
+- **The themes are listed A-Z** when adding a source.
+- **A report's text no longer sends to To do** while it is read in To do.
+- **#/server/alerts opens Alerts**, and its intro points to To do.
 - **An empty list in Server › Blocks takes only its own height**, instead of half the page.
 - **Only the server's admin sees « Delete » on a source**, as the server already decided.
 - **Server › Accounts shows when each account last signed in**, and each person's colour.
@@ -124,6 +160,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 - **Safer plugin packages and pages**: `tar` moves to 8.2.0, whose extraction no longer lets a crafted plugin
   package write outside its folder, and `domutils` to 4.1, which no longer stalls on a deeply nested page.
+- **The server space needs two-step validation on the server too**, not only on the screen: an admin who has not
+  turned it on gets nothing from the server's routes, reads included, until it is on. That covers the plugins'
+  admin (install, remove, settings, developer mode, catalogue) and the middle of the setup too.
+- **The game's ranking shows only the family**: the profile itself, its parents, its children and their other
+  parents. Another adult who reads on the same device no longer sees its level or its week.
 - **A teen's profile cannot change its parent's @username**, nor its own: only an adult's own profile does.
 - **A share goes only to people offered or found by their @username**, at most 20 at a time (`shares.max_recipients`), each @username counted with the lookups of a minute.
 - **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one

@@ -39,7 +39,8 @@ the password the parent chose, on any device, and opens its own profile only. **
 account of the server, by its username, to share that role; two parents at most, and **Step back** gives it up.
 
 The parents run their young ones in _Settings › Teens and children_: their sources, their hours and their time a day. A
-teen asks for a source; its parents accept or refuse it in _Requests_, and never see another family's. A family also
+teen asks for a source and follows its answer in the catalogue's _My requests_; its parents accept or refuse it on its card in the
+catalogue's _Requests_, which the notification on top of Settings opens, and never see another family's. A family also
 shares a weekly challenge in the game.
 
 ## The server's admin

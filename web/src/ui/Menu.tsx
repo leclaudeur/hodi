@@ -4,6 +4,7 @@ import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useRef } fr
 import type { ReferenceType } from '@floating-ui/react-dom'
 import { useFloatingPanel } from '../lib/floating.ts'
 import styles from './Menu.module.css'
+import Count, { type CountTone } from './Count.tsx'
 
 interface MenuProps {
   open: boolean
@@ -116,6 +117,8 @@ interface MenuItemProps {
   // A choice among others: heavier with a check when it is the one.
   checked?: boolean
   count?: number
+  // Something waiting (the accent, as the sidebars') or a plain quantity (grey).
+  countTone?: CountTone
   // After the label, before the check: a lock.
   end?: ReactNode
   tone?: 'danger' | 'quiet'
@@ -133,6 +136,7 @@ export const MenuItem = ({
   lead,
   checked,
   count,
+  countTone = 'accent',
   end,
   tone,
   disabled,
@@ -149,7 +153,7 @@ export const MenuItem = ({
         lead && <span className={styles.lead}>{lead}</span>
       )}
       <span className={styles.label}>{children}</span>
-      {count !== undefined && <span className={styles.count}>{count}</span>}
+      {count !== undefined && <Count tone={countTone}>{count}</Count>}
       {end}
       {checked && <Check size={16} className={styles.check} aria-hidden="true" />}
     </>

@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import type { SourceAnswer } from '../../api.ts'
 import { seeSourceAnswers } from '../../lib/source-answers.ts'
-import { settingsHref } from '../../lib/use-hash-route.ts'
+import { REQUESTS_PART } from '../../lib/catalogue.ts'
+import { catalogueHref } from '../../lib/use-hash-route.ts'
 import RoundButton from '../../ui/RoundButton.tsx'
 import rows from '../../ui/NoticeRows.module.css'
 import { hostOf } from './RequestsPile.tsx'
@@ -39,7 +40,7 @@ const RequestAnswers = ({ answers }: { answers: SourceAnswer[] }) => {
         const Icon = accepted ? Check : X
         return (
           <div key={answer.id} className={rows.row}>
-            <a className={rows.link} href={settingsHref('sources')}>
+            <a className={rows.link} href={catalogueHref(REQUESTS_PART)}>
               <span className={`${rows.icon} ${accepted ? rows.yes : rows.no}`} aria-hidden="true">
                 <Icon size={14} strokeWidth={2.25} />
               </span>

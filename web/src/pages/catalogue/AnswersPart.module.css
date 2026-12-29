@@ -1,0 +1,25 @@
+/* The theme's capsule and its menu, which opens under it. */
+.pick {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  border-color: var(--topic);
+}
+
+/* The menu opens wider than the capsule, from its centre's side. */
+.pick > [role='menu'] {
+  min-width: 180px;
+}

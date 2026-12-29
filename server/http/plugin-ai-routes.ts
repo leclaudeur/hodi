@@ -2,11 +2,12 @@ import type express from 'express'
 import { MAX_AI_INPUT_BYTES, type PluginAi, type PluginAiStatus } from '../plugins/ai.ts'
 import type { LoadedPlugin, PluginRegistry } from '../plugins/registry.ts'
 import { sameSiteOnly } from './plugin-sandbox-routes.ts'
-import { isServerAdminOf, kindOf, profileIdOf } from './profile-routes.ts'
+import { isServerAdminProfile, kindOf, profileIdOf } from './profile-routes.ts'
 
-// A plugin is for this profile when it is meant for everyone, or for the admin and this is the admin.
+// A plugin is for this profile when it is meant for everyone, or for the admin and this is the admin's profile. Who
+// sees a plugin, not an admin power: a plugin's admin routes sit under /server, closed until two-step validation.
 export const isFor = (plugin: LoadedPlugin, response: express.Response) =>
-  plugin.manifest?.audience === 'all' || isServerAdminOf(response)
+  plugin.manifest?.audience === 'all' || isServerAdminProfile(response)
 
 // How a click on an AiButton that gets no answer is told.
 const AI_STATUS: Record<PluginAiStatus, number> = {

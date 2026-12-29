@@ -20,9 +20,11 @@ import EmptyState from '../../../ui/EmptyState.tsx'
 import FilterChip from '../../../ui/FilterChip.tsx'
 import followedStyles from '../../FollowedScreen.module.css'
 import ListColumn from '../../ListColumn.tsx'
+import toolStyles from '../../ListTools.module.css'
 import rowStyles from '../../MobileFilterRow.module.css'
 import MobilePage from '../../MobilePage.tsx'
 import navStyles from '../../settings/SettingsNav.module.css'
+import { useListKeys } from '../../../lib/keyboard-shortcuts.ts'
 import serverStyles from '../Server.module.css'
 import InboxIcon from './InboxIcon.tsx'
 import styles from './Inbox.module.css'
@@ -39,7 +41,7 @@ const KindFilters = ({ items, chosen, phone, onChoose }: KindFiltersProps) => {
   const kinds = INBOX_KINDS.filter(kind => waiting.some(item => inboxKindOf(item) === kind))
   const handled = filterInbox(items, 'handled').length
   const filters: InboxFilter[] = [null, ...kinds, ...(handled > 0 ? (['handled'] as const) : [])]
-  return (
+  const row = (
     <div
       className={`${phone ? rowStyles.row : followedStyles.filters} no-scrollbar edge-fade`}
       role="group"
@@ -57,6 +59,8 @@ const KindFilters = ({ items, chosen, phone, onChoose }: KindFiltersProps) => {
       ))}
     </div>
   )
+  // On a phone between two lines, as Comptes' search.
+  return phone ? <div className={toolStyles.phone}>{row}</div> : row
 }
 
 interface KindFiltersProps {
@@ -92,7 +96,8 @@ const Row = ({ item, open, phone }: { item: InboxItem; open: boolean; phone: boo
     </>
   )
   return (
-    <li>
+    // A waiting request is a card for ↑ ↓; a handled one is not opened.
+    <li data-card={waiting ? '' : undefined}>
       {waiting ? (
         <a
           className={`${navStyles.entry} ${open ? navStyles.active : ''}`}
@@ -108,8 +113,9 @@ const Row = ({ item, open, phone }: { item: InboxItem; open: boolean; phone: boo
   )
 }
 
+// A line between rows, as between articles: on a phone across the page, as Le fil's.
 const Rows = ({ items, active, phone }: { items: InboxItem[]; active?: string; phone: boolean }) => (
-  <ul className={`${navStyles.entries} ${phone ? '' : serverStyles.lined}`}>
+  <ul className={`${navStyles.entries} ${phone ? serverStyles.phoneList : serverStyles.lined}`}>
     {items.map(item => (
       <Row key={item.id} item={item} open={String(item.id) === active} phone={phone} />
     ))}
@@ -134,6 +140,7 @@ const Empty = ({ handled }: { handled: boolean }) => {
 const InboxList = ({ active }: { active?: string }) => {
   const { t } = useTranslation()
   const phone = !useIsDesktop()
+  useListKeys(!phone)
   const { items, failed } = useInbox()
   const [chosen, setChosen] = useState<InboxFilter>(null)
   const shown = filterInbox(items ?? [], chosen)
@@ -144,7 +151,12 @@ const InboxList = ({ active }: { active?: string }) => {
     <KindFilters items={items} chosen={chosen} phone={phone} onChoose={setChosen} />
   )
   const choose = (
-    <Button icon={SlidersHorizontal} wide href={serverHref('notifications')}>
+    <Button
+      icon={SlidersHorizontal}
+      look={phone ? 'glass' : 'neutral'}
+      wide={!phone}
+      href={serverHref('notifications')}
+    >
       {t('server.inbox.choose')}
       <ArrowRight size={16} aria-hidden="true" />
     </Button>
@@ -160,10 +172,9 @@ const InboxList = ({ active }: { active?: string }) => {
   else if (items && shown.length === 0) list = <Empty handled={chosen === 'handled'} />
 
   return phone ? (
-    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')}>
+    <MobilePage title={title} meta={meta} backHref={SERVER_HREF} backLabel={t('server.backToServer')} footer={choose}>
       {filters}
       <div className={serverStyles.phoneRows}>{list}</div>
-      <div className={styles.choose}>{choose}</div>
     </MobilePage>
   ) : (
     <ListColumn

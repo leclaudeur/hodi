@@ -1,6 +1,7 @@
 import type { TopicSummary } from '../api.ts'
 import { t } from '../lib/i18n.ts'
 import { catalogueHref, topicHref } from '../lib/use-hash-route.ts'
+import { MINE_PART } from '../lib/catalogue.ts'
 
 export interface Step {
   // The first screen: topics to pick, in the middle (no target).
@@ -67,17 +68,10 @@ export const steps = ({ id, label }: TopicSummary, game: boolean): Step[] => [
     until: 'press'
   },
   {
-    target: 'a[href="#/settings/sources"]',
+    target: `a[href="${catalogueHref(MINE_PART)}"]`,
     title: t('tour.sources.title'),
     text: [t('tour.sources.what'), t('tour.sources.open')],
     where: on('#/settings'),
-    until: 'press'
-  },
-  {
-    target: '[data-tour="catalogue"]',
-    title: t('tour.catalogue.title'),
-    text: [t('tour.catalogue.what'), t('tour.catalogue.open')],
-    where: on('#/settings/sources'),
     until: 'press'
   },
   {
@@ -139,7 +133,7 @@ export const teenSteps = (game: boolean): Step[] => [
     until: 'press'
   },
   {
-    target: 'a[href="#/settings/sources"]',
+    target: `a[href="${catalogueHref(MINE_PART)}"]`,
     title: t('tour.teen.ask.title'),
     text: [t('tour.teen.ask.sources')],
     where: on('#/settings'),
@@ -149,7 +143,7 @@ export const teenSteps = (game: boolean): Step[] => [
     target: '[data-tour="ask-source"]',
     title: t('tour.teen.ask.title'),
     text: [t('tour.teen.ask.press')],
-    where: on('#/settings/sources'),
+    where: on(catalogueHref(MINE_PART)),
     until: 'press'
   },
   {
@@ -157,7 +151,7 @@ export const teenSteps = (game: boolean): Step[] => [
     target: ':has(> [data-tour="ask-link"])',
     title: t('tour.teen.ask.title'),
     text: [t('tour.teen.ask.paste'), t('tour.teen.ask.parents')],
-    where: on('#/settings/sources'),
+    where: on(catalogueHref(MINE_PART)),
     until: 'next',
     closeDialog: true
   },

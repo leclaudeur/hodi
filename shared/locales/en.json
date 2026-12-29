@@ -293,6 +293,7 @@
     "loadFailed": "The profiles couldn’t be loaded. Reload the page in a moment.",
     "who": "Who’s in?",
     "locked": "Protected by a password",
+    "lockedCode": "Protected by the parental code",
     "add": "Add",
     "admin": "Admin",
     "code": {
@@ -342,8 +343,9 @@
     "before": "You can read from {{time}}.",
     "switch": "Switch profile",
     "timeUpTomorrow": "Your reading time is over for today. You can read again tomorrow.",
-    "meHint": "Name, photo, language, today’s time",
-    "meIntro": "Your name, your photo, your language and today’s reading time. You can also replay the guided tour, or reset your settings.",
+    "meHint": "Time of the day, tour, reset",
+    "meIntro": "Today’s reading time, the guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
+    "meIntroUntimed": "The guided tour and the reset. Your name, photo and language are in <i>My account</i>.",
     "today": "Today",
     "readingTime": "Screen time left",
     "readingHint": "{{time}} / day · set by your parents",
@@ -435,9 +437,7 @@
     "placeholder": "E.g. theverge.com",
     "send": "Ask",
     "sent": "Request sent",
-    "mine": "My requests",
     "pending": "Pending",
-    "pendingLabel": "Waiting for your parents",
     "byParents": "Added by your parents",
     "count_one": "{{count}} request",
     "count_other": "{{count}} requests",
@@ -459,18 +459,15 @@
     "waiting_one": "{{count}} waiting",
     "waiting_other": "{{count}} waiting",
     "asks": "{{name}} asks for {{source}}",
-    "dialogTitle": "Source request",
     "topic": "Theme",
     "accept": "Accept",
     "refuse": "Refuse",
     "accepted": "{{source}} added for {{name}}",
     "refused": "Request refused",
     "answerFailed": "The answer could not be sent. Try again in a moment.",
-    "gone": "This request was already answered.",
     "fiche": "Requests",
     "ficheNone": "None waiting",
     "see": "See",
-    "changeTopic": "Change",
     "asksRow": "<b>{{name}}</b> asks for a source",
     "answerAccepted": "<b>Your parents</b> said yes",
     "answerRefused": "<b>Your parents</b> said no",
@@ -584,11 +581,6 @@
         "enjoy": "Happy reading.",
         "go": "Let's go"
       }
-    },
-    "catalogue": {
-      "title": "The catalogue",
-      "what": "The server’s sources, by topic.",
-      "open": "Open the catalogue."
     }
   },
   "offline": {
@@ -1626,7 +1618,7 @@
     "option24": "24 h",
     "option12": "12 h",
     "example24": "21:00",
-    "example12": "9:00 PM"
+    "example12": "09:00 PM"
   },
   "confirm": {
     "history": {
@@ -1757,8 +1749,6 @@
     "sources": "The kids’ catalogue, by theme. Base sources start on: keep the ones that suit them. <b>Only sources that are on</b> reach their feed.",
     "shareTo": "Pick one or more people. The article lands in their <i>Shares</i>, with your note if you write one.",
     "ask": "Paste the link of a site or a YouTube channel. <b>Your parents</b> get your request: if they accept, it reaches your feed or <i>Videos</i>.",
-    "request": "<b>{{name}}</b> would like this source in their feed. Accepted, it shows up <b>for {{name}} only</b>, filed in the theme below.",
-    "requestChannel": "<b>{{name}}</b> would like to follow this channel. Accepted, it shows up <b>for {{name}} only</b>, in their <i>Videos</i>.",
     "passwordOpen": "<b>{{name}}</b> has their own account. Type their password to open their profile on this device.",
     "shareToHandle": "Pick one or more people, or add someone by their <b>@username</b>. The article lands in their <i>Shares</i>, with a word if you write one."
   },
@@ -2247,7 +2237,7 @@
     },
     "notifications": {
       "title": "Alerts",
-      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>Notifications</i>.",
+      "intro": "How the server lets you know of each thing: by e-mail to your address, in push on your devices, or both. Everything also stays in <i>To do</i>.",
       "core": "Server",
       "thisDevice": "This device",
       "device": "Push on this device",
@@ -2458,12 +2448,12 @@
     "sourceReport": {
       "eyebrow": "Server",
       "title": "Source reported: {{name}}",
-      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue in To do."
+      "text": "Someone reported {{name}}. Keep it or take it out of the catalogue."
     },
     "shareReport": {
       "eyebrow": "Server",
       "title": "Share reported",
-      "text": "Someone reported a share they received. Ignore it or act on the account that sent it in To do."
+      "text": "Someone reported a share they received. Ignore it or act on the account that sent it."
     }
   },
   "forgot": {
@@ -2682,14 +2672,15 @@
     "title": "Catalogue",
     "parts": "Sections",
     "intro": "This topic’s sources on the server, all approved by the admin. <i>Add</i> puts one in <i>My sources</i>, where it stays ticked here; <i>Remove</i> takes it out.",
-    "mine": "in your sources",
+    "mine": {
+      "title": "My sources"
+    },
     "add": "Add {{name}} to your sources",
     "remove": "Take {{name}} out of your sources",
     "openSite": "Open the site",
     "added": "{{name}} added to your sources",
     "removed": "{{name}} taken out of your sources",
     "addFailed": "The source could not be added. Try again in a moment.",
-    "browse": "Browse the catalogue",
     "empty": {
       "title": "No source",
       "text": "Nothing matches your search."
@@ -2701,7 +2692,43 @@
       "az": "A to Z",
       "za": "Z to A",
       "popular": "Most popular",
-      "unpopular": "Least popular"
+      "unpopular": "Least popular",
+      "topic": "By topic"
+    },
+    "new": {
+      "badge": "New",
+      "title": "What’s new",
+      "topics": "Topics",
+      "intro": "Sources that joined the server in the last {{count}} days, from every topic, all approved by the admin. <i>Add</i> puts one in <i>My sources</i>, where it stays ticked here; <i>Remove</i> takes it out.",
+      "search": "Search what’s new",
+      "empty": {
+        "title": "Nothing new",
+        "text": "Sources added in the last few days show up here."
+      }
+    },
+    "requests": {
+      "title": "My requests",
+      "intro": "The sources asked of the parents, and their answer. An accepted source arrives in <i>My sources</i>.",
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "empty": {
+        "title": "No requests",
+        "text": "A source asked of the parents shows up here."
+      }
+    },
+    "mineEmpty": {
+      "title": "No sources",
+      "text": "Add one from a catalogue topic or by its link."
+    },
+    "answers": {
+      "title": "Requests",
+      "intro": "Sources the teens asked for. An accepted source only shows up for the teen who asked, in the topic picked on its card.",
+      "asks": "Asked by <b>{{name}}</b>",
+      "empty": {
+        "title": "No requests",
+        "text": "A source a teen asks for shows up here."
+      },
+      "topic": "Topic: {{topic}}. Change"
     }
   },
   "sourceCard": {

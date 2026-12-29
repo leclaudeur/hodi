@@ -5,6 +5,7 @@ import { usePlugins } from '../../plugins/registry.ts'
 import { SETTINGS_HREF, type SettingsSection } from '../../lib/use-hash-route.ts'
 import MobilePage from '../MobilePage.tsx'
 import SectionPage from './SectionPage.tsx'
+import { useFirstSection, useSourcesMoved } from './first-section.ts'
 import RowsSkeleton from './SettingsSkeleton.tsx'
 import AboutSection from './sections/AboutSection.tsx'
 import FollowedSection from './sections/FollowedSection.tsx'
@@ -18,7 +19,8 @@ import ThemesSection from './sections/ThemesSection.tsx'
 import PluginPage from './sections/plugins/PluginPage.tsx'
 
 interface SettingsPanelProps {
-  section: SettingsSection
+  // null: Réglages' first section.
+  section: SettingsSection | null
   // One thing of the section: a plugin's id.
   item?: string
   topics: TopicInfo[] | null
@@ -53,8 +55,11 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
 }
 
 // One section of the settings: beside their list on a computer, its own page on a phone.
-const SettingsPanel = ({ section, item, topics, layout, onUnauthorized }: SettingsPanelProps) => {
+const SettingsPanel = ({ section: asked, item, topics, layout, onUnauthorized }: SettingsPanelProps) => {
   const { t } = useTranslation()
+  const first = useFirstSection()
+  const section = asked ?? first
+  const moved = useSourcesMoved(section)
   // A plugin's own page: its entry where its manifest puts it, back to Réglages.
   const pagePluginId = section === 'plugin' && item ? item : null
   const { plugins } = usePlugins()
@@ -72,6 +77,7 @@ const SettingsPanel = ({ section, item, topics, layout, onUnauthorized }: Settin
     return t(`settings.titles.${section}`)
   }
 
+  if (moved) return null
   if (layout === 'phone')
     return (
       <MobilePage title={titleOf()} backHref={SETTINGS_HREF} backLabel={t('nav.backToSettings')}>

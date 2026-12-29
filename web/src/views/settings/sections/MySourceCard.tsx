@@ -5,6 +5,7 @@ import { cardTopicOf } from '../../../lib/source-card.ts'
 import { sourceState } from '../../../lib/settings-data.ts'
 import Button from '../../../ui/Button.tsx'
 import RoundButton from '../../../ui/RoundButton.tsx'
+import NewFlag from '../../../ui/NewFlag.tsx'
 import SourceCard from '../../../ui/SourceCard.tsx'
 import styles from '../../../ui/SourceCard.module.css'
 import SourceReaders from '../../../ui/SourceReaders.tsx'
@@ -107,6 +108,7 @@ const MySourceCard = (props: MySourceCardProps) => {
       topic={topic}
       moreTopics={moreTopics}
       corner={<SourceReaders readers={source.readers} />}
+      flag={<NewFlag shown={source.isNew === true} />}
       badge={<Badge source={source} low={low} />}
       start={
         <>

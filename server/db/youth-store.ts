@@ -111,6 +111,22 @@ interface RulesRow {
 
 const rangeOf = (start: string | null, end: string | null) => (start && end ? { start, end } : null)
 
+type RequestRow = {
+  id: number
+  profile_id: number
+  source: string
+  status: SourceRequest['status']
+  at: number
+}
+
+const requestOf = (row: RequestRow): SourceRequest => ({
+  id: row.id,
+  profileId: row.profile_id,
+  source: JSON.parse(row.source) as Source,
+  status: row.status,
+  at: row.at
+})
+
 export class YouthStore {
   readonly #db: Database
   readonly #timeZone: (profileId: number) => string
@@ -297,20 +313,15 @@ export class YouthStore {
          WHERE (? IS NULL OR id = ?) AND (? IS NULL OR profile_id = ?) AND (? IS NULL OR status = ?)
          ORDER BY status != 'pending', at DESC, id DESC`
       )
-      .all(id ?? null, id ?? null, profileId ?? null, profileId ?? null, status ?? null, status ?? null) as {
-      id: number
-      profile_id: number
-      source: string
-      status: SourceRequest['status']
-      at: number
-    }[]
-    return rows.map(row => ({
-      id: row.id,
-      profileId: row.profile_id,
-      source: JSON.parse(row.source) as Source,
-      status: row.status,
-      at: row.at
-    }))
+      .all(id ?? null, id ?? null, profileId ?? null, profileId ?? null, status ?? null, status ?? null) as RequestRow[]
+    return rows.map(requestOf)
+  }
+
+  // A teen's latest requests, answered or not: the waiting ones first, then by the latest news of each.
+  latestRequests(profileId: number, limit: number): SourceRequest[] {
+    const latest = `SELECT id, profile_id, source, status, at FROM source_requests WHERE profile_id = ?
+      ORDER BY status != 'pending', COALESCE(decided_at, at) DESC, id DESC LIMIT ?`
+    return (this.#db.prepare(latest).all(profileId, limit) as RequestRow[]).map(requestOf)
   }
 
   // Its parents' answers it has not seen yet, the latest first.

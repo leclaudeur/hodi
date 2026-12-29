@@ -51,6 +51,7 @@ export const StatusSelect = ({ value, counts, onChange }: StatusSelectProps) => 
             key={key}
             checked={key === value}
             count={counts[key]}
+            countTone="neutral"
             disabled={counts[key] === 0 && key !== value}
             onClick={() => {
               setOpen(false)

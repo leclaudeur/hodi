@@ -664,11 +664,6 @@
     color var(--duration) var(--ease);
 }
 
-.seeOnDone {
-  border-color: var(--text-3);
-  color: var(--text);
-}
-
 .seeOn > svg {
   flex-shrink: 0;
   /* Level with the capitals beside it rather than with their line box. */

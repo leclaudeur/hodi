@@ -64,6 +64,27 @@
   }
 }
 
+/* The same lists on a phone, as Le fil's articles: rows across the page with their content at its margin, a line
+   between them, no card. */
+.phoneList {
+  gap: 0;
+}
+
+.phoneList li > * {
+  /* An article card's padding on a phone. */
+  padding: 16px var(--gutter);
+  border: 0;
+  border-radius: 0;
+}
+
+.phoneList li + li::before {
+  display: block;
+  height: 1px;
+  margin: 0 var(--gutter);
+  background: var(--divider);
+  content: '';
+}
+
 /* Serveur › E-mail: the server's name, and its port beside it, narrow. */
 .hostRow {
   display: grid;
@@ -74,10 +95,4 @@
 /* « Inviter quelqu'un », under the accounts as every list's add button. */
 .invite {
   display: flex;
-}
-
-@media (max-width: 1023px) {
-  .invite {
-    padding: 12px var(--gutter) 16px;
-  }
 }

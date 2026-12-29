@@ -31,7 +31,7 @@ const mountProfileState = (api: express.Router, wiring: Wiring) => {
   const accounts = options.accounts
   const signedInHere = (request: express.Request) => session.sessionsOf(request).map(signedIn => signedIn.account.id)
   api.use(shareRoutes({ users, profiles, accounts, signedInHere, news, game, alerts, now }))
-  if (game) api.use(gameRoutes({ game, news, profiles, now }))
+  if (game) api.use(gameRoutes({ game, news, profiles, ...(accounts ? { accounts } : {}), now }))
   const readFacts = readFactsOf(news)
   const lock = (response: express.Response) => {
     const profile = profiles?.get(profileIdOf(response))
@@ -182,6 +182,7 @@ export const mountReading = (api: express.Router, wiring: Wiring) => {
     sourceViewRoutes({
       ...{ news, users, youth, icons, now },
       readers: sources && (() => sources.store.readers()),
+      arrivals: sources && (() => sources.store.arrivals()),
       unlisted: sources?.reviews && (() => sources.reviews?.unlisted() ?? new Set<string>()),
       official: sources && (() => new Set(allSources(sources.file).map(source => source.id)))
     })

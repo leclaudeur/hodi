@@ -1,6 +1,8 @@
 import express from 'express'
 import type { GameStore } from '../db/game-store.ts'
 import type { ProfileStore } from '../db/profile-store.ts'
+import type { UserAccountStore } from '../db/user-account-store.ts'
+import { familyOf } from './family.ts'
 import type { NewsService } from '../news/news-service.ts'
 import { profileIdOf, requireServerAdmin } from './profile-routes.ts'
 import { idParam } from './id-param.ts'
@@ -21,7 +23,18 @@ interface GameRoutesOptions {
   game: GameStore
   news: NewsService
   profiles?: ProfileStore
+  // The accounts and their families; absent in tests without accounts.
+  accounts?: UserAccountStore
   now: () => number
+}
+
+// The profiles the ranking shows the one asking: itself and its family's, wherever they read. Never another adult's
+// who only shares the device. A profile with no account is the household of before: the device's profiles.
+const rankedOf = ({ profiles, accounts }: GameRoutesOptions, profileId: number) => {
+  const account = accounts?.ofProfile(profileId)
+  if (!accounts || !account) return profiles?.list() ?? []
+  const ids = [account.id, ...familyOf(accounts)(account.id)].map(id => accounts.profileOf(id))
+  return ids.flatMap(id => (typeof id === 'number' ? (profiles?.find(id) ?? []) : []))
 }
 
 // The themes the all-rounder badge asks for: those with sources.
@@ -82,14 +95,15 @@ const mountOwnGameRoutes = (router: express.Router, { game, news, now }: GameRou
   })
 }
 
-const mountHouseholdGameRoutes = (router: express.Router, { game, news, profiles, now }: GameRoutesOptions) => {
+const mountHouseholdGameRoutes = (router: express.Router, options: GameRoutesOptions) => {
+  const { game, news, now } = options
   const gameTopics = gameTopicsOf(news)
 
   // Statistiques > Foyer: the week's challenge and ranking, each profile with its level and badge.
   router.get('/game', (_request, response) => {
     const profileId = profileIdOf(response)
     const language = news.languageOf(profileId)
-    const ranking = (profiles?.list() ?? []).map(profile => {
+    const ranking = rankedOf(options, profileId).map(profile => {
       const { week, level, name, progress } = game.summary(profile.id, now(), language)
       return { profileId: profile.id, week, level, name, progress, badge: game.wornBadge(profile.id, gameTopics()) }
     })
@@ -105,7 +119,7 @@ const mountHouseholdGameRoutes = (router: express.Router, { game, news, profiles
   // Another profile's sheet: its level and the badges it earned.
   router.get('/game/profiles/:id', (request, response) => {
     const id = idParam(request.params.id)
-    if (!profiles?.list().some(profile => profile.id === id)) {
+    if (!rankedOf(options, profileIdOf(response)).some(profile => profile.id === id)) {
       response.status(404).json({ error: 'not_found' })
       return
     }

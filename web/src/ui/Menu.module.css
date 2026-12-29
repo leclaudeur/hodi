@@ -121,12 +121,6 @@
   text-overflow: ellipsis;
 }
 
-.count {
-  color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
 .check {
   flex-shrink: 0;
   color: var(--text);
