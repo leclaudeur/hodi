@@ -8,6 +8,8 @@ export interface CatalogueEntry {
   name: string
   site: string
   lang: 'fr' | 'en'
+  // A site's articles, or a channel's videos or episodes.
+  kind: SourceStatus['kind']
   description?: string
   readers?: number
   official: boolean
@@ -57,6 +59,7 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
     name: source.name,
     site: source.site,
     lang: source.lang,
+    kind: source.kind,
     ...(source.description ? { description: source.description } : {}),
     ...(source.readers ? { readers: source.readers } : {}),
     official: source.official === true,
@@ -73,6 +76,8 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
       name: proposal.name,
       site: proposal.site,
       lang: proposal.lang,
+      // sources.yml's topics hold sites only.
+      kind: 'article' as const,
       official: true,
       topicIds: [proposal.topicId],
       mine: false,

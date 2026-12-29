@@ -2737,6 +2737,7 @@
     "moreTopics_one": "Encore {{count}} thème",
     "moreTopics_other": "Encore {{count}} thèmes",
     "low": "Peu ouverte",
+    "video": "Chaîne vidéo",
     "addTitle": "Ajouter une source",
     "addText": "Par son lien, ou par thème.",
     "ask": "Demander",

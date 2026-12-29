@@ -80,6 +80,7 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }:
       name={entry.name}
       topic={topic}
       moreTopics={moreTopics}
+      video={entry.kind !== 'article'}
       corner={<SourceReaders readers={entry.readers} />}
       // Not on Nouveautés, where every source is.
       flag={<NewFlag shown={!dated && isNew(entry)} />}

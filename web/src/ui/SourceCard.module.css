@@ -76,6 +76,18 @@
   display: block;
 }
 
+/* A video channel, at the logo's bottom left, so a badge can show on the other side. Lucide's triangle sits 1/24
+   right of its box's middle: moved back, it is centred in the round. */
+.video {
+  right: auto;
+  left: -4px;
+  background: var(--text);
+}
+
+.video svg {
+  translate: calc(-100% / 24) 0;
+}
+
 .corner {
   position: absolute;
   top: 18px;

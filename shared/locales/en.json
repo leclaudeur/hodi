@@ -2737,6 +2737,7 @@
     "moreTopics_one": "{{count}} more topic",
     "moreTopics_other": "{{count}} more topics",
     "low": "Little read",
+    "video": "Video channel",
     "addTitle": "Add a source",
     "addText": "By its link, or by topic.",
     "ask": "Ask",

@@ -110,6 +110,7 @@ const MySourceCard = (props: MySourceCardProps) => {
       corner={<SourceReaders readers={source.readers} />}
       flag={<NewFlag shown={source.isNew === true} />}
       badge={<Badge source={source} low={low} />}
+      video={source.kind !== 'article'}
       start={
         <>
           <Button
