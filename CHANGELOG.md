@@ -8,6 +8,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- **Adding a child starts with its type**: Teen, or Child shown as coming soon, then the name, photo and colour, then the password.
+
 ## [1.0.0-beta.16] - 2026-12-29
 
 Report a problem joins Settings, sources show their language with a filter for it, video channels are filed under the
