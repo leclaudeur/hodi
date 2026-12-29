@@ -8,6 +8,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- **Report a problem warns in a blue notice** that a GitHub issue is public, above the server admin's two buttons.
+
 ## [1.0.0-beta.16] - 2026-12-29
 
 Report a problem joins Settings, sources show their language with a filter for it, video channels are filed under the
