@@ -298,7 +298,11 @@ export const CONFIG_SCHEMA = {
     warmDelay: 'duration',
     speechKeepAlive: 'duration',
     dailySummaryFreshFor: 'duration',
-    restartWait: 'duration'
+    restartWait: 'duration',
+    tourAwayAfter: 'duration',
+    tourMissingAfter: 'duration',
+    tourViaWait: 'duration',
+    tourAddedPause: 'duration'
   }
 } as const satisfies Record<string, Record<string, ConfigKind>>
 
