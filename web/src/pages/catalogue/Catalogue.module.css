@@ -28,14 +28,25 @@ main.wide {
   position: relative;
 }
 
+/* The language and the sort, side by side at the bar's end. */
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
 @media (max-width: 600px) {
   .toolbar > :first-child {
     max-width: none;
   }
 
-  /* Under the search, the sort takes the whole row, as Mes sources' selectors. */
-  .sort {
+  /* Under the search, the selectors share the whole row, as Mes sources' do. */
+  .filters {
     flex: 1 1 100%;
+  }
+
+  .sort {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .sort > button {

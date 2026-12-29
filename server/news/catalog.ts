@@ -4,6 +4,8 @@ import { type Labelled, parseLabels } from '../labels.ts'
 
 export type SourceKind = 'article' | 'video' | 'podcast'
 export type Language = 'fr' | 'en'
+// The language a source writes in: any two-letter code (ISO 639-1), as feeds say it (fr, en, de, nl…).
+export type SourceLanguage = string
 // The young profiles' kinds (see db/profile-store.ts).
 export type YoungKind = 'teen' | 'child'
 
@@ -12,7 +14,7 @@ export interface Source {
   name: string
   url: string
   kind: SourceKind
-  lang: Language
+  lang: SourceLanguage
   // Hosts whose article pages Hodi may fetch for this source (subdomains included).
   domains: string[]
   // false: articles never open in the reader (consent wall...); the app shows the
@@ -57,6 +59,7 @@ export interface Catalog {
 const ID_PATTERN = /^[a-z0-9-]+$/
 const KINDS: SourceKind[] = ['article', 'video', 'podcast']
 const LANGUAGES: Language[] = ['fr', 'en']
+const LANGUAGE_CODE = /^[a-z]{2}$/
 const YOUNG_KINDS: YoungKind[] = ['teen', 'child']
 
 const youngKindsOf = (value: unknown, where: string) =>
@@ -108,11 +111,12 @@ const parseSource = (value: unknown, where: string, defaultKind: SourceKind): So
   const id = asString(raw.id, `${where}.id`)
   const url = asString(raw.url, `${where}.url`)
   const kind = (raw.kind ?? defaultKind) as SourceKind
-  const lang = (raw.lang ?? 'fr') as Language
+  const lang = raw.lang ?? 'fr'
 
   if (!ID_PATTERN.test(id)) fail(`${where}.id`, 'use lowercase letters, digits and dashes')
   if (!KINDS.includes(kind)) fail(`${where}.kind`, `expected one of ${KINDS.join(', ')}`)
-  if (!LANGUAGES.includes(lang)) fail(`${where}.lang`, `expected one of ${LANGUAGES.join(', ')}`)
+  if (typeof lang !== 'string' || !LANGUAGE_CODE.test(lang))
+    fail(`${where}.lang`, 'expected a two-letter code (fr, en, de…)')
   if (new URL(url).protocol !== 'https:') fail(`${where}.url`, 'feeds must use https')
 
   const domains = (raw.domains === undefined ? [] : asList(raw.domains, `${where}.domains`)).map((domain, index) =>
@@ -138,7 +142,7 @@ const parseSource = (value: unknown, where: string, defaultKind: SourceKind): So
     name: asString(raw.name, `${where}.name`),
     url,
     kind,
-    lang,
+    lang: lang as SourceLanguage,
     domains,
     reader,
     skip,

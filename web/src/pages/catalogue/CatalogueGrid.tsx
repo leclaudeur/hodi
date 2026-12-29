@@ -78,6 +78,7 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }:
     <SourceCard
       sourceId={entry.id}
       name={entry.name}
+      lang={entry.lang}
       topic={topic}
       moreTopics={moreTopics}
       video={entry.kind !== 'article'}

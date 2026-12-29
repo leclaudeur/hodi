@@ -56,7 +56,7 @@ export interface SourceProposal {
   id: string
   name: string
   topicId: string
-  lang: 'fr' | 'en'
+  lang: FeedItem['lang']
   site: string
 }
 

@@ -5,7 +5,7 @@ import Button from '../../../ui/Button.tsx'
 import RoundButton from '../../../ui/RoundButton.tsx'
 import styles from './SiteList.module.css'
 import LanguageChip from '../../../ui/LanguageChip.tsx'
-import type { Language } from '../../../lib/i18n.ts'
+import type { SourceLanguage } from '../../../api.ts'
 
 // The site's address as it reads: "numerama.com".
 export const siteOf = (link: string) => {
@@ -25,7 +25,7 @@ interface SiteRowProps {
   name: string
   link: string
   // The site's language, when it is known.
-  lang?: Language
+  lang?: SourceLanguage
   // What the AI says of it, how it reads, its last article.
   children?: ReactNode
   added: boolean

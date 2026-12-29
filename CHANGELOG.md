@@ -10,6 +10,16 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Added
 
+- **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
+  language filter, named in full, once their sources are in more than one language.
+
+### Changed
+
+- **A source can be in any language**: one added from a link keeps the language its feed says, not just French or
+  English.
+
+### Added
+
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
 
 ### Changed

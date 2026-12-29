@@ -97,6 +97,13 @@ describe('parseCatalog', () => {
     assert.throws(() => named('[Monde]'), /label: expected a name, or one per language/)
   })
 
+  it('takes any two-letter language for a source, and nothing else', () => {
+    const korben = (lang: string) =>
+      parseCatalog(valid.replace('domains: [korben.info]', `domains: [korben.info]\n        lang: ${lang}`))
+    assert.equal(korben('de').topics[0]?.sources[0]?.lang, 'de')
+    assert.throws(() => korben('german'), /lang: expected a two-letter code/)
+  })
+
   it('reads base as the household languages a source is a base one for', () => {
     const korben = (extra: string) =>
       parseCatalog(valid.replace('domains: [korben.info]', `domains: [korben.info]\n${extra}`))

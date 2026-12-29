@@ -25,6 +25,8 @@ interface FilterInput {
   search: string
   filter: SourceFilter
   topicFilter: string[]
+  // One language's sources only; null, every one.
+  lang?: string | null
 }
 
 // The sources the search, the state filter and the topic filter keep, with what the toolbar shows about them.
@@ -35,7 +37,8 @@ export const filterSources = ({
   engagement,
   search,
   filter,
-  topicFilter
+  topicFilter,
+  lang = null
 }: FilterInput) => {
   // A channel is in no topic: its « Écouter et regarder » theme stands in.
   const topicsOf = (sourceId: string): TopicInfo[] => {
@@ -66,6 +69,7 @@ export const filterSources = ({
   const shown = (sources ?? []).filter(
     source =>
       matches[chosen](source) &&
+      (lang === null || source.lang === lang) &&
       (chosenTopics.length === 0 || topicsOf(source.id).some(topic => chosenTopics.includes(topic.id))) &&
       (!wanted ||
         foldText(

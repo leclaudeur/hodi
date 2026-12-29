@@ -1,5 +1,5 @@
 import { XMLParser } from 'fast-xml-parser'
-import type { Language, Source, SourceKind } from './catalog.ts'
+import type { Source, SourceKind, SourceLanguage } from './catalog.ts'
 import { guessLanguage } from './language.ts'
 import { canonicalLink, decodeEntities, firstImageInHtml, htmlToText, itemId, summaryText, truncate } from './text.ts'
 import { CONFIG } from '../fixed-config.ts'
@@ -15,7 +15,7 @@ export interface FeedItem {
   sourceId: string
   sourceName: string
   kind: SourceKind
-  lang: Language
+  lang: SourceLanguage
   title: string
   summary: string
   link: string
@@ -226,7 +226,8 @@ export const parseFeedEntries = (xml: string, source: Source): FeedEntry[] => {
 // kept. Only when the feed holds some of it: a source added without its language said is taken as French, and
 // an English one must not lose everything.
 const inSourceLanguage = (entries: FeedEntry[], source: Source) => {
-  const guessed = entries.map(({ item }) => guessLanguage(`${item.title} ${item.summary}`))
+  // Only French and English are told apart: a source in another language keeps all its entries.
+  const guessed: (string | null)[] = entries.map(({ item }) => guessLanguage(`${item.title} ${item.summary}`))
   if (!guessed.includes(source.lang)) return entries
   return entries.filter((_, index) => guessed[index] === null || guessed[index] === source.lang)
 }

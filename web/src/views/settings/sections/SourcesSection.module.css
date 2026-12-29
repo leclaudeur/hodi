@@ -40,6 +40,15 @@
     justify-content: center;
     width: 100%;
   }
+
+  /* Three selectors do not fit one row: the language takes its own, above the sort and the state. */
+  .filters:has(> .language) {
+    flex-wrap: wrap;
+  }
+
+  .filters > .language {
+    flex-basis: 100%;
+  }
 }
 
 /* A grid under its title and count, as Le fil's days. */
