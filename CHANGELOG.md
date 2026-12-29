@@ -8,6 +8,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.15] - 2026-12-29
+
+The catalogue holds all source management: My sources, What’s new and Requests come first. Everything the beta.14 test runs
+found is fixed, two-step validation is checked by the server for its admin, and Manga & Anime and Cybersecurity join
+the topics. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 keep running; 1.0.0-beta.8 and later need this
+Hodi.
+
 ### Added
 
 - **A Server item in the sidebar** for the server's admin, last of the main lists, with the count of requests waiting
@@ -831,8 +838,9 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.14...HEAD
-[1.0.0-beta.14]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.13...v1.0.0-beta.14
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...HEAD
+[1.0.0-beta.15]: https://github.com/leclaudeur/hodi/compare/e7582b1...v1.0.0-beta.15
+[1.0.0-beta.14]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.13...e7582b1
 [1.0.0-beta.13]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.12...v1.0.0-beta.13
 [1.0.0-beta.12]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.11...v1.0.0-beta.12
 [1.0.0-beta.11]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.10...v1.0.0-beta.11

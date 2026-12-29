@@ -10,6 +10,10 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+## [1.0.0-beta.9] - 2026-12-29
+
+Needs Hodi 1.0.0-beta.15 or later, like 1.0.0-beta.8. Plugins built with 1.0.0-beta.7 or 1.0.0-beta.8 keep running.
+
 ### Changed
 
 - `ReaderButton`'s `done` no longer changes the button's look: a done action still opens something, and the greyed
