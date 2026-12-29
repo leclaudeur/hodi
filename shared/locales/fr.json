@@ -154,7 +154,7 @@
     },
     "kindHints": {
       "adult": "Toute l’app. Gère aussi les profils des jeunes.",
-      "teen": "La même app, sources et temps réglés par ses parents.",
+      "teen": "L’app, encadrée par ses parents.",
       "child": "App simple, sources de ses parents."
     },
     "avatar": "Avatar",
@@ -2651,6 +2651,7 @@
   "children": {
     "create": {
       "title": "Ajouter un enfant",
+      "soon": "Bientôt",
       "passwordTitle": "Le mot de passe {{name, de}}",
       "button": "Créer",
       "done": "Compte {{name, de}} créé",

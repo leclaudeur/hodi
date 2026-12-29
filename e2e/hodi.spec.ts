@@ -318,8 +318,11 @@ test('creates a teen’s account, which signs in with its username and the passw
   await page.goto('/#/account/children')
   await page.getByRole('button', { name: 'Ajouter un enfant' }).click()
   const dialog = page.getByRole('dialog', { name: 'Ajouter un enfant' })
+  // Its type first: Ado, as Enfant is not ready yet.
+  await expect(dialog.getByRole('radio', { name: /Enfant/ })).toBeDisabled()
+  await expect(dialog.getByRole('radio', { name: /Ado/ })).toBeChecked()
+  await dialog.getByRole('button', { name: 'Continuer' }).click()
   await dialog.getByRole('textbox', { name: 'Prénom' }).fill('Zoé')
-  await dialog.getByRole('radio', { name: 'Ado' }).check()
   await expect(dialog.getByRole('textbox', { name: 'Identifiant' })).toHaveValue('zoe')
   await dialog.getByRole('button', { name: 'Continuer' }).click()
   const password = page.getByRole('dialog', { name: 'Le mot de passe de Zoé' })

@@ -1,3 +1,4 @@
+import { Backpack, ToyBrick } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type ChildAccount, PROFILE_COLORS, type ProfileColor, createChild, uploadProfilePhoto } from '../../api.ts'
@@ -8,6 +9,7 @@ import Dialog from '../../ui/Dialog.tsx'
 import DialogActions from '../../ui/DialogActions.tsx'
 import FormStatus from '../../ui/FormStatus.tsx'
 import NewPasswordFields from '../../ui/NewPasswordFields.tsx'
+import RadioCards from '../../ui/RadioCards.tsx'
 import { passwordStrength } from '../../lib/password-strength.ts'
 import householdStyles from '../household/Household.module.css'
 import ProfileForm, { type ProfileDraft } from './ProfileForm.tsx'
@@ -20,12 +22,46 @@ interface CreateChildProps {
   onCreated: (child: ChildAccount) => void
 }
 
-// Mon compte › Mes enfants › « Créer un compte »: who it is (ado or enfant, name, @identifier, colour), then the
-// password its parent chooses. Its sources and hours are set on its card afterwards.
+// The account's type first, on its own: Ado, and Enfant shown but not ready while its interface is redone.
+const KindStep = ({ onCancel, onNext }: { onCancel: () => void; onNext: () => void }) => {
+  const { t } = useTranslation()
+  const [kind, setKind] = useState<string | null>('teen')
+  const cards = [
+    {
+      id: 'teen',
+      label: t('profileForm.kinds.teen'),
+      hint: t('profileForm.kindHints.teen'),
+      icon: <Backpack size={18} />
+    },
+    {
+      id: 'child',
+      label: t('profileForm.kinds.child'),
+      hint: t('profileForm.kindHints.child'),
+      icon: <ToyBrick size={18} />,
+      soon: t('children.create.soon')
+    }
+  ]
+  return (
+    <div className={householdStyles.form}>
+      <RadioCards label={t('profileForm.type')} cards={cards} value={kind} onChange={setKind} />
+      <DialogActions>
+        <Button onClick={onCancel}>{t('common.cancel')}</Button>
+        <Button look="primary" disabled={kind === null} onClick={onNext}>
+          {t('common.continue')}
+        </Button>
+      </DialogActions>
+    </div>
+  )
+}
+
+// Mon compte › Mes enfants › « Créer un compte »: its type, then who it is (photo, name, @identifier, colour), then
+// the password its parent chooses. Its sources and hours are set on its card afterwards.
 const CreateChildDialog = ({ open, taken, onClose, onCreated }: CreateChildProps) => {
   const { t } = useTranslation()
+  const [typed, setTyped] = useState(false)
   const [draft, setDraft] = useState<ProfileDraft | null>(null)
   const close = () => {
+    setTyped(false)
     setDraft(null)
     onClose()
   }
@@ -35,14 +71,15 @@ const CreateChildDialog = ({ open, taken, onClose, onCreated }: CreateChildProps
       onClose={close}
       title={draft ? t('children.create.passwordTitle', { name: draft.name }) : t('children.create.title')}
     >
-      {open && !draft && (
+      {open && !typed && <KindStep onCancel={close} onNext={() => setTyped(true)} />}
+      {open && typed && !draft && (
         <ProfileForm
           defaultColor={PROFILE_COLORS.find(color => !taken.includes(color))}
-          kinds={['teen', 'child']}
           withHandle={{}}
           submitLabel={t('common.continue')}
-          onCancel={close}
-          onSave={async next => setDraft(next)}
+          cancelLabel={t('common.back')}
+          onCancel={() => setTyped(false)}
+          onSave={async next => setDraft({ ...next, kind: 'teen' })}
         />
       )}
       {open && draft && (
@@ -50,6 +87,7 @@ const CreateChildDialog = ({ open, taken, onClose, onCreated }: CreateChildProps
           draft={draft}
           onBack={() => setDraft(null)}
           onCreated={child => {
+            setTyped(false)
             setDraft(null)
             onCreated(child)
           }}
