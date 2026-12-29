@@ -1,11 +1,12 @@
-import { EyeOff, LibraryBig, Search } from 'lucide-react'
+import { EyeOff, Plus, Rss, Search } from 'lucide-react'
+import EmptyState from '../../../ui/EmptyState.tsx'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SourceStatus, TopicInfo } from '../../../api.ts'
+import { type CatalogueSort, NEW_SORTS } from '../../../lib/catalogue.ts'
 import { setMySources, usePreferences } from '../../../lib/preferences.ts'
+import { SortMenu } from '../../../pages/catalogue/CatalogueGrid.tsx'
 import { showSaved } from '../../../lib/toast.ts'
-import { catalogueHref } from '../../../lib/use-hash-route.ts'
-import { useMyRequests } from '../../../lib/my-requests.ts'
 import { isYoung, useProfiles } from '../../../lib/profiles.ts'
 import { useSourceEngagement, useSourceStatuses } from '../../../lib/settings-data.ts'
 import AddSourceCard from '../../../ui/AddSourceCard.tsx'
@@ -19,12 +20,14 @@ import AskSourceDialog from './AskSourceDialog.tsx'
 import sourceStyles from './SourcesSection.module.css'
 import { type SourceFilter, StatusSelect, TopicFilter } from './SourceFilters.tsx'
 import MySourceCard from './MySourceCard.tsx'
-import { GridSection, RequestCards } from './SourceGrids.tsx'
+import { GridSection } from './SourceGrids.tsx'
 import SourceTopicsDialog, { type TopicsEdit } from './SourceTopicsDialog.tsx'
 import { filterSources, gridsOf } from './sources-model.ts'
 import { useSourceActions } from './use-source-actions.tsx'
 
 interface SourcesSectionProps {
+  // In the catalogue's Mes sources, without Réglages' page around it: everyone's but a child's.
+  bare?: boolean
   topics: TopicInfo[]
   layout: 'desktop' | 'phone'
   onUnauthorized: () => void
@@ -42,7 +45,7 @@ const useReader = () => {
 }
 
 // The page's state: the sources, the profile reading them, the filters and the dialogs.
-const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void) => {
+const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void, bare: boolean) => {
   const { t } = useTranslation()
   const { value: sources, failed, replace } = useSourceStatuses(onUnauthorized)
   const { value: engagement } = useSourceEngagement(onUnauthorized)
@@ -53,16 +56,16 @@ const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void) => {
   const [topicFilter, setTopicFilter] = useState<string[]>([])
   const [adding, setAdding] = useState<AddSourceRequest | null>(null)
   const reader = useReader()
-  const requests = useMyRequests(reader.teen)
   const [asking, setAsking] = useState(false)
   const hiddenSources = preferences.hiddenSources
   const actions = useSourceActions({ replace, adding, setAdding, onUnauthorized })
   const [editing, setEditing] = useState<TopicsEdit | null>(null)
+  const [sort, setSort] = useState<CatalogueSort>('az')
 
   // « Mes sources » only: the others are in the catalogue.
   const mine = sources?.filter(source => !hiddenSources.includes(source.id))
   const list = filterSources({ sources: mine, topics, hiddenSources, engagement, search, filter, topicFilter })
-  const grids = gridsOf(list.shown)
+  const grids = gridsOf(list.shown, sort, id => list.topicsOf(id)[0]?.label ?? '')
   const browsing = list.chosen === 'all' && list.chosenTopics.length === 0 && !list.wanted
 
   const takeOut = (source: SourceStatus) => {
@@ -72,8 +75,8 @@ const useSourcesPage = (topics: TopicInfo[], onUnauthorized: () => void) => {
   const add = () => setAdding({ topicId: list.chosenTopics[0] ?? null, replacing: null })
 
   return {
-    ...{ sources, failed, search, setSearch, setFilter, setTopicFilter, adding, setAdding, add },
-    ...{ reader, requests, asking, setAsking, actions, editing, setEditing, list, grids, browsing, takeOut }
+    ...{ bare, sources, failed, search, setSearch, setFilter, setTopicFilter, adding, setAdding, add, sort, setSort },
+    ...{ reader, asking, setAsking, actions, editing, setEditing, list, grids, browsing, takeOut }
   }
 }
 
@@ -144,6 +147,23 @@ const SourceGrids = ({ page }: { page: SourcesPage }) => {
   if (page.failed) return <StatusLine tone="error">{t('sources.loadFailed')}</StatusLine>
   if (!page.sources) return <RowsSkeleton rows={4} lead="none" hint={false} end="round" />
   if (list.shown.length === 0 && !page.browsing) return <StatusLine tone="info">{t('sources.noMatch')}</StatusLine>
+  if (page.bare && list.shown.length === 0)
+    return (
+      <EmptyState
+        icon={<Rss size={24} />}
+        title={t('catalogue.mineEmpty.title')}
+        compact
+        actions={
+          reader.teen ? undefined : (
+            <Button icon={Plus} onClick={page.add}>
+              {t('sourceCard.add')}
+            </Button>
+          )
+        }
+      >
+        {t('catalogue.mineEmpty.text')}
+      </EmptyState>
+    )
   const card = cardOf(page)
   const hideLow = (sources: SourceStatus[]) =>
     list.chosen === 'low' &&
@@ -154,9 +174,6 @@ const SourceGrids = ({ page }: { page: SourcesPage }) => {
     )
   return (
     <>
-      {reader.teen && page.browsing && page.requests && page.requests.length > 0 && (
-        <RequestCards requests={page.requests} />
-      )}
       <GridSection
         title={reader.young ? t('requests.byParents') : t('sources.groups.mine')}
         count={grids.mine.length}
@@ -175,19 +192,13 @@ const SourceGrids = ({ page }: { page: SourcesPage }) => {
 }
 
 // Every feed as a card, in two grids: the account's own, then the base sources (the first card adds one, by link or
-// with the AI). Beside the search, the filters find the little-read, the failing ones, and a topic's. The catalogue's
-// button goes under the grids, full width.
-const SourcesSection = ({ topics, layout, onUnauthorized }: SourcesSectionProps) => {
+// with the AI). Beside the search, the filters find the little-read, the failing ones, and a topic's, and the sort.
+const SourcesSection = ({ bare = false, topics, layout, onUnauthorized }: SourcesSectionProps) => {
   const { t } = useTranslation()
-  const page = useSourcesPage(topics, onUnauthorized)
+  const page = useSourcesPage(topics, onUnauthorized, bare)
   const { list, reader } = page
-  return (
-    <SectionPage
-      title={t('settings.nav.sources')}
-      intro={t(reader.young ? 'requests.intro' : 'sources.intro')}
-      layout={layout}
-      wide
-    >
+  const content = (
+    <>
       <div className={sourceStyles.toolbar}>
         <TextField
           icon={Search}
@@ -199,8 +210,10 @@ const SourcesSection = ({ topics, layout, onUnauthorized }: SourcesSectionProps)
         />
         {list.counts && (
           <div className={sourceStyles.filters}>
+            <SortMenu value={page.sort} onChange={page.setSort} sorts={NEW_SORTS} />
             <StatusSelect value={list.chosen} counts={list.counts} onChange={page.setFilter} />
-            {list.filterTopics.length > 1 && (
+            {/* In the catalogue, its sidebar's topics do this. */}
+            {!bare && list.filterTopics.length > 1 && (
               <TopicFilter topics={list.filterTopics} selected={list.chosenTopics} onChange={page.setTopicFilter} />
             )}
           </div>
@@ -208,14 +221,6 @@ const SourcesSection = ({ topics, layout, onUnauthorized }: SourcesSectionProps)
       </div>
 
       <SourceGrids page={page} />
-
-      {!reader.young && (
-        <div className={sourceStyles.addLine}>
-          <Button icon={LibraryBig} href={catalogueHref()} data-tour="catalogue">
-            {t('catalogue.browse')}
-          </Button>
-        </div>
-      )}
 
       <SourceTopicsDialog
         topics={topics}
@@ -233,6 +238,17 @@ const SourcesSection = ({ topics, layout, onUnauthorized }: SourcesSectionProps)
         onAdded={page.actions.added}
         onUnauthorized={onUnauthorized}
       />
+    </>
+  )
+  if (bare) return content
+  return (
+    <SectionPage
+      title={t('settings.nav.sources')}
+      intro={t(reader.young ? 'requests.intro' : 'sources.intro')}
+      layout={layout}
+      wide
+    >
+      {content}
     </SectionPage>
   )
 }

@@ -1,13 +1,14 @@
-import { ArrowUpDown, ExternalLink, LibraryBig, Minus, Plus } from 'lucide-react'
+import { ArrowUpDown, ExternalLink, LibraryBig, Minus, Plus, Sparkle } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../../api.ts'
-import { CATALOGUE_SORTS, type CatalogueEntry, type CatalogueSort } from '../../lib/catalogue.ts'
+import { CATALOGUE_SORTS, type CatalogueEntry, type CatalogueSort, isNew } from '../../lib/catalogue.ts'
 import { cardTopicOf } from '../../lib/source-card.ts'
 import Button from '../../ui/Button.tsx'
 import EmptyState from '../../ui/EmptyState.tsx'
 import Menu, { MenuItem } from '../../ui/Menu.tsx'
 import RoundButton from '../../ui/RoundButton.tsx'
+import NewFlag from '../../ui/NewFlag.tsx'
 import SourceCard from '../../ui/SourceCard.tsx'
 import SourceReaders from '../../ui/SourceReaders.tsx'
 import cardStyles from '../../ui/SourceCard.module.css'
@@ -17,7 +18,15 @@ import ReportSourceButton from '../../views/settings/sections/ReportSourceButton
 import styles from './Catalogue.module.css'
 
 // Alphabétique or Plus populaires, each either way, in a menu beside the search.
-export const SortMenu = ({ value, onChange }: { value: CatalogueSort; onChange: (sort: CatalogueSort) => void }) => {
+export const SortMenu = ({
+  value,
+  onChange,
+  sorts = CATALOGUE_SORTS
+}: {
+  value: CatalogueSort
+  onChange: (sort: CatalogueSort) => void
+  sorts?: CatalogueSort[]
+}) => {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   return (
@@ -32,7 +41,7 @@ export const SortMenu = ({ value, onChange }: { value: CatalogueSort; onChange: 
         {t(`catalogue.sort.${value}`)}
       </Button>
       <Menu open={open} onClose={() => setOpen(false)} label={t('catalogue.sort.title')} align="end">
-        {CATALOGUE_SORTS.map(sort => (
+        {sorts.map(sort => (
           <MenuItem
             key={sort}
             checked={sort === value}
@@ -50,6 +59,7 @@ export const SortMenu = ({ value, onChange }: { value: CatalogueSort; onChange: 
 }
 
 interface CardProps {
+  dated: boolean
   entry: CatalogueEntry
   topics: TopicSummary[]
   current: string
@@ -60,7 +70,7 @@ interface CardProps {
 
 // A source of the catalogue: its readers in the corner; once in « Mes sources », it stays in place, its border in the
 // accent and Retirer in its footer.
-const CatalogueCard = ({ entry, topics, current, busy, onAdd, onRemove }: CardProps) => {
+const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }: CardProps) => {
   const { t } = useTranslation()
   const { topic, moreTopics } = cardTopicOf(
     entry.topicIds.flatMap(id => topics.filter(candidate => candidate.id === id)),
@@ -73,6 +83,8 @@ const CatalogueCard = ({ entry, topics, current, busy, onAdd, onRemove }: CardPr
       topic={topic}
       moreTopics={moreTopics}
       corner={<SourceReaders readers={entry.readers} />}
+      // Not on Nouveautés, where every source is.
+      flag={<NewFlag shown={!dated && isNew(entry)} />}
       picked={entry.mine}
       start={
         entry.mine ? (
@@ -117,6 +129,7 @@ const CatalogueCard = ({ entry, topics, current, busy, onAdd, onRemove }: CardPr
 }
 
 interface GridProps {
+  dated?: boolean
   entries: CatalogueEntry[] | null
   topics: TopicSummary[]
   current: string
@@ -126,10 +139,16 @@ interface GridProps {
   onRemove: (entry: CatalogueEntry) => void
 }
 
-const CatalogueGrid = ({ entries, topics, current, failed, busy, onAdd, onRemove }: GridProps) => {
+const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, onAdd, onRemove }: GridProps) => {
   const { t } = useTranslation()
   if (failed) return <StatusLine tone="error">{t('sources.loadFailed')}</StatusLine>
   if (!entries) return <RowsSkeleton rows={4} end="round" />
+  if (entries.length === 0 && dated)
+    return (
+      <EmptyState icon={<Sparkle size={24} />} title={t('catalogue.new.empty.title')} compact>
+        {t('catalogue.new.empty.text')}
+      </EmptyState>
+    )
   if (entries.length === 0)
     return (
       <EmptyState icon={<LibraryBig size={24} />} title={t('catalogue.empty.title')} compact>
@@ -142,6 +161,7 @@ const CatalogueGrid = ({ entries, topics, current, failed, busy, onAdd, onRemove
         {entries.map(entry => (
           <CatalogueCard
             key={entry.id}
+            dated={dated}
             entry={entry}
             topics={topics}
             current={current}

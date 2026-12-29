@@ -17,6 +17,7 @@ import { useAccount } from '../views/settings/sections/AccountSection.tsx'
 import YoungProfileSection from '../views/settings/sections/YoungProfileSection.tsx'
 import { PART_ICONS, PartBody, introKeyOf, partsOf } from './account/account-parts.tsx'
 import styles from './AccountPage.module.css'
+import Count from '../ui/Count.tsx'
 
 export const Header = ({ back }: { back: string }) => {
   const { t } = useTranslation()
@@ -61,7 +62,7 @@ const Side = ({ parts, current, counts }: NavProps) => {
               <Icon size={14} aria-hidden="true" />
             </span>
             {t(`accountPage.sections.${part}`)}
-            {Boolean(counts[part]) && <span className={styles.count}>{counts[part]}</span>}
+            {Boolean(counts[part]) && <Count>{counts[part]}</Count>}
           </a>
         )
       })}

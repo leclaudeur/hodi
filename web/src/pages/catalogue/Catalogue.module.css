@@ -32,4 +32,14 @@ main.wide {
   .toolbar > :first-child {
     max-width: none;
   }
+
+  /* Under the search, the sort takes the whole row, as Mes sources' selectors. */
+  .sort {
+    flex: 1 1 100%;
+  }
+
+  .sort > button {
+    justify-content: center;
+    width: 100%;
+  }
 }

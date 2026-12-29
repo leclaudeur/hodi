@@ -1,124 +1,170 @@
-import { ListTree, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
+import { type TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../api.ts'
-import { type CatalogueSort, entriesOf, partsOf } from '../lib/catalogue.ts'
+import {
+  type CatalogueSort,
+  MINE_PART,
+  NEW_PART,
+  REQUESTS_PART,
+  NEW_SORTS,
+  entriesOf,
+  newEntriesOf,
+  partsOf
+} from '../lib/catalogue.ts'
+import { CONFIG } from '../lib/config.ts'
 import { getLanguage } from '../lib/i18n.ts'
 import { isYoung, useProfiles } from '../lib/profiles.ts'
+import { usePendingRequests } from '../lib/requests.ts'
 import { backTo } from '../lib/came-from.ts'
-import { catalogueHref, settingsHref, useHashRoute } from '../lib/use-hash-route.ts'
-import Button from '../ui/Button.tsx'
+import { useIsDesktop } from '../lib/use-media.ts'
+import { SETTINGS_HREF, settingsHref, useHashRoute } from '../lib/use-hash-route.ts'
 import Copyright from '../ui/Copyright.tsx'
-import Menu, { MenuItem } from '../ui/Menu.tsx'
 import TextField from '../ui/TextField.tsx'
 import { rich } from '../ui/rich.tsx'
-import TopicIcon from '../ui/TopicIcon.tsx'
+import SourcesSection from '../views/settings/sections/SourcesSection.tsx'
+import { DAY_MS } from '../../../shared/time.ts'
 import { Header } from './AccountPage.tsx'
+import AnswersPart from './catalogue/AnswersPart.tsx'
 import gridStyles from './catalogue/Catalogue.module.css'
 import CatalogueGrid, { SortMenu } from './catalogue/CatalogueGrid.tsx'
+import { Crumb, Side, specialsOf } from './catalogue/CatalogueNav.tsx'
+import RequestsPart from './catalogue/RequestsPart.tsx'
 import { useCatalogue } from './catalogue/use-catalogue.ts'
 import styles from './AccountPage.module.css'
 
-// The catalogue's topics in its sidebar, each in its colours.
-const Side = ({ parts, current }: { parts: TopicSummary[]; current: string }) => {
+// How long a source stays « Nouveau », in days, for Nouveautés' intro.
+const NEW_DAYS = Math.round(CONFIG.sources.newFor / DAY_MS)
+
+// The page's explanation under its title.
+const introOf = (current: string, teen: boolean, t: TFunction) => {
+  if (current === MINE_PART) return t(teen ? 'requests.intro' : 'sources.intro')
+  if (current === REQUESTS_PART) return t(teen ? 'catalogue.requests.intro' : 'catalogue.answers.intro')
+  if (current === NEW_PART) return t('catalogue.new.intro', { count: NEW_DAYS })
+  return t('catalogue.intro')
+}
+
+type Catalogue = ReturnType<typeof useCatalogue>
+
+interface GridPartProps {
+  catalogue: Catalogue
+  parts: TopicSummary[]
+  current: string
+  label: string
+}
+
+// Nouveautés or a topic: its search, its sort, its grid. Par thème only on Nouveautés: in one topic it means A → Z.
+const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
   const { t } = useTranslation()
+  // Each part its own search: a word typed in one does not empty the next.
+  const [searches, setSearches] = useState<Record<string, string>>({})
+  const [sort, setSort] = useState<CatalogueSort>('az')
+  const isNew = current === NEW_PART
+  const topicSort = sort === 'topic' ? 'az' : sort
+  const search = searches[current] ?? ''
+  const topicLabel = (id: string) => parts.find(topic => topic.id === id)?.label ?? id
+  const language = getLanguage()
+  const shown =
+    catalogue.entries &&
+    (isNew
+      ? newEntriesOf(catalogue.entries, { language, search, sort, topicLabel })
+      : entriesOf(catalogue.entries, { topicId: current, language, search, sort: topicSort }))
+  const placeholder = isNew ? t('catalogue.new.search') : t('catalogue.searchIn', { topic: label })
   return (
-    <nav className={styles.side} aria-label={t('catalogue.title')}>
-      <span className={styles.group}>{t('catalogue.title')}</span>
-      {parts.map(topic => (
-        <a
-          key={topic.id}
-          href={catalogueHref(topic.id)}
-          aria-current={topic.id === current ? 'page' : undefined}
-          data-tour={`catalogue-${topic.id}`}
-        >
-          <span className={`${styles.sq} ${styles.topicSq}`} data-topic={topic.id}>
-            <TopicIcon topicId={topic.id} size={14} />
-          </span>
-          {topic.label}
-        </a>
-      ))}
-    </nav>
+    <>
+      <div className={gridStyles.toolbar}>
+        <TextField
+          icon={Search}
+          type="search"
+          value={search}
+          onChange={event => setSearches({ ...searches, [current]: event.target.value })}
+          placeholder={placeholder}
+          aria-label={placeholder}
+        />
+        {isNew ? (
+          <SortMenu value={sort} onChange={setSort} sorts={NEW_SORTS} />
+        ) : (
+          <SortMenu value={topicSort} onChange={setSort} />
+        )}
+      </div>
+      <CatalogueGrid
+        dated={isNew}
+        entries={shown}
+        topics={parts}
+        current={current}
+        failed={catalogue.failed}
+        busy={catalogue.busy}
+        onAdd={catalogue.add}
+        onRemove={catalogue.remove}
+      />
+    </>
   )
 }
 
-// Phone and tablet: the parts in a menu under the header, as Mon compte's.
-const Crumb = ({ parts, current }: { parts: TopicSummary[]; current: string }) => {
-  const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
-  const go = (id: string) => {
-    setOpen(false)
-    window.location.assign(catalogueHref(id))
-  }
-  return (
-    <div className={styles.crumb}>
-      <span className={styles.group}>{t('catalogue.title')}</span>
-      <span className={styles.sections}>
-        <Button
-          compact
-          icon={ListTree}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          data-tour="catalogue-parts"
-        >
-          {t('catalogue.parts')}
-        </Button>
-        <Menu open={open} onClose={() => setOpen(false)} label={t('catalogue.parts')} align="end">
-          {parts.map(topic => (
-            <MenuItem
-              key={topic.id}
-              lead={<TopicIcon topicId={topic.id} size={16} />}
-              checked={topic.id === current}
-              tour={`catalogue-${topic.id}`}
-              onClick={() => go(topic.id)}
-            >
-              {topic.label}
-            </MenuItem>
-          ))}
-        </Menu>
-      </span>
-    </div>
-  )
+// Who reads: a teen has its sources and its requests here, a parent its teens' requests too; a child stays in Réglages.
+const useReader = () => {
+  const household = useProfiles({ onError: () => {} })
+  const me = household?.profiles.find(profile => profile.id === household.current)
+  const teen = me?.kind === 'teen'
+  const parent = me?.kind === 'adult' && (household?.profiles.some(isYoung) ?? false)
+  const child = me?.kind === 'child'
+  useEffect(() => {
+    if (child) window.location.replace(settingsHref('sources'))
+  }, [child])
+  return { teen, parent }
 }
 
-// The server's sources, a page apart as Mon compte: the topics in its sidebar, each a grid of cards, sorted and
-// searched apart; Ajouter puts one in « Mes sources ». A teen or a child has its parents choose: it goes back to its sources.
+// The server's sources, a page apart as Mon compte: Mes sources first, the teens' requests, Nouveautés, then the
+// topics, each a grid of cards. It opens on Mes sources, from an address or Réglages; a request's notification opens
+// the requests by its own address.
 const CataloguePage = () => {
   const { t } = useTranslation()
   const route = useHashRoute()
   const onUnauthorized = useCallback(() => window.location.replace('/'), [])
   const catalogue = useCatalogue(onUnauthorized)
-  const household = useProfiles({ onError: () => {} })
-  const me = household?.profiles.find(profile => profile.id === household.current)
-  const young = me ? isYoung(me) : false
-  // Each topic its own search: a word typed in one does not empty the next.
-  const [searches, setSearches] = useState<Record<string, string>>({})
-  const [sort, setSort] = useState<CatalogueSort>('az')
-  useEffect(() => {
-    if (young) window.location.replace(settingsHref('sources'))
-  }, [young])
+  const { teen, parent } = useReader()
+  const waiting = usePendingRequests(parent).length
+  const desktop = useIsDesktop()
 
-  // Its topics in alphabetical order, in the sidebar as in the menu.
-  const parts = catalogue.entries
-    ? partsOf(catalogue.entries, catalogue.topics).sort((a, b) => a.label.localeCompare(b.label, getLanguage()))
-    : []
+  // Its topics in alphabetical order, in the sidebar as in the menu. A teen adds none.
+  const parts =
+    catalogue.entries && !teen
+      ? partsOf(catalogue.entries, catalogue.topics).sort((a, b) => a.label.localeCompare(b.label, getLanguage()))
+      : []
+  const fresh = catalogue.entries ? newEntriesOf(catalogue.entries).length : 0
+  const specials = specialsOf({ teen, parent, fresh, waiting }, t)
   const asked = route.name === 'catalogue' ? route.part : null
-  const current = parts.find(topic => topic.id === asked)?.id ?? parts[0]?.id ?? ''
-  const search = searches[current] ?? ''
-  const label = parts.find(topic => topic.id === current)?.label ?? ''
-  const shown =
-    catalogue.entries && entriesOf(catalogue.entries, { topicId: current, language: getLanguage(), search, sort })
+  const item = route.name === 'catalogue' ? route.item : undefined
+  const special = specials.find(entry => entry.id === asked)
+  const topic = parts.find(entry => entry.id === asked)
+  const current = special?.id ?? topic?.id ?? MINE_PART
+  const label = special?.label ?? topic?.label ?? t('catalogue.mine.title')
+  const intro = introOf(current, teen, t)
+
+  const body = () => {
+    if (current === MINE_PART)
+      return (
+        <SourcesSection
+          bare
+          topics={catalogue.topics}
+          layout={desktop ? 'desktop' : 'phone'}
+          onUnauthorized={onUnauthorized}
+        />
+      )
+    if (current === REQUESTS_PART) return teen ? <RequestsPart /> : <AnswersPart item={item} />
+    return <GridPart catalogue={catalogue} parts={parts} current={current} label={label} />
+  }
 
   return (
     <div className={styles.page}>
-      <Header back={backTo('#/catalogue', settingsHref('sources'))} />
+      <Header back={backTo('#/catalogue', SETTINGS_HREF)} />
       <div className={styles.frame}>
         <div className={styles.view}>
           <div className={styles.wrap}>
-            <Side parts={parts} current={current} />
+            <Side parts={parts} specials={specials} current={current} />
             <main className={`${styles.main} ${gridStyles.wide}`}>
-              <Crumb parts={parts} current={current} />
+              <Crumb parts={parts} specials={specials} current={current} />
               <div className={styles.head}>
                 <span className={styles.kicker}>{t('catalogue.title')}</span>
                 <h1 className={styles.title}>
@@ -126,27 +172,8 @@ const CataloguePage = () => {
                   <span className={styles.dot} aria-hidden="true" />
                 </h1>
               </div>
-              <p className={styles.intro}>{rich(t('catalogue.intro'))}</p>
-              <div className={gridStyles.toolbar}>
-                <TextField
-                  icon={Search}
-                  type="search"
-                  value={search}
-                  onChange={event => setSearches({ ...searches, [current]: event.target.value })}
-                  placeholder={t('catalogue.searchIn', { topic: label })}
-                  aria-label={t('catalogue.searchIn', { topic: label })}
-                />
-                <SortMenu value={sort} onChange={setSort} />
-              </div>
-              <CatalogueGrid
-                entries={shown}
-                topics={parts}
-                current={current}
-                failed={catalogue.failed}
-                busy={catalogue.busy}
-                onAdd={catalogue.add}
-                onRemove={catalogue.remove}
-              />
+              <p className={styles.intro}>{rich(intro)}</p>
+              {body()}
             </main>
           </div>
         </div>

@@ -97,6 +97,10 @@ export interface SourceRequest {
 export const getMySourceRequests = async () =>
   (await getJson<{ requests: SourceRequest[] }>('/me/source-requests')).requests
 
+// Its latest requests, answered or not, for the catalogue's Mes demandes.
+export const getLatestSourceRequests = async () =>
+  (await getJson<{ requests: SourceRequest[] }>('/me/source-requests/latest')).requests
+
 // A request its parents answered, shown once on top of the teen's Réglages.
 export interface SourceAnswer extends SourceRequest {
   status: 'accepted' | 'refused'

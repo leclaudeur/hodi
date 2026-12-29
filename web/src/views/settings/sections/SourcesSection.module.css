@@ -30,8 +30,15 @@
     max-width: none;
   }
 
-  .filters {
-    justify-content: flex-start;
+  /* Under the search, the selectors share the whole row. */
+  .filters > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .filters > * > button {
+    justify-content: center;
+    width: 100%;
   }
 }
 
@@ -63,13 +70,4 @@
 .gridCount {
   color: var(--text-3);
   font: 400 12px/1 var(--font-mono);
-}
-
-/* Under the grids, the page's whole width, as the add buttons of Profils and Plugins. */
-.addLine {
-  display: flex;
-}
-
-.addLine > * {
-  flex: 1 1 0;
 }

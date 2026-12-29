@@ -684,3 +684,10 @@
   --rust-surface-2: color-mix(in oklab, var(--accent) 22%, var(--bg));
   --rust-border: color-mix(in oklab, var(--accent) 55%, var(--bg));
 }
+
+/* « Nouveau » in the catalogue, as a topic's capsule and square, in the colours of what is fresh and fine. */
+[data-new] {
+  --topic: var(--approve-text);
+  --topic-border: var(--approve-border);
+  --topic-surface: var(--approve);
+}

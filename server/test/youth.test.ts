@@ -727,6 +727,18 @@ listen:
       204
     )
     assert.deepEqual(await answersOf(zoe.id), [])
+    // Seen, they stay in its Mes demandes, the latest answered first; never in another profile's.
+    const latestOf = async (id: number) =>
+      (
+        (await (await call('GET', '/me/source-requests/latest', id)).json()) as {
+          requests: { id: number; status: string }[]
+        }
+      ).requests.map(entry => [entry.id, entry.status])
+    assert.deepEqual(await latestOf(zoe.id), [
+      [other.id, 'refused'],
+      [request.id, 'accepted']
+    ])
+    assert.deepEqual(await latestOf(max.id), [])
   })
 
   it('lets a teen ask for a YouTube channel, which goes to "Vidéos"', async () => {

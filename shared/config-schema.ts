@@ -87,6 +87,7 @@ export const CONFIG_SCHEMA = {
     topicsMax: 'count',
     readersShownFrom: 'count',
     reviewAskAgainAfter: 'duration',
+    newFor: 'duration',
     reportsPerHour: 'count',
     reportIgnoredFor: 'duration'
   },
@@ -203,6 +204,7 @@ export const CONFIG_SCHEMA = {
     explainPerDayMax: 'count',
     explainPerDayDefault: 'count',
     pendingRequests: 'count',
+    requestsListed: 'count',
     idsMax: 'count',
     warningBefore: 'duration'
   },

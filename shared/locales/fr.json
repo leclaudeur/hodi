@@ -437,9 +437,7 @@
     "placeholder": "Ex. numerama.com",
     "send": "Demander",
     "sent": "Demande envoyée",
-    "mine": "Mes demandes",
     "pending": "En attente",
-    "pendingLabel": "En attente des parents",
     "byParents": "Ajoutées par les parents",
     "count_one": "{{count}} demande",
     "count_other": "{{count}} demandes",
@@ -461,18 +459,15 @@
     "waiting_one": "{{count}} en attente",
     "waiting_other": "{{count}} en attente",
     "asks": "{{name}} demande {{source}}",
-    "dialogTitle": "Demande de source",
     "topic": "Thème",
     "accept": "Accepter",
     "refuse": "Refuser",
     "accepted": "{{source}} ajoutée pour {{name}}",
     "refused": "Demande refusée",
     "answerFailed": "La réponse n’a pas pu être envoyée. Réessaie dans un instant.",
-    "gone": "Cette demande a déjà reçu une réponse.",
     "fiche": "Demandes",
     "ficheNone": "Aucune en attente",
     "see": "Voir",
-    "changeTopic": "Changer",
     "asksRow": "<b>{{name}}</b> demande une source",
     "answerAccepted": "<b>Les parents</b> ont accepté",
     "answerRefused": "<b>Les parents</b> ont refusé",
@@ -586,11 +581,6 @@
         "enjoy": "Bonne lecture.",
         "go": "C’est parti"
       }
-    },
-    "catalogue": {
-      "title": "Le catalogue",
-      "what": "Les sources du serveur, rangées par thème.",
-      "open": "Ouvre le catalogue."
     }
   },
   "offline": {
@@ -1759,8 +1749,6 @@
     "sources": "Le catalogue jeunesse, rangé par thème. Les sources de base sont allumées au départ : garde celles qui lui conviennent. <b>Seules les sources allumées</b> arrivent dans son fil.",
     "shareTo": "Choisis une ou plusieurs personnes. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un.",
     "ask": "Colle le lien d’un site ou d’une chaîne YouTube. <b>Les parents</b> reçoivent la demande : s’ils l’acceptent, elle arrive dans le fil ou dans <i>Vidéos</i>.",
-    "request": "<b>{{name}}</b> aimerait ajouter cette source à son fil. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, rangée dans le thème ci-dessous.",
-    "requestChannel": "<b>{{name}}</b> aimerait suivre cette chaîne. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, dans ses <i>Vidéos</i>.",
     "passwordOpen": "<b>{{name}}</b> a son propre compte. Tape son mot de passe pour ouvrir son profil sur cet appareil.",
     "shareToHandle": "Choisis une ou plusieurs personnes, ou ajoute quelqu’un par son <b>@identifiant</b>. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un."
   },
@@ -2684,14 +2672,15 @@
     "title": "Catalogue",
     "parts": "Sections",
     "intro": "Les sources de ce thème sur le serveur, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
-    "mine": "dans Mes sources",
+    "mine": {
+      "title": "Mes sources"
+    },
     "add": "Ajouter {{name}} à Mes sources",
     "remove": "Retirer {{name}} de Mes sources",
     "openSite": "Ouvrir le site",
     "added": "{{name}} ajoutée à Mes sources",
     "removed": "{{name}} retirée de Mes sources",
     "addFailed": "La source n’a pas pu être ajoutée. Réessaie dans un instant.",
-    "browse": "Parcourir le catalogue",
     "empty": {
       "title": "Aucune source",
       "text": "Rien ne correspond à cette recherche."
@@ -2703,7 +2692,43 @@
       "az": "De A à Z",
       "za": "De Z à A",
       "popular": "Plus populaires",
-      "unpopular": "Moins populaires"
+      "unpopular": "Moins populaires",
+      "topic": "Par thème"
+    },
+    "new": {
+      "badge": "Nouveau",
+      "title": "Nouveautés",
+      "topics": "Thèmes",
+      "intro": "Les sources arrivées sur le serveur ces {{count}} derniers jours, tous thèmes confondus, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
+      "search": "Chercher dans les nouveautés",
+      "empty": {
+        "title": "Rien de neuf",
+        "text": "Les sources arrivées ces derniers jours s’affichent ici."
+      }
+    },
+    "requests": {
+      "title": "Mes demandes",
+      "intro": "Les sources demandées aux parents, et leur réponse. Une source acceptée arrive dans <i>Mes sources</i>.",
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "empty": {
+        "title": "Aucune demande",
+        "text": "Une source demandée aux parents s’affiche ici."
+      }
+    },
+    "mineEmpty": {
+      "title": "Aucune source",
+      "text": "Ajoute-en une depuis un thème du catalogue ou par son lien."
+    },
+    "answers": {
+      "title": "Demandes",
+      "intro": "Les sources demandées par les ados. Une source acceptée n’apparaît que pour l’ado qui l’a demandée, dans le thème choisi sur sa carte.",
+      "asks": "Demandée par <b>{{name}}</b>",
+      "empty": {
+        "title": "Aucune demande",
+        "text": "Une source demandée par un ado s’affiche ici."
+      },
+      "topic": "Thème : {{topic}}. Changer"
     }
   },
   "sourceCard": {

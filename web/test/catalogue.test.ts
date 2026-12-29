@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SourceProposal, SourceStatus, TopicInfo } from '../src/api.ts'
-import { catalogueOf, entriesOf, partsOf, readersCount } from '../src/lib/catalogue.ts'
+import { catalogueOf, entriesOf, newEntriesOf, partsOf, readersCount } from '../src/lib/catalogue.ts'
 
 const status = (id: string, extra: Partial<SourceStatus> = {}): SourceStatus => ({
   id,
@@ -67,6 +67,31 @@ describe('the catalogue', () => {
 
   it('shows only the topics it has sources in', () => {
     expect(partsOf(entries, topics).map(topic => topic.id)).toEqual(['world', 'tech'])
+  })
+
+  it('lists Nouveautés from every topic, by topic then by name for Par thème', () => {
+    const fresh = catalogueOf({
+      sources: [
+        status('zeta', { isNew: true }),
+        status('blog', { isNew: true, addedBy: 2 }),
+        status('alpha', { isNew: true }),
+        status('rtl')
+      ],
+      proposals: [],
+      topics: [
+        { id: 'world', label: 'Monde', sources: ['zeta', 'alpha', 'rtl'].map(id => ({ id, name: id })) },
+        { id: 'tech', label: 'Tech', sources: [{ id: 'blog', name: 'blog' }] },
+        { id: 'food', label: 'Cuisine', sources: [{ id: 'zeta', name: 'zeta' }] }
+      ],
+      hiddenSources: []
+    })
+    const label = (id: string) => ({ world: 'Monde', tech: 'Tech', food: 'Cuisine' })[id] ?? id
+    const newIds = (sort: 'az' | 'topic') =>
+      newEntriesOf(fresh, { language: 'fr', sort, topicLabel: label }).map(entry => entry.id)
+    // RTL came in long ago: not new.
+    expect(newIds('az')).toEqual(['alpha', 'blog', 'zeta'])
+    // Zeta goes under its first topic, Monde, by the topics' order.
+    expect(newIds('topic')).toEqual(['alpha', 'zeta', 'blog'])
   })
 
   it('writes a count of readers short', () => {

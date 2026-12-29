@@ -10,6 +10,7 @@ import { CONFIG } from '../fixed-config.ts'
 import { idParam } from './id-param.ts'
 
 const MAX_LINK_LENGTH = CONFIG.sources.linkMaxLength
+const REQUESTS_LISTED = CONFIG.young.requestsListed
 
 // "Demander une source": a teen pastes a link, the source is looked for (through the SSRF guard), and waits for a
 // parent. A child asks for nothing.
@@ -31,6 +32,11 @@ export const sourceRequestMeRoutes = ({
 
   router.get('/source-requests', (_request, response) => {
     response.json({ requests: youth.requests({ profileId: profileIdOf(response), status: 'pending' }) })
+  })
+
+  // Its latest requests and their answers, for the catalogue's Mes demandes.
+  router.get('/source-requests/latest', (_request, response) => {
+    response.json({ requests: youth.latestRequests(profileIdOf(response), REQUESTS_LISTED) })
   })
 
   // Its parents' answers not seen yet, shown once on top of its Réglages.

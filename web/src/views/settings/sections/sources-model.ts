@@ -1,3 +1,4 @@
+import type { CatalogueSort } from '../../../lib/catalogue.ts'
 import type { SourceStatus, TopicInfo } from '../../../api.ts'
 import { getLanguage } from '../../../lib/i18n.ts'
 import { sourceState } from '../../../lib/settings-data.ts'
@@ -72,11 +73,24 @@ export const filterSources = ({
 }
 
 // Mes sources' two grids: the base ones, then every other the account reads (its own, its channels, those another
-// account added), each by name.
-export const gridsOf = (shown: SourceStatus[]) => {
-  const byName = (a: SourceStatus, b: SourceStatus) => a.name.localeCompare(b.name, getLanguage())
+// account added), sorted as the catalogue's: Par thème by the name of each one's first topic, then by its own.
+export const gridsOf = (
+  shown: SourceStatus[],
+  sort: CatalogueSort = 'az',
+  topicOf: (id: string) => string = () => ''
+) => {
+  const language = getLanguage()
+  const byName = (a: SourceStatus, b: SourceStatus) => a.name.localeCompare(b.name, language)
+  const byReaders = (a: SourceStatus, b: SourceStatus) => (a.readers ?? 0) - (b.readers ?? 0)
+  const order: Record<CatalogueSort, (a: SourceStatus, b: SourceStatus) => number> = {
+    az: byName,
+    za: (a, b) => byName(b, a),
+    popular: (a, b) => byReaders(b, a) || byName(a, b),
+    unpopular: (a, b) => byReaders(a, b) || byName(a, b),
+    topic: (a, b) => topicOf(a.id).localeCompare(topicOf(b.id), language) || byName(a, b)
+  }
   return {
-    base: shown.filter(source => source.addedBy === undefined).sort(byName),
-    mine: shown.filter(source => source.addedBy !== undefined).sort(byName)
+    base: shown.filter(source => source.addedBy === undefined).sort(order[sort]),
+    mine: shown.filter(source => source.addedBy !== undefined).sort(order[sort])
   }
 }

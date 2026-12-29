@@ -1,3 +1,5 @@
+import { catalogueHref } from '../../lib/use-hash-route.ts'
+import { MINE_PART } from '../../lib/catalogue.ts'
 import {
   Activity,
   Bell,
@@ -78,7 +80,7 @@ interface GroupData {
 }
 
 // What is read, and about what.
-const readingGroups = ({ t, sources, failing, asked, preferences }: GroupData): Group[] => [
+const readingGroups = ({ t, sources, failing, asked, preferences, profile }: GroupData): Group[] => [
   {
     id: 'reading',
     label: t('settings.groups.reading'),
@@ -89,7 +91,9 @@ const readingGroups = ({ t, sources, failing, asked, preferences }: GroupData): 
         hint: sources
           ? `${t('count.source', { count: sources.length })}${failing ? `, ${t('settings.hints.failing', { count: failing })}` : ''}${asked ? ` · ${t('requests.count', { count: asked })}` : ''}`
           : t('settings.hints.sources'),
-        icon: Rss
+        icon: Rss,
+        // The catalogue's Mes sources; a child's stay here.
+        ...(profile?.kind === 'child' ? {} : { leaves: true, href: catalogueHref(MINE_PART) })
       },
       { id: 'themes', label: t('settings.nav.themes'), hint: t('settings.hints.themes'), icon: Layers },
       {

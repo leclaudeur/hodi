@@ -32,7 +32,7 @@ describe('hash routes', () => {
     expect(parseRoute(topicHref('belgium'))).toEqual({ name: 'topic', topicId: 'belgium' })
     expect(parseRoute(watchHref('v1'))).toEqual({ name: 'listen', itemId: 'v1' })
     expect(parseRoute(storyHref('world'))).toEqual({ name: 'story', topicId: 'world' })
-    expect(parseRoute(requestHref(12))).toEqual({ name: 'settings', section: null, request: 12 })
+    expect(parseRoute(requestHref(12))).toEqual({ name: 'catalogue', part: 'requests', item: '12' })
     expect(parseRoute(youngProfileHref(3))).toEqual({ name: 'account', part: 'children', item: '3' })
     expect(parseRoute(pluginPageHref('diagnostic'))).toEqual({
       name: 'settings',
@@ -121,11 +121,16 @@ describe('hash routes', () => {
     expect(parseRoute(catalogueHref('world'))).toEqual({ name: 'catalogue', part: 'world' })
   })
 
+  it('opens a request in the catalogue, from its address of before too', () => {
+    expect(parseRoute(requestHref(4))).toEqual({ name: 'catalogue', part: 'requests', item: '4' })
+    expect(parseRoute('#/settings/requests/4')).toEqual({ name: 'catalogue', part: 'requests', item: '4' })
+  })
+
   it('links to English addresses only', () => {
     expect(searchHref('liège')).toBe('#/search/li%C3%A8ge')
     expect(youngProfileHref(3)).toBe('#/account/children/3')
     expect(settingsHref('themes')).toBe('#/settings/topics')
-    expect(requestHref(4)).toBe('#/settings/requests/4')
+    expect(requestHref(4)).toBe('#/catalogue/requests/4')
     expect(storyHref('monde')).toBe('#/stories/monde')
   })
 
@@ -161,7 +166,7 @@ describe('hash routes', () => {
     // Réglages › Foyer went: its settings for everyone are in Serveur › Général.
     expect(parseRoute('#/reglages/foyer')).toEqual({ name: 'server', section: 'general' })
     expect(parseRoute('#/settings/household')).toEqual({ name: 'server', section: 'general' })
-    expect(parseRoute('#/reglages/demandes/12')).toEqual({ name: 'settings', section: null, request: 12 })
+    expect(parseRoute('#/reglages/demandes/12')).toEqual({ name: 'catalogue', part: 'requests', item: '12' })
     expect(parseRoute('#/recherche/pluie')).toEqual({ name: 'search', query: 'pluie' })
     expect(parseRoute('#/plus-tard')).toEqual({ name: 'saved' })
     expect(parseRoute('#/ecouter')).toEqual({ name: 'listen', itemId: null })

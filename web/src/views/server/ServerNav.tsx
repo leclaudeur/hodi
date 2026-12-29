@@ -28,9 +28,9 @@ import RoundButton from '../../ui/RoundButton.tsx'
 import ScrollArea from '../../ui/ScrollArea.tsx'
 import navStyles from '../settings/SettingsNav.module.css'
 import styles from './Server.module.css'
-import inboxStyles from './ServerInbox.module.css'
 import { pluginName, pluginDescription } from '../../plugins/plugin-texts.ts'
 import { useInboxWaiting } from './inbox/use-inbox.ts'
+import CountBadge from '../../ui/Count.tsx'
 
 interface Entry {
   // What the sidebar marks as open: a section's id, or plugin/<id>/<section> (serverPluginKey).
@@ -50,7 +50,7 @@ interface Entry {
 // A plugin's hook may give anything: only a whole number above 0 shows.
 const Count = ({ count }: { count: unknown }) =>
   typeof count === 'number' && Number.isFinite(count) && count >= 1 ? (
-    <span className={inboxStyles.count}>{Math.floor(count)}</span>
+    <CountBadge>{Math.floor(count)}</CountBadge>
   ) : null
 
 // A plugin section's count, from the hook the plugin gave.
