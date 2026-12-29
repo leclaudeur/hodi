@@ -508,7 +508,8 @@
       "title": "My profile",
       "points": "Every article you read earns you points.",
       "open": "Open your profile to see your rank.",
-      "via": "Open your profile from the feed."
+      "via": "Open your profile from the feed.",
+      "back": "Go back to the app to open your profile."
     },
     "level": {
       "title": "Ranks and badges",
@@ -545,7 +546,8 @@
       "title": "Off to {{topic}}",
       "filed": "Your source is now in {{topic}}.",
       "open": "Open this topic to read its articles.",
-      "via": "Open this topic from the feed."
+      "via": "Open this topic from the feed.",
+      "back": "Go back to the app to open this topic."
     },
     "end": {
       "title": "All set!",

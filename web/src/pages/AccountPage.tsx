@@ -26,7 +26,8 @@ export const Header = ({ back }: { back: string }) => {
     <header className={styles.top}>
       <div className={styles.topIn}>
         <Logo size={28} />
-        <div className={styles.topActions}>
+        {/* The tour lights its button to lead back into the app. */}
+        <div className={styles.topActions} data-tour="page-back">
           {phone ? (
             <RoundButton icon={ArrowLeft} label={t('common.back')} size={34} href={back} />
           ) : (

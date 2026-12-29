@@ -41,8 +41,8 @@ export const useFollowTarget = (step: number | null, tourSteps: Step[]) => {
   const [foundFor, setFoundFor] = useState<number | null>(null)
   // The step whose target stays away (a page that can't show it): its bubble then shows alone, in the middle.
   const [missingFor, setMissingFor] = useState<number | null>(null)
-  // On the way to the target (its step's "via").
-  const [roundabout, setRoundabout] = useState(false)
+  // On the way to the target: what the step's "via" in use says, or null.
+  const [roundabout, setRoundabout] = useState<string[] | null>(null)
   const scrolled = useRef<Element | null>(null)
 
   useEffect(() => {
@@ -74,8 +74,9 @@ export const useFollowTarget = (step: number | null, tourSteps: Step[]) => {
         return
       }
       const direct = shownTarget(at.target)
-      const target = direct ?? (at.via ? shownTarget(at.via.target) : null)
-      setRoundabout(!direct && target !== null)
+      const way = direct ? undefined : at.via?.find(candidate => shownTarget(candidate.target))
+      const target = direct ?? (way ? shownTarget(way.target) : null)
+      setRoundabout(previous => (way?.text.join() === previous?.join() ? previous : (way?.text ?? null)))
       setFoundFor(target ? step : null)
       missingSince = since(!target, missingSince, time)
       setMissingFor(missingSince !== null && time - missingSince > MISSING_MS ? step : null)
