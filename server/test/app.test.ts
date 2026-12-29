@@ -486,13 +486,20 @@ describe('app', () => {
       }
     ])
 
-    const sources = (await (await get('/sources')).json()) as { sources: { id: string; ok: boolean }[] }
+    const sources = (await (await get('/sources')).json()) as {
+      sources: { id: string; ok: boolean; section?: { id: string; label: string } }[]
+    }
     assert.deepEqual(
       sources.sources.map(source => [source.id, source.ok]),
       [
         ['bx1', true],
         ['yt-test', false]
       ]
+    )
+    // A channel is in no topic: its « Écouter et regarder » theme is its card's tag.
+    assert.deepEqual(
+      sources.sources.map(source => source.section),
+      [undefined, { id: 'actu', label: 'Actu' }]
     )
   })
 

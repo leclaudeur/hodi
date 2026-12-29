@@ -2,6 +2,8 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Every row as tall as the tallest card, so a card without a theme or a hint lines up with the others. */
+  grid-auto-rows: 1fr;
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -110,14 +112,14 @@
   max-width: 100%;
 }
 
-/* The theme in its colours, as the sidebar's squares. */
+/* The theme in its colours, as the sidebar's squares; one without colours of its own (a channel's Divers) in grey. */
 .topic {
   overflow: hidden;
   padding: 3px 10px;
-  border: 1px solid var(--topic-border);
+  border: 1px solid var(--topic-border, var(--border));
   border-radius: var(--radius-pill);
-  background: var(--topic-surface);
-  color: var(--topic);
+  background: var(--topic-surface, transparent);
+  color: var(--topic, var(--text-2));
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;

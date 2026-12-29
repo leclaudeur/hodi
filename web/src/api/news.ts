@@ -74,6 +74,8 @@ export interface SourceStatus {
   // When it came into the catalogue: validated by the server admin, or added if validation is off.
   // Came into the catalogue lately: « Nouveau ».
   isNew?: boolean
+  // A channel's « Écouter et regarder » theme: its tag, as it has no topic.
+  section?: { id: string; label: string }
 }
 
 export interface TopicSummary {

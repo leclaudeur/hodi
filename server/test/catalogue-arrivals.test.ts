@@ -56,7 +56,11 @@ describe('« Nouveau » in the catalogue', () => {
     })
     app.use(
       sourceViewRoutes({
-        news: { getSourceStatuses: () => statuses } as unknown as NewsService,
+        news: {
+          getSourceStatuses: () => statuses,
+          catalog: { topics: [], listen: [] },
+          languageOf: () => 'fr'
+        } as unknown as NewsService,
         arrivals: () => new Map([['alpha', 1_000]]),
         now: () => now
       })

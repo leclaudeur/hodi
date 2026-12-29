@@ -8,6 +8,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Fixed
+
+- **A video channel's card shows its Videos section as its tag** (Film & TV, Gaming, Other…), in My sources and the
+  catalogue, and What’s new sorts it under that name by topic.
+- **Every row of source cards is as tall as the tallest card**, so a card without a topic or a hint no longer makes
+  its row shorter.
+
 ## [1.0.0-beta.15] - 2026-12-29
 
 The catalogue holds all source management: My sources, What’s new and Requests come first. Everything the beta.14 test runs

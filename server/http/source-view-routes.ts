@@ -2,11 +2,14 @@ import express from 'express'
 import type { UserStore } from '../db/user-store.ts'
 import type { YouthStore } from '../db/youth-store.ts'
 import { CHANNEL_LIMITS, ENGAGEMENT_WINDOW_MS, MIN_HISTORY_MS, sourceEngagement } from '../news/engagement.ts'
+import { labelIn } from '../labels.ts'
+import type { ListenSection } from '../news/catalog.ts'
 import type { NewsService } from '../news/news-service.ts'
 import type { SourceStatus } from '../news/news-types.ts'
 import type { SourceIcons } from '../news/source-icons.ts'
 import { kindOf, profileIdOf } from './profile-routes.ts'
 import { CONFIG } from '../fixed-config.ts'
+import type { Language } from '../../shared/i18n.ts'
 
 // A source's readers show from READERS_SHOWN on: below that, a count would point at the few people reading it.
 export const READERS_SHOWN = CONFIG.sources.readersShownFrom
@@ -34,6 +37,19 @@ const withReaders = (sources: SourceStatus[], { counts, official, arrivals, now 
       ...(arrived !== undefined && now - arrived < NEW_FOR ? { isNew: true } : {})
     }
   })
+
+// A channel's « Écouter et regarder » theme, in the reader's language: its tag where it has no topic.
+const withSections = (sources: SourceStatus[], listen: ListenSection[], language: Language) => {
+  const sections = new Map(
+    listen.flatMap(section =>
+      section.sources.map(source => [source.id, { id: section.id, label: labelIn(section, language) }])
+    )
+  )
+  return sources.map(source => {
+    const section = sections.get(source.id)
+    return section ? { ...source, section } : source
+  })
+}
 
 // The sources as a profile sees them: the list, how much each is opened, and their icons.
 export const sourceViewRoutes = ({
@@ -89,7 +105,8 @@ export const sourceViewRoutes = ({
 
   // A young profile sees only the sources its parents gave it.
   router.get('/sources', (_request, response) => {
-    const all = withReaders(news.getSourceStatuses(), {
+    const statuses = withSections(news.getSourceStatuses(), news.catalog.listen, news.languageOf(profileIdOf(response)))
+    const all = withReaders(statuses, {
       counts: readers?.(),
       official: official?.() ?? new Set(),
       arrivals: arrivals?.(),

@@ -18,6 +18,8 @@ export interface CatalogueEntry {
   proposal: boolean
   // Came into the catalogue lately (config.yml's sources.new_for, decided by the server).
   isNew?: boolean
+  // A channel's « Écouter et regarder » theme, its tag as it has no topic.
+  section?: { id: string; label: string }
 }
 
 export const NEW_PART = 'new'
@@ -61,7 +63,8 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
     topicIds: topicIdsOf(source.id),
     mine: !hiddenSources.includes(source.id),
     proposal: false,
-    ...(source.isNew ? { isNew: true } : {})
+    ...(source.isNew ? { isNew: true } : {}),
+    ...(source.section ? { section: source.section } : {})
   }))
   const offered = proposals
     .filter(proposal => !sources.some(source => source.id === proposal.id))
@@ -99,6 +102,9 @@ export const entriesOf = (
       (topicId === '' || entry.topicIds.includes(topicId)) &&
       (!wanted || foldText(`${entry.name} ${entry.description ?? ''}`).includes(wanted))
   )
+  // A channel goes by its « Écouter et regarder » theme.
+  const themeOf = (entry: CatalogueEntry) =>
+    entry.topicIds[0] === undefined ? (entry.section?.label ?? '') : topicLabel(entry.topicIds[0])
   const byName = (a: CatalogueEntry, b: CatalogueEntry) => a.name.localeCompare(b.name, language)
   const byReaders = (a: CatalogueEntry, b: CatalogueEntry) => (a.readers ?? 0) - (b.readers ?? 0)
   const order: Record<CatalogueSort, (a: CatalogueEntry, b: CatalogueEntry) => number> = {
@@ -106,8 +112,7 @@ export const entriesOf = (
     za: (a, b) => byName(b, a),
     popular: (a, b) => byReaders(b, a) || byName(a, b),
     unpopular: (a, b) => byReaders(a, b) || byName(a, b),
-    topic: (a, b) =>
-      topicLabel(a.topicIds[0] ?? '').localeCompare(topicLabel(b.topicIds[0] ?? ''), language) || byName(a, b)
+    topic: (a, b) => themeOf(a).localeCompare(themeOf(b), language) || byName(a, b)
   }
   return [...shown].sort(order[sort])
 }
