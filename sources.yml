@@ -179,6 +179,14 @@ topics:
         url: https://feeds.arstechnica.com/arstechnica/index
         lang: en
         domains: [arstechnica.com]
+      - id: 01net
+        name: 01net
+        url: https://www.01net.com/feed/
+        domains: [01net.com]
+      - id: it-connect
+        name: IT-Connect
+        url: https://www.it-connect.fr/feed/
+        domains: [it-connect.fr]
 
   - id: cybersecurity
     label: { fr: Cybersécurité, en: Cybersecurity }
@@ -488,6 +496,42 @@ topics:
         url: https://www.theguardian.com/lifeandstyle/rss
         lang: en
         domains: [theguardian.com]
+      - id: elle-fr
+        name: Elle.fr
+        url: https://cdn-elle.ladmedia.fr/var/plain_site/storage/flux_rss/fluxToutELLEfr.xml
+        domains: [elle.fr]
+      - id: elle-be
+        name: elle.be
+        url: https://www.elle.be/fr/actu/feed
+        domains: [elle.be]
+      - id: be-com
+        name: be.com
+        url: https://www.be.com/feed
+        domains: [be.com]
+      - id: journal-des-femmes
+        name: Journal des Femmes
+        url: https://www.journaldesfemmes.fr/rss/
+        domains: [journaldesfemmes.fr, sante.journaldesfemmes.fr, cuisine.journaldesfemmes.fr]
+      - id: marie-claire-mode
+        name: Marie Claire · Mode
+        url: https://marieclaire.be/fr/category/mode/feed/
+        domains: [marieclaire.be]
+      - id: marie-claire-lifestyle
+        name: Marie Claire · Lifestyle
+        url: https://marieclaire.be/fr/category/lifestyle/feed/
+        domains: [marieclaire.be]
+      - id: public
+        name: Public
+        url: https://www.public.fr/feed
+        domains: [public.fr]
+      - id: voici
+        name: Voici
+        url: https://feed.prismamediadigital.com/v1/voi/rss?limit=20
+        domains: [voici.fr]
+      - id: closer
+        name: Closer
+        url: https://www.closermag.fr/feed
+        domains: [closermag.fr]
 
   - id: motoring
     label: { fr: Auto / Moto, en: Motoring }
@@ -595,6 +639,22 @@ topics:
         url: https://medicalxpress.com/rss-feed/
         lang: en
         domains: [medicalxpress.com]
+      - id: marie-claire-beaute
+        name: Marie Claire · Beauté
+        url: https://marieclaire.be/fr/category/beaute/feed/
+        domains: [marieclaire.be]
+      - id: marie-claire-sante
+        name: Marie Claire · Santé
+        url: https://marieclaire.be/fr/category/sante/feed/
+        domains: [marieclaire.be]
+      - id: psychologies
+        name: Psychologies.com
+        url: https://www.psychologies.com/feed
+        domains: [psychologies.com]
+      - id: femininbio
+        name: FemininBio
+        url: https://back.femininbio.com/rss.xml
+        domains: [femininbio.com]
 
   - id: food
     label: { fr: Cuisine, en: Food }
@@ -618,6 +678,10 @@ topics:
         url: https://smittenkitchen.com/feed/
         lang: en
         domains: [smittenkitchen.com]
+      - id: femme-actuelle-cuisine
+        name: Femme Actuelle · Cuisine
+        url: https://feed.prismamediadigital.com/v1/fac/rss?limit=20&categories=cuisine
+        domains: [femmeactuelle.fr]
 
   - id: travel
     label: { fr: Voyage, en: Travel }
@@ -738,7 +802,7 @@ topics:
     sources:
       - id: vogue-fr
         name: Vogue
-        url: https://www.vogue.fr/
+        url: https://www.vogue.fr/feed/rss
         domains: [vogue.fr]
       - id: guardian-fashion
         name: The Guardian Fashion

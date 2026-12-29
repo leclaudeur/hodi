@@ -8,17 +8,25 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.16] - 2026-12-29
+
+Report a problem joins Settings, sources show their language with a filter for it, video channels are filed under the
+topics with a play mark on their logo, plugins can invite someone to make their account in the app, and the catalogue
+fixes found while testing beta.15 are in. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.9 keep
+running; 1.0.0-beta.10 needs this Hodi.
+
 ### Added
 
 - **An invitation sent to an address starts « I have a code » with it.** The account step shows the address the
   invitation went to; an invitation a plugin sent (a public sign-up page) keeps it fixed, since the plugin checked it.
-
 - **Each source card shows its language** as its first tag (FR, EN, DE…), and the catalogue and My sources have a
   language filter, named in full, once their sources are in more than one language.
 - **Report a problem**, in Settings: a message, with the technical details it shows in full if you leave them
   attached, goes to the server's admin, who finds it in To do and can pass it on to Hodi's team on GitHub or by
   e-mail. My reports shows whether it was read, then handled.
 - **A play mark on a video channel's logo**, in My sources and the catalogue, so channels stand out from sites.
+- **16 French sources in the catalogue**: 01net and IT-Connect in Tech; Elle, Marie Claire, Journal des Femmes, Public,
+  Voici, Closer and more in Lifestyle; Psychologies and FemininBio in Health; Femme Actuelle in Food.
 
 ### Changed
 
@@ -871,7 +879,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...HEAD
+[1.0.0-beta.16]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...v1.0.0-beta.16
 [1.0.0-beta.15]: https://github.com/leclaudeur/hodi/compare/e7582b1...v1.0.0-beta.15
 [1.0.0-beta.14]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.13...e7582b1
 [1.0.0-beta.13]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.12...v1.0.0-beta.13

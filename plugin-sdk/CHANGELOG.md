@@ -10,6 +10,10 @@ and never touch `version`; a small release pull request raises `version` and mov
 
 ## [Unreleased]
 
+## [1.0.0-beta.10] - 2026-12-29
+
+Needs Hodi 1.0.0-beta.16 or later. Plugins built with 1.0.0-beta.7 to 1.0.0-beta.9 keep running.
+
 ### Added
 
 - **A plugin can invite someone to make their account in the app.** `ctx.accounts.invite({ email, days })` makes an

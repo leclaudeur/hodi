@@ -4,7 +4,7 @@
 
 Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) explains it:
 
-- **132** article sources in **24** topics
+- **148** article sources in **24** topics
 - **61** channels and podcasts on the _Videos_ page
 
 > [!NOTE]
@@ -45,6 +45,8 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **Korben** · [korben.info](https://korben.info/) · French
 - **The Verge** · [theverge.com](https://theverge.com/) · English
 - **Ars Technica** · [arstechnica.com](https://arstechnica.com/) · English
+- **01net** · [01net.com](https://01net.com/) · French
+- **IT-Connect** · [it-connect.fr](https://it-connect.fr/) · French
 
 ### 🛡️ Cybersecurity
 
@@ -123,6 +125,15 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **Madmoizelle** · [madmoizelle.com](https://madmoizelle.com/) · French
 - **Lifehacker** · [lifehacker.com](https://lifehacker.com/) · English
 - **The Guardian Life** · [theguardian.com](https://theguardian.com/) · English
+- **Elle.fr** · [elle.fr](https://elle.fr/) · French
+- **elle.be** · [elle.be](https://elle.be/) · French
+- **be.com** · [be.com](https://be.com/) · French
+- **Journal des Femmes** · [journaldesfemmes.fr](https://journaldesfemmes.fr/) · French
+- **Marie Claire · Mode** · [marieclaire.be](https://marieclaire.be/) · French
+- **Marie Claire · Lifestyle** · [marieclaire.be](https://marieclaire.be/) · French
+- **Public** · [public.fr](https://public.fr/) · French
+- **Voici** · [voici.fr](https://voici.fr/) · French
+- **Closer** · [closermag.fr](https://closermag.fr/) · French
 
 ### 🚗 Motoring
 
@@ -154,6 +165,10 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **Top Santé** · [topsante.com](https://topsante.com/) · French
 - **BBC Health** · [bbc.com](https://bbc.com/) · English
 - **Medical Xpress** · [medicalxpress.com](https://medicalxpress.com/) · English
+- **Marie Claire · Beauté** · [marieclaire.be](https://marieclaire.be/) · French
+- **Marie Claire · Santé** · [marieclaire.be](https://marieclaire.be/) · French
+- **Psychologies.com** · [psychologies.com](https://psychologies.com/) · French
+- **FemininBio** · [femininbio.com](https://femininbio.com/) · French
 
 ### 🍳 Food
 
@@ -161,6 +176,7 @@ Every source in [`sources.yml`](../sources.yml), as [sources.md](sources.md) exp
 - **Régal** · [regal.fr](https://regal.fr/) · French
 - **The Guardian Food** · [theguardian.com](https://theguardian.com/) · English
 - **Smitten Kitchen** · [smittenkitchen.com](https://smittenkitchen.com/) · English
+- **Femme Actuelle · Cuisine** · [femmeactuelle.fr](https://femmeactuelle.fr/) · French
 
 ### ✈️ Travel
 
