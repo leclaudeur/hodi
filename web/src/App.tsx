@@ -175,8 +175,14 @@ const SignedIn = ({ status, setStatus }: { status: Status; setStatus: (status: S
   // Mon compte: a page of its own, as the legal pages.
   if (route.name === 'account') return <AccountPage />
 
-  // The catalogue of the server's sources: a page of its own, as Mon compte.
-  if (route.name === 'catalogue') return <CataloguePage />
+  // The catalogue of the server's sources: a page of its own, as Mon compte. The tour goes through it to add a source.
+  if (route.name === 'catalogue')
+    return (
+      <>
+        <CataloguePage />
+        <Tour />
+      </>
+    )
 
   // The server's admin space: its own layout, none of the app's.
   if (route.name === 'server')

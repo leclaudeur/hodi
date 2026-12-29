@@ -13,8 +13,9 @@ export interface Step {
   title: string
   // One sentence per line, one action per sentence.
   text: string[]
-  // When the target is not on this screen (a phone's settings have no topics): the way to it, and what to say.
-  via?: { target: string; text: string[] }
+  // When the target is not on this screen (a phone's settings have no topics): the ways to it, the first shown
+  // wins, and what each says.
+  via?: { target: string; text: string[] }[]
   // Where the step makes sense: away from it (the dialog closed, another page), the tour steps back to the last
   // step that does.
   where: () => boolean
@@ -34,10 +35,11 @@ const gameSteps = (): Step[] => [
     target: '[data-tour="profile"]',
     title: t('tour.profile.title'),
     text: [t('tour.profile.points'), t('tour.profile.open')],
-    via: {
-      target: 'a[href="#/"]',
-      text: [t('tour.profile.points'), t('tour.profile.via')]
-    },
+    via: [
+      // A teen's tour comes here from the catalogue, a page of its own: back into the app first.
+      { target: '[data-tour="page-back"] > *', text: [t('tour.profile.points'), t('tour.profile.back')] },
+      { target: 'a[href="#/"]', text: [t('tour.profile.points'), t('tour.profile.via')] }
+    ],
     where: () => true,
     until: 'press'
   },
@@ -79,10 +81,12 @@ export const steps = ({ id, label }: TopicSummary, game: boolean): Step[] => [
     target: `[data-tour="catalogue-${id}"]`,
     title: label,
     text: [t('tour.topic.suggestions'), t('tour.topic.pick', { topic: label })],
-    via: {
-      target: '[data-tour="catalogue-parts"]',
-      text: [t('tour.topic.suggestions'), t('tour.topic.via', { topic: label })]
-    },
+    via: [
+      {
+        target: '[data-tour="catalogue-parts"]',
+        text: [t('tour.topic.suggestions'), t('tour.topic.via', { topic: label })]
+      }
+    ],
     where: on('#/catalogue'),
     until: 'press'
   },
@@ -97,10 +101,14 @@ export const steps = ({ id, label }: TopicSummary, game: boolean): Step[] => [
     target: `a[href="${topicHref(id)}"]`,
     title: t('tour.direction.title', { topic: label }),
     text: [t('tour.direction.filed', { topic: label }), t('tour.direction.open')],
-    via: {
-      target: 'a[href="#/"]',
-      text: [t('tour.direction.filed', { topic: label }), t('tour.direction.via')]
-    },
+    via: [
+      // The catalogue is a page of its own: back into the app first.
+      {
+        target: '[data-tour="page-back"] > *',
+        text: [t('tour.direction.filed', { topic: label }), t('tour.direction.back')]
+      },
+      { target: 'a[href="#/"]', text: [t('tour.direction.filed', { topic: label }), t('tour.direction.via')] }
+    ],
     where: () => true,
     until: 'press'
   },

@@ -508,7 +508,8 @@
       "title": "Mon profil",
       "points": "Chaque article lu te rapporte des points.",
       "open": "Ouvre Mon profil pour voir le grade.",
-      "via": "Passe par le fil pour ouvrir Mon profil."
+      "via": "Passe par le fil pour ouvrir Mon profil.",
+      "back": "Reviens dans l’app pour ouvrir Mon profil."
     },
     "level": {
       "title": "Grades et badges",
@@ -545,7 +546,8 @@
       "title": "Direction {{topic}}",
       "filed": "La source est rangée dans {{topic}}.",
       "open": "Ouvre ce thème pour lire ses articles.",
-      "via": "Passe par le fil pour ouvrir ce thème."
+      "via": "Passe par le fil pour ouvrir ce thème.",
+      "back": "Reviens dans l’app pour ouvrir ce thème."
     },
     "end": {
       "title": "C’est tout bon !",
