@@ -50,16 +50,18 @@
 }
 
 .soon {
-  flex-shrink: 0;
-  padding: 3px 10px;
+  margin-left: 8px;
+  padding: 2px 8px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--control);
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  vertical-align: 2px;
 }
 
 @media (hover: hover) {

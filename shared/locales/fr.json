@@ -1404,7 +1404,6 @@
     "household": {
       "wrongPassword": "Le mot de passe actuel n’est pas le bon.",
       "passwordFailed": "Le mot de passe n’a pas pu être changé. Réessaie dans un instant.",
-      "soon": "Bientôt",
       "passwordTitle": "Changer le mot de passe",
       "currentPassword": "Mot de passe actuel",
       "newPassword": "Nouveau mot de passe",
@@ -2651,6 +2650,7 @@
   "children": {
     "create": {
       "title": "Ajouter un enfant",
+      "soon": "Bientôt",
       "passwordTitle": "Le mot de passe {{name, de}}",
       "button": "Créer",
       "done": "Compte {{name, de}} créé",

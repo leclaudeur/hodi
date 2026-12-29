@@ -1404,7 +1404,6 @@
     "household": {
       "wrongPassword": "The current password is wrong.",
       "passwordFailed": "The password could not be changed. Try again in a moment.",
-      "soon": "Soon",
       "passwordTitle": "Change the password",
       "currentPassword": "Current password",
       "newPassword": "New password",
@@ -2651,6 +2650,7 @@
   "children": {
     "create": {
       "title": "Add a child",
+      "soon": "Soon",
       "passwordTitle": "{{name}}’s password",
       "button": "Create",
       "done": "{{name}}’s account created",

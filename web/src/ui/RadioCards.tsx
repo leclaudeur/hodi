@@ -40,10 +40,12 @@ const RadioCards = ({ label, cards, value, onChange }: RadioCardsProps) => (
           {card.icon}
         </span>
         <span className={styles.text}>
-          <span className={styles.label}>{card.label}</span>
+          <span className={styles.label}>
+            {card.label}
+            {card.soon !== undefined && <span className={styles.soon}>{card.soon}</span>}
+          </span>
           <span className={styles.hint}>{card.hint}</span>
         </span>
-        {card.soon !== undefined && <span className={styles.soon}>{card.soon}</span>}
         {value === card.id && (
           <span className={styles.check} aria-hidden="true">
             <Check size={12} strokeWidth={3} />
