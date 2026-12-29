@@ -9,6 +9,8 @@ export const HOLE_PADDING = 6
 // A page or a dialog takes a moment to open: the tour steps back only once it stays away.
 const AWAY_MS = 500
 const ADDED_PAUSE_MS = 900
+// A page just opened draws its lists a moment later: the way round waits that long, or it would flash before them.
+const VIA_MS = 300
 // A target that hasn't come after this long won't: the bubble shows anyway, with "Passer".
 const MISSING_MS = 1200
 
@@ -51,6 +53,9 @@ export const useFollowTarget = (step: number | null, tourSteps: Step[]) => {
     let frame = 0
     let awaySince: number | null = null
     let missingSince: number | null = null
+    // On the page the step starts on, the way round shows at once.
+    let directSince: number | null = -Infinity
+    let page = location.hash
     const light = (target: Element) => {
       if (scrolled.current !== target) {
         scrolled.current = target
@@ -74,7 +79,14 @@ export const useFollowTarget = (step: number | null, tourSteps: Step[]) => {
         return
       }
       const direct = shownTarget(at.target)
-      const way = direct ? undefined : at.via?.find(candidate => shownTarget(candidate.target))
+      // On a page just opened, the wait starts over.
+      if (page !== location.hash) {
+        page = location.hash
+        directSince = null
+      }
+      directSince = since(!direct, directSince, time)
+      const late = directSince !== null && time - directSince > VIA_MS
+      const way = late ? at.via?.find(candidate => shownTarget(candidate.target)) : undefined
       const target = direct ?? (way ? shownTarget(way.target) : null)
       setRoundabout(previous => (way?.text.join() === previous?.join() ? previous : (way?.text ?? null)))
       setFoundFor(target ? step : null)
@@ -90,7 +102,7 @@ export const useFollowTarget = (step: number | null, tourSteps: Step[]) => {
   return { rect, radius, foundFor, missingFor, roundabout }
 }
 
-// Once a source is added: "Ajoutée" shows a moment, then the dialog closes on its own and the tour moves on.
+// Once a source is added the tour moves on; from a dialog, "Ajoutée" shows a moment first, then it closes on its own.
 const onAdded = (topicId: string, next: () => void) => {
   let timer = 0
   const added = () => {
@@ -98,8 +110,10 @@ const onAdded = (topicId: string, next: () => void) => {
     const { hiddenTopics } = getPreferences()
     if (hiddenTopics.includes(topicId))
       updatePreferences({ hiddenTopics: hiddenTopics.filter(id => id !== topicId) }, { quiet: true })
+    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]')
+    if (!dialog) return next()
     timer = window.setTimeout(() => {
-      document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+      dialog.close()
       next()
     }, ADDED_PAUSE_MS)
   }
