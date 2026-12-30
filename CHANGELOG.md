@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.18] - 2026-12-30
+
+Hodi no longer gets its users banned by a proxy that runs CrowdSec when the app opens, and a wrong app code when
+installing a plugin says so. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Fixed
 
 - Opening the app behind a proxy that runs CrowdSec no longer gets the address banned: Lecture hors ligne now saves one
@@ -895,7 +900,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...HEAD
+[1.0.0-beta.18]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...v1.0.0-beta.18
 [1.0.0-beta.17]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...v1.0.0-beta.17
 [1.0.0-beta.16]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...v1.0.0-beta.16
 [1.0.0-beta.15]: https://github.com/leclaudeur/hodi/compare/e7582b1...v1.0.0-beta.15
