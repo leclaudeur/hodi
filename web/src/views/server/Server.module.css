@@ -28,19 +28,22 @@
   flex-shrink: 0;
 }
 
-/* An inactive account, at its square's bottom left, in the warning's colour. */
+/* An inactive account, at its square's bottom left: the same pin as a profile's badge, in the warning's colour. */
 .inactiveMark {
+  --tone: var(--warning);
   position: absolute;
-  bottom: -4px;
-  left: -4px;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--column);
+  bottom: -5px;
+  left: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
   border-radius: 50%;
-  background: var(--warning);
-  color: var(--column);
+  background: color-mix(in srgb, var(--tone) 18%, var(--column));
+  box-shadow: 0 0 0 2px var(--column);
+  color: var(--tone);
 }
 
 .inactiveMark svg {
@@ -49,7 +52,7 @@
 
 /* A server admin, as the inactive mark but in the text's colour. */
 .adminMark {
-  background: var(--text);
+  --tone: var(--text);
 }
 
 .phoneGroups {

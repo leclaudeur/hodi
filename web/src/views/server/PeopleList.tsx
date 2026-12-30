@@ -44,12 +44,12 @@ const RowMark = ({ row }: { row: ListRow }) => (
     </span>
     {row.inactive ? (
       <span className={serverStyles.inactiveMark} title={row.inactive}>
-        <Moon size={11} aria-label={row.inactive} />
+        <Moon size={14} aria-label={row.inactive} />
       </span>
     ) : (
       row.admin && (
         <span className={`${serverStyles.inactiveMark} ${serverStyles.adminMark}`} title={row.admin}>
-          <Crown size={11} aria-label={row.admin} />
+          <Crown size={14} aria-label={row.admin} />
         </span>
       )
     )}
