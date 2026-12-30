@@ -34,6 +34,7 @@ import LanguageMenu from './catalogue/LanguageMenu.tsx'
 import { Crumb, Side, specialsOf } from './catalogue/CatalogueNav.tsx'
 import RequestsPart from './catalogue/RequestsPart.tsx'
 import { useCatalogue } from './catalogue/use-catalogue.ts'
+import { useRetopic } from './catalogue/use-retopic.tsx'
 import styles from './AccountPage.module.css'
 
 // How long a source stays « Nouveau », in days, for Nouveautés' intro.
@@ -63,6 +64,11 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
   const [searches, setSearches] = useState<Record<string, string>>({})
   const [sort, setSort] = useState<CatalogueSort>('az')
   const [lang, setLang] = useState<string | null>(null)
+  const retopic = useRetopic({
+    topics: catalogue.topics,
+    onSaved: () => void catalogue.refresh(),
+    onUnauthorized: catalogue.onUnauthorized
+  })
   const isNew = current === NEW_PART
   const topicSort = sort === 'topic' ? 'az' : sort
   const search = searches[current] ?? ''
@@ -107,7 +113,9 @@ const GridPart = ({ catalogue, parts, current, label }: GridPartProps) => {
         busy={catalogue.busy}
         onAdd={catalogue.add}
         onRemove={catalogue.remove}
+        onRetopic={retopic.onRetopic}
       />
+      {retopic.dialog}
     </>
   )
 }

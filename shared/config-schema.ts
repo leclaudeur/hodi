@@ -43,7 +43,8 @@ export const CONFIG_SCHEMA = {
     profileDeviceIdle: 'duration',
     deviceSeenStep: 'duration',
     userAgentMaxLength: 'count',
-    onlineFor: 'duration'
+    onlineFor: 'duration',
+    inactiveAfter: 'duration'
   },
   profiles: { nameMaxLength: 'count', photoMaxSize: 'size', photoSide: 'count' },
   children: { max: 'count', createsPerMinute: 'count', parents: 'count' },

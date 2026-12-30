@@ -1,5 +1,5 @@
 import Chip from '../../ui/Chip.tsx'
-import { AlertCircle, ChevronRight, Search, SearchX, UserPlus } from 'lucide-react'
+import { AlertCircle, ChevronRight, Moon, Search, SearchX, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
@@ -15,7 +15,7 @@ import MobilePage from '../MobilePage.tsx'
 import navStyles from '../settings/SettingsNav.module.css'
 import CodeDialog from '../profiles/CodeDialog.tsx'
 import serverStyles from './Server.module.css'
-import { type People, usePeople } from './server-people.ts'
+import { type People, dateOf, inactiveSince, usePeople } from './server-people.ts'
 
 interface ListRow {
   id: string
@@ -30,7 +30,23 @@ interface ListRow {
   search: string
   // « Code demandé »: the person waits on a code for a new password.
   flag?: string
+  // « Inactif depuis… »: no visit for config.yml's accounts.inactive_after, marked on its square.
+  inactive?: string
 }
+
+// The initial or the photo, in the profile's colour, with the inactive mark on its edge.
+const RowMark = ({ row }: { row: ListRow }) => (
+  <span className={serverStyles.markWrap}>
+    <span className={`${navStyles.icon} ${serverStyles.mark}`} data-topic={row.color || undefined} aria-hidden="true">
+      {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
+    </span>
+    {row.inactive && (
+      <span className={serverStyles.inactiveMark} title={row.inactive}>
+        <Moon size={11} aria-label={row.inactive} />
+      </span>
+    )}
+  </span>
+)
 
 // The rows of Réglages' list, as they are: the initial, the name, one line under it; the chevron on a phone. A line
 // between rows, as between articles: on a phone across the page, as Le fil's.
@@ -45,13 +61,7 @@ const Rows = ({ rows, active }: { rows: ListRow[]; active?: string }) => {
             href={`${serverHref('accounts')}/${row.id}`}
             aria-current={row.id === active ? 'page' : undefined}
           >
-            <span
-              className={`${navStyles.icon} ${serverStyles.mark}`}
-              data-topic={row.color || undefined}
-              aria-hidden="true"
-            >
-              {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
-            </span>
+            <RowMark row={row} />
             <span className={navStyles.text}>
               <span className={navStyles.label}>{row.name}</span>
               <span className={navStyles.hint}>{row.hint}</span>
@@ -91,8 +101,15 @@ const accountRow = (account: ServerAccount, t: TFunction): ListRow => ({
         .join(' · ')
     : t('server.people.noProfile'),
   search: `${account.email} ${account.profile?.name ?? ''}`,
-  ...(account.codeAskedAt ? { flag: t('server.people.account.codeAsked') } : {})
+  ...(account.codeAskedAt ? { flag: t('server.people.account.codeAsked') } : {}),
+  ...(account.suspended ? { flag: t('server.people.account.suspendedFlag') } : {}),
+  ...inactiveOf(account, t)
 })
+
+const inactiveOf = (account: ServerAccount, t: TFunction) => {
+  const since = inactiveSince(account)
+  return since === null ? {} : { inactive: t('server.people.account.inactiveSince', { date: dateOf(since) }) }
+}
 
 const rowsOf = (loaded: People | null, t: TFunction): ListRow[] =>
   loaded ? loaded.accounts.map(account => accountRow(account, t)) : []

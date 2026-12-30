@@ -17,6 +17,9 @@ export const refusalOf = (body: unknown): SignInRefusal | null => {
 // The plugin's message when its locales are loaded and have the key, Hodi's neutral one otherwise. Always text:
 // React writes it as such, never as markup.
 export const refusalText = (refusal: SignInRefusal) => {
+  // Hodi's own refusal (an account the server admin suspended): its key in Hodi's locales.
+  if (!refusal.plugin && refusal.message && i18next.exists(refusal.message))
+    return String(i18next.t(refusal.message as never))
   const ns = pluginNamespace(refusal.plugin)
   return refusal.message && refusal.plugin && i18next.exists(refusal.message, { ns } as never)
     ? String(i18next.t(refusal.message as never, { ns } as never))

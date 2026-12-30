@@ -92,9 +92,11 @@ const PasswordForm = ({ profile, state }: { profile: Profile; state: Unlocking }
         }}
         invalid={state.wrong}
       />
-      <Checkbox checked={trust} onChange={setTrust} underField>
-        {t('profiles.trustDevice')}
-      </Checkbox>
+      {!profile.noTrust && (
+        <Checkbox checked={trust} onChange={setTrust} underField>
+          {t('profiles.trustDevice')}
+        </Checkbox>
+      )}
       {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
     </form>
   )

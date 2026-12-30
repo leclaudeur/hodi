@@ -44,7 +44,8 @@
     "haveCode": "J’ai un code",
     "forgot": "Mot de passe oublié",
     "refused": "La connexion a été refusée. Si ça dure, demande à la personne qui gère le serveur.",
-    "blocked": "Ce compte a été bloqué sur ce serveur."
+    "blocked": "Ce compte a été bloqué sur ce serveur.",
+    "suspended": "Ce compte est suspendu par l’admin du serveur."
   },
   "join": {
     "code": {
@@ -2109,7 +2110,25 @@
         "resetLabel": "Faire un code",
         "resetOnRequest": "Seulement quand la personne en demande un.",
         "own": "Le tien se change dans Réglages › Mon compte",
-        "deleteSection": "Supprimer ou bloquer",
+        "deleteSection": "Suspendre, supprimer ou bloquer",
+        "suspend": "Suspendre ce compte",
+        "suspendHint": "Déconnecté partout, rien n’est effacé",
+        "suspendButton": "Suspendre",
+        "suspended": "Compte suspendu",
+        "suspendedHint": "Il ne peut plus se connecter",
+        "resumeButton": "Réactiver",
+        "suspendedFlag": "Suspendu",
+        "inactive": "Inactif",
+        "inactiveSince": "Inactif depuis le {{date}}",
+        "inactiveText": "Aucune visite depuis plus de {{days}}, sur aucun appareil.",
+        "confirmSuspend": {
+          "title": "Suspendre ce compte ?",
+          "message": "<b>{{email}}</b> est déconnecté de tous ses appareils et ne peut plus se connecter : il lit <i>Ce compte est suspendu par l’admin du serveur</i>. Rien n’est effacé : <i>Réactiver</i> lui rend tout tel quel."
+        },
+        "confirmResume": {
+          "title": "Réactiver ce compte ?",
+          "message": "<b>{{email}}</b> peut de nouveau se connecter et retrouve tout tel quel."
+        },
         "serverAdminSection": "Admin du serveur",
         "makeServerAdmin": "Nommer admin du serveur",
         "serverAdminHint": "Gère Serveur comme toi : les comptes, les sauvegardes, les plugins",

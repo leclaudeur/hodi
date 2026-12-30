@@ -78,6 +78,10 @@ export const deleteServerAccount = (id: number, proof: AdminProof) =>
 export const blockServerAccount = (id: number, proof: AdminProof) =>
   sendJson<null>('POST', `/server/accounts/${id}/block`, proof)
 
+// « Suspendre » or « Réactiver »: signed out and kept out, nothing erased.
+export const suspendServerAccount = (id: number, suspended: boolean, proof: AdminProof) =>
+  sendJson<null>('POST', `/server/accounts/${id}/suspend`, { ...proof, suspended })
+
 export const installPlugin = (token: string, acceptUnsigned: boolean, proof?: AdminProof) =>
   sendJson<{ installed: string; version: string }>('POST', `/plugins/packages/${encodeURIComponent(token)}/install`, {
     acceptUnsigned,

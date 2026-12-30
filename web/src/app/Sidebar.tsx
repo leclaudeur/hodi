@@ -137,26 +137,31 @@ const Sidebar = ({ active, topics }: SidebarProps) => {
           <ServerLink />
         </ul>
 
-        <div className={styles.divider} />
-        <span className={styles.heading}>{t('nav.topics')}</span>
-        <ul className={styles.links}>
-          {topics?.map(topic => (
-            <li key={topic.id}>
-              <a
-                className={styles.link}
-                href={topicHref(topic.id)}
-                data-topic={topic.id}
-                title={topic.label}
-                aria-current={active === topic.id ? 'page' : undefined}
-              >
-                <span className={`${styles.square} ${styles.topicSquare}`}>
-                  <TopicIcon topicId={topic.id} size={14} />
-                </span>
-                <span className={styles.label}>{topic.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* No title over an empty list: a profile with no topic followed yet. */}
+        {topics && topics.length > 0 && (
+          <>
+            <div className={styles.divider} />
+            <span className={styles.heading}>{t('nav.topics')}</span>
+            <ul className={styles.links}>
+              {topics.map(topic => (
+                <li key={topic.id}>
+                  <a
+                    className={styles.link}
+                    href={topicHref(topic.id)}
+                    data-topic={topic.id}
+                    title={topic.label}
+                    aria-current={active === topic.id ? 'page' : undefined}
+                  >
+                    <span className={`${styles.square} ${styles.topicSquare}`}>
+                      <TopicIcon topicId={topic.id} size={14} />
+                    </span>
+                    <span className={styles.label}>{topic.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </ScrollArea>
 
       {/* Out of the header, which keeps room to breathe: the profile's selector and, beside it, the settings. One

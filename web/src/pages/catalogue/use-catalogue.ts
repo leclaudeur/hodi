@@ -74,5 +74,14 @@ export const useCatalogue = (onUnauthorized: () => void) => {
     showSaved(t('catalogue.removed', { name: entry.name }))
   }
 
-  return { entries, topics: topics ?? [], failed, busy, add, remove }
+  // After the server admin changed a source's topics: its card moves to them.
+  const refresh = () =>
+    getSources()
+      .then(replace)
+      .then(load)
+      .catch((error: unknown) => {
+        if (error instanceof UnauthorizedError) onUnauthorized()
+      })
+
+  return { entries, topics: topics ?? [], failed, busy, add, remove, refresh, onUnauthorized }
 }

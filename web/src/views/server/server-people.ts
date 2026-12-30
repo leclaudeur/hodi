@@ -1,6 +1,14 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { type ServerAccount, getServerAccounts } from '../../api.ts'
+import { CONFIG } from '../../lib/config.ts'
 import { numericDate } from '../../lib/format.ts'
+
+// When an account went quiet: its last visit, or its creation when it never came, once older than config.yml's
+// accounts.inactive_after. null: it came lately.
+export const inactiveSince = (account: ServerAccount, now = Date.now()) => {
+  const last = account.lastSeenAt ?? account.createdAt
+  return now - last > CONFIG.accounts.inactiveAfter ? last : null
+}
 
 export interface People {
   accounts: ServerAccount[]

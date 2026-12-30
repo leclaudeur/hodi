@@ -1,6 +1,6 @@
 import { typesAtOnce } from '../../lib/use-media.ts'
 import { Trash2 } from 'lucide-react'
-import { type FormEvent, type ReactNode, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   MAX_PROFILE_NAME_LENGTH,
@@ -205,6 +205,8 @@ const ProfileForm = ({
   const others = useProfiles()?.profiles.filter(other => other.id !== profile?.id) ?? []
   const [avatar, setAvatar] = useState<ProfileAvatarName>(() => firstAvatar(profile, others))
   const { saving, error, setError, save } = useSaving(onSave)
+  // The colour ticked is the one shown, from the start: the default one too, before any click.
+  useEffect(() => onColor?.(color), [onColor, color])
   const photo = useProfilePhoto(profile, initial?.photo, setError)
   const handle = useHandle(name, {
     enabled: Boolean(withHandle),
@@ -237,13 +239,7 @@ const ProfileForm = ({
           <NameField name={name} isNew={!profile} fixed={nameFixed} onName={setName} />
           {withHandle && <HandleField handle={handle} lockedUntil={withHandle.lockedUntil} fixed={withHandle.fixed} />}
           {child && <AvatarPicker avatar={avatar} color={color} onAvatar={setAvatar} />}
-          <ColorField
-            color={color}
-            onColor={next => {
-              setColor(next)
-              onColor?.(next)
-            }}
-          />
+          <ColorField color={color} onColor={setColor} />
         </div>
       </div>
       {error && <FormStatus tone="error">{error}</FormStatus>}

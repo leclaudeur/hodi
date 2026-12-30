@@ -56,6 +56,8 @@ export interface ServerAccount {
   devices: number
   // « Mot de passe oublié » on a server without e-mail: when the person asked for a code, until one is made.
   codeAskedAt: number | null
+  // « Suspendre »: it signs in nowhere until « Réactiver ».
+  suspended: boolean
 }
 
 // Serveur › Notifications: what the server told its admins, in each language. important: a request someone waits on,

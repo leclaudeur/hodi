@@ -21,6 +21,32 @@
   color: var(--topic);
 }
 
+/* The initial's square, with room for a mark on its edge. */
+.markWrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* An inactive account, at its square's bottom left, in the warning's colour. */
+.inactiveMark {
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--column);
+  border-radius: 50%;
+  background: var(--warning);
+  color: var(--column);
+}
+
+.inactiveMark svg {
+  display: block;
+}
+
 /* A household's photo fills its square, as the initial's place. */
 .markPhoto {
   width: 100%;

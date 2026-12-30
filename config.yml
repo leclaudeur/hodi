@@ -104,6 +104,8 @@ accounts:
   user_agent_max_length: 300
   # Vue d'ensemble shows an account online for this long after its last request.
   online_for: 5m
+  # Serveur › Comptes marks an account inactive once it went this long without any request.
+  inactive_after: 30d
 
 # Profiles.
 profiles:

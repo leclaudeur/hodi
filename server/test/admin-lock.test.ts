@@ -49,10 +49,13 @@ describe('the server admin’s profile on a trusted device that another account 
     }
     return [...jar.values()].filter(Boolean).join('; ')
   }
-  const lockOfAdmin = async (cookie: string) =>
+  const adminHere = async (cookie: string) =>
     (
-      (await (await call('GET', '/profiles', cookie)).json()) as { profiles: { id: number; lock?: string }[] }
-    ).profiles.find(profile => profile.id === 1)?.lock ?? null
+      (await (await call('GET', '/profiles', cookie)).json()) as {
+        profiles: { id: number; lock?: string; noTrust?: boolean }[]
+      }
+    ).profiles.find(profile => profile.id === 1)
+  const lockOfAdmin = async (cookie: string) => (await adminHere(cookie))?.lock ?? null
   const signIn = async (account: { email: string; password: string }, device = '') =>
     after_(device, await call('POST', '/login', device, account))
 
@@ -103,11 +106,14 @@ describe('the server admin’s profile on a trusted device that another account 
     // Alone on it: the trusted computer opens the admin's profile at once.
     computer = after_(computer, await call('DELETE', '/profiles/current', computer))
     assert.equal(await lockOfAdmin(computer), null)
+    assert.equal((await adminHere(computer))?.noTrust, undefined)
     assert.equal((await call('PUT', '/profiles/current', computer, { id: 1 })).status, 200)
 
     // Sam signs in on it too: the admin's profile asks its password, and nothing opens it without.
     computer = await signIn(SAM, computer)
     assert.equal(await lockOfAdmin(computer), 'password')
+    // Its dialog offers no « Ne plus demander sur cet appareil »: trusting it here would undo the lock.
+    assert.equal((await adminHere(computer))?.noTrust, true)
     assert.equal((await call('PUT', '/profiles/current', computer, { id: 1 })).status, 403)
     const opened = await call('PUT', '/profiles/current', computer, { id: 1, password: ADMIN.password })
     assert.equal(opened.status, 200)
