@@ -27,7 +27,7 @@ import { YouthStore } from '../db/youth-store.ts'
 import { PluginStore } from '../db/plugin-store.ts'
 import { DAY_MS } from '../../shared/time.ts'
 import { loadRules } from '../game/rules.ts'
-import { loadCatalog } from '../news/catalog.ts'
+import { allSources, loadCatalog } from '../news/catalog.ts'
 import { ArticleImages } from '../news/article-images.ts'
 import { ServerInboxStore } from '../db/server-inbox-store.ts'
 import { SourceReportStore } from '../db/source-report-store.ts'
@@ -106,7 +106,7 @@ export const openStores = (
     mailSettings: new MailSettingsStore(db),
     serverNotices: new ServerNoticeStore(db),
     serverInbox: new ServerInboxStore(db),
-    sourceReviews: new SourceReviewStore(db),
+    sourceReviews: new SourceReviewStore(db, new Set(allSources(file).map(source => source.id))),
     sourceReports: new SourceReportStore(db),
     shareReports: new ShareReportStore(db),
     bugReports: new BugReportStore(db),

@@ -12,6 +12,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 - A sign-up link opened on a device already signed in now starts the sign-up instead of showing Who's in, and the new
   account joins the others on the device: in Who's in and in the account switcher.
+- The catalogue shows every source of Hodi's own list on every server: its video channels are offered too, and a
+  source of that list never waits for the server admin's approval nor stays hidden by an older review. Only the sources
+  that accounts add wait for that approval.
 
 ## [1.0.0-beta.18] - 2026-12-30
 

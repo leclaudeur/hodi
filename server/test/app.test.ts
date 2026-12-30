@@ -1258,7 +1258,14 @@ describe('adding a source', () => {
       proposals: { id: string; topicId: string }[]
     }
     assert.deepEqual(proposals.proposals, [
-      { id: 'gazette', name: 'La Gazette', topicId: 'belgium', lang: 'fr', site: 'https://gazette.example/' }
+      {
+        id: 'gazette',
+        name: 'La Gazette',
+        topicId: 'belgium',
+        kind: 'article',
+        lang: 'fr',
+        site: 'https://gazette.example/'
+      }
     ])
     assert.equal((await call('POST', '/sources/proposals/gazette')).status, 201)
     assert.deepEqual(((await (await call('GET', '/sources/proposals')).json()) as { proposals: [] }).proposals, [])

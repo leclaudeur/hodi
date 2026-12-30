@@ -232,6 +232,7 @@ describe('adding a plugin feed from « Ajouter une source »', () => {
         id: 'plugin-agenda-events',
         name: 'Agenda du quartier',
         topicId: 'belgium',
+        kind: 'article',
         lang: 'fr',
         site: 'https://agenda.example/'
       }

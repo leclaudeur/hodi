@@ -56,6 +56,8 @@ export interface SourceProposal {
   id: string
   name: string
   topicId: string
+  // A site's articles, or a channel's videos; missing from an older server, a site.
+  kind?: FeedItem['kind']
   lang: FeedItem['lang']
   site: string
 }

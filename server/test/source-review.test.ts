@@ -70,6 +70,43 @@ describe('À traiter › sources', () => {
     })
   })
 
+  it('never keeps one of Hodi’s own sources out of the catalogue, whatever its review says', () => {
+    const db = openDatabase(':memory:')
+    const store = new SourceStore(db)
+    for (const id of ['adala-news', 'p1-gamma'])
+      store.add(
+        {
+          id,
+          name: id,
+          url: `https://${id}.example/feed`,
+          kind: 'article',
+          lang: 'fr',
+          domains: [`${id}.example`],
+          reader: true,
+          skip: [],
+          addedBy: 1
+        },
+        'topic',
+        ['belgium'],
+        0
+      )
+    const reviews = new SourceReviewStore(db, new Set(['adala-news']))
+    reviews.setValidating(true)
+    // Added by an account: it never waits.
+    reviews.ask('adala-news', 10)
+    assert.equal(reviews.get('adala-news'), null)
+    // A review from before (a server's older catalogue) neither waits in À traiter nor hides it.
+    db.prepare("INSERT INTO source_reviews (source_id, state, asked_at) VALUES ('adala-news', 'pending', 5)").run()
+    reviews.ask('p1-gamma', 10)
+    assert.deepEqual(
+      reviews.pending().map(review => review.sourceId),
+      ['p1-gamma']
+    )
+    assert.deepEqual([...reviews.unlisted()], ['p1-gamma'])
+    db.prepare("UPDATE source_reviews SET state = 'refused' WHERE source_id = 'adala-news'").run()
+    assert.deepEqual([...reviews.unlisted()], ['p1-gamma'])
+  })
+
   it('lists what waits without who added it, and accepts it with the topics the admin set', async () => {
     const db = openDatabase(':memory:')
     const store = new SourceStore(db)
