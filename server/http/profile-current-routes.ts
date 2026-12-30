@@ -52,6 +52,18 @@ export const guardFor =
   (profile: Profile, request: express.Request) =>
     guardOf(profile, accounts, youngHere?.(request) ?? false, (signedInHere?.(request).length ?? 0) > 1)
 
+// The device this account trusts with its profile, if any. The server admin's never is while another account is
+// signed in here too: whoever else reads on it would open Server with one click.
+export const trustedHere = (
+  { trust, signedInHere }: Pick<CurrentRoutesOptions, 'trust' | 'signedInHere'>,
+  guard: Guard,
+  request: express.Request
+) => {
+  if (!isAccountGuard(guard) || !trust) return null
+  if (guard.serverAdmin && (signedInHere?.(request).length ?? 0) > 1) return null
+  return trust.trustedFor(request, guard)
+}
+
 // Wrong passwords and codes count per account (or household) and per device: a child guessing on its tablet blocks
 // only that one there, never the parents' own devices. All devices together stop far later, which still caps a guess
 // spread over several devices. true when the secret is right; else the refusal is sent.
@@ -144,7 +156,7 @@ export const mountCurrentRoutes = (router: express.Router, options: CurrentRoute
       return
     }
     const guard = guardOfProfile(profile, request)
-    const trusted = isAccountGuard(guard) && trust ? trust.trustedFor(request, guard) : null
+    const trusted = trustedHere(options, guard, request)
     if (!trusted && !(await checkOpening(guard, request, response))) return
     if (isAccountGuard(guard) && request.body?.trust === true) trust?.trustHere(request, guard)
     response.set('Set-Cookie', cookieFor(profile.id))

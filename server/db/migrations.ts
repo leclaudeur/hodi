@@ -1571,6 +1571,14 @@ const MIGRATIONS: string[] = [
   // A plugin's invitation (ctx.accounts.invite): the account its code makes is the plugin's, as one it made itself.
   `
   ALTER TABLE sign_in_codes ADD COLUMN made_by_plugin TEXT;
+  `,
+  // Every source in the catalogue that its admin never accepted waits in À traiter, to be accepted or removed:
+  // sources from the household era went in unreviewed or refused. Hodi's own (sources.yml) never show there.
+  `
+  INSERT INTO source_reviews (source_id, state, asked_at)
+    SELECT source_id, 'pending', created_at FROM catalog_sources WHERE true
+  ON CONFLICT (source_id) DO UPDATE SET state = 'pending', teen = 0, child = 0, decided_at = NULL
+    WHERE source_reviews.state != 'accepted';
   `
 ]
 

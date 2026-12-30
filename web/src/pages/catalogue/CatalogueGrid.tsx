@@ -145,13 +145,13 @@ const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, 
   if (!entries) return <RowsSkeleton rows={4} end="round" />
   if (entries.length === 0 && dated)
     return (
-      <EmptyState icon={<Sparkle size={24} />} title={t('catalogue.new.empty.title')} compact>
+      <EmptyState icon={<Sparkle size={24} />} title={t('catalogue.new.empty.title')} spaced>
         {t('catalogue.new.empty.text')}
       </EmptyState>
     )
   if (entries.length === 0)
     return (
-      <EmptyState icon={<LibraryBig size={24} />} title={t('catalogue.empty.title')} compact>
+      <EmptyState icon={<LibraryBig size={24} />} title={t('catalogue.empty.title')} spaced>
         {t('catalogue.empty.text')}
       </EmptyState>
     )

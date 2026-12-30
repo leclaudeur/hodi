@@ -171,7 +171,7 @@ const SourceGrids = ({ page }: { page: SourcesPage }) => {
       <EmptyState
         icon={<Rss size={24} />}
         title={t('catalogue.mineEmpty.title')}
-        compact
+        spaced
         actions={
           reader.teen ? undefined : (
             <Button icon={Plus} onClick={page.add}>

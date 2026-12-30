@@ -236,6 +236,42 @@ describe('source store', () => {
     )
     assert.equal(store.setTopics('chaine', ['world']), false)
   })
+
+  it('shows a copy of a file feed, added from its link under another topic, in the file’s topic too', () => {
+    const store = new SourceStore(openDatabase(':memory:'))
+    store.load(file(), NOW, 'fr')
+    const delta = file().topics[1]!.sources[0]!
+    store.add({ ...delta, id: 'p3-delta', addedBy: 1 }, 'topic', ['world'], NOW)
+    assert.deepEqual(
+      store.catalog(file()).topics.map(topic => topic.sources.map(source => source.id)),
+      [['alpha', 'p3-delta'], ['p3-delta']]
+    )
+    // The file's own entry is not offered beside it.
+    assert.equal(
+      store.proposals(file()).some(proposal => proposal.source.id === 'delta'),
+      false
+    )
+  })
+
+  it('shows a source filed under a topic the file no longer has where the file puts it', () => {
+    const db = openDatabase(':memory:')
+    const store = new SourceStore(db)
+    store.load(file(), NOW, 'fr')
+    store.add({ ...file().topics[1]!.sources[0]!, addedBy: 1 }, 'topic', ['tech'], NOW)
+    store.add({ ...file().listen[0]!.sources[0]!, addedBy: 1 }, 'listen', ['world'], NOW)
+    // An older topic and Videos section, gone from the file since.
+    db.prepare(`UPDATE catalog_sources SET topics = '["other"]', section_id = 'other' WHERE source_id = 'delta'`).run()
+    db.prepare(`UPDATE catalog_sources SET section_id = 'other' WHERE source_id = 'chaine'`).run()
+    const catalog = store.catalog(file())
+    assert.deepEqual(
+      catalog.topics.map(topic => topic.sources.map(source => source.id)),
+      [['alpha'], ['delta']]
+    )
+    assert.deepEqual(
+      catalog.listen.find(section => section.id === 'world')?.sources.map(source => source.id),
+      ['chaine']
+    )
+  })
 })
 
 describe('pause check', () => {

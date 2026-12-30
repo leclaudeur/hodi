@@ -23,6 +23,15 @@
   padding: 40px var(--gutter) 32px;
 }
 
+.spaced {
+  padding-top: 96px;
+  padding-bottom: 64px;
+}
+
+.spaced .text {
+  max-width: 440px;
+}
+
 .state {
   display: flex;
   flex-direction: column;
