@@ -85,6 +85,7 @@ export const createIcons = ({
     fetchText: outside.fetchText,
     fetchBytes: outside.fetchBytes,
     store,
+    offered: () => file,
     siteName: {
       wanted: source => /^p\d+-/.test(source.id) && source.kind === 'article' && isAddressName(source.name),
       found: (source, siteName) => {

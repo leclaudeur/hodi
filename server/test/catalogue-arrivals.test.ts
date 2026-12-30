@@ -45,6 +45,40 @@ describe('« Nouveau » in the catalogue', () => {
   const servers: { close: () => void }[] = []
   after(() => servers.forEach(server => server.close()))
 
+  it('never marks a source of sources.yml new, even when someone follows it first', async () => {
+    const statuses = ['alpha', 'listed'].map(id => ({ id, name: id, kind: 'article', lang: 'fr' }) as SourceStatus)
+    const app = express()
+    app.use((_request, response, next) => {
+      response.locals.profileId = 1
+      response.locals.kind = 'adult'
+      next()
+    })
+    app.use(
+      sourceViewRoutes({
+        news: {
+          getSourceStatuses: () => statuses,
+          catalog: { topics: [], listen: [] },
+          languageOf: () => 'fr'
+        } as unknown as NewsService,
+        official: () => new Set(['listed']),
+        arrivals: () =>
+          new Map([
+            ['alpha', 1_000],
+            ['listed', 1_000]
+          ]),
+        now: () => 1_000
+      })
+    )
+    const server = app.listen(0)
+    servers.push(server)
+    const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/sources`
+    const { sources } = (await (await fetch(url)).json()) as { sources: { id: string; isNew?: boolean }[] }
+    assert.deepEqual(
+      sources.filter(entry => entry.isNew).map(entry => entry.id),
+      ['alpha']
+    )
+  })
+
   it('marks it new for NEW_FOR, then no more', async () => {
     let now = 1_000
     const statuses = ['alpha', 'beta'].map(id => ({ id, name: id, kind: 'article', lang: 'fr' }) as SourceStatus)

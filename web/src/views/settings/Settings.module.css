@@ -33,7 +33,8 @@
 }
 
 .phonePage > [data-empty-state] {
-  padding: 0 0 calc(24px + var(--nav-room, env(safe-area-inset-bottom)));
+  /* The same 24px under the intro as on a computer. */
+  padding: 24px 0 calc(24px + var(--nav-room, env(safe-area-inset-bottom)));
 }
 
 /* Three cards across (Sources). */

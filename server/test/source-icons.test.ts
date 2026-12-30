@@ -48,6 +48,14 @@ describe('SourceIcons', () => {
     assert.equal(imageType(new TextEncoder().encode('<svg onload="alert(1)">')), null)
   })
 
+  it('knows sources.yml’s sources nobody added yet, for the catalogue', async () => {
+    const fake = fakeFetch({ 'https://alpha.example/': home, 'https://cdn.alpha.example/touch.png': PNG })
+    const empty = parseCatalog('topics: []')
+    const offered = new SourceIcons(() => empty, { ...fake, offered: () => catalog, now: () => NOW, log: () => {} })
+    assert.equal((await offered.get('alpha'))?.contentType, 'image/png')
+    assert.equal(await offered.get('nowhere'), undefined)
+  })
+
   it('fetches a source icon once and keeps it across a restart', async () => {
     const store = new NewsStore(openDatabase(':memory:'))
     const first = icons({ 'https://alpha.example/': home, 'https://cdn.alpha.example/touch.png': PNG }, store)

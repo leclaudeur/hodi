@@ -41,19 +41,26 @@ export interface StagedPlugin {
   replaces: string | null
 }
 
-export const stagePlugin = async (file: Blob): Promise<StagedPlugin> => {
-  const response = await fetch('/api/plugins/packages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/octet-stream' },
-    body: file
+// Sent with XMLHttpRequest rather than fetch: only it reports the upload's progress, which a large package needs.
+export const stagePlugin = (file: Blob, onProgress?: (share: number) => void): Promise<StagedPlugin> =>
+  new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest()
+    request.open('POST', '/api/plugins/packages')
+    request.setRequestHeader('Content-Type', 'application/octet-stream')
+    request.responseType = 'json'
+    request.upload.onprogress = event => {
+      if (event.lengthComputable) onProgress?.(event.loaded / event.total)
+    }
+    request.onerror = () => reject(new RequestError(0, null, null))
+    request.onload = () => {
+      const body = request.response as (StagedPlugin & { error?: string }) | null
+      if (request.status === 401) reject(new UnauthorizedError('Session expired'))
+      else if (request.status < 200 || request.status >= 300)
+        reject(new RequestError(request.status, body?.error ?? null, null))
+      else resolve(body as StagedPlugin)
+    }
+    request.send(file)
   })
-  if (response.status === 401) throw new UnauthorizedError('Session expired')
-  if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { error?: string } | null
-    throw new RequestError(response.status, body?.error ?? null, null)
-  }
-  return (await response.json()) as StagedPlugin
-}
 
 // Hodi's plugin registry, as the server read it, and one of its plugins downloaded and checked by the server: then the
 // same questions as for a file.

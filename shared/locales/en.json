@@ -1191,7 +1191,12 @@
       "intro": "The sections of your feed, in the menu’s order. Drag them to change that order. A hidden topic leaves your feed and the menu, but stays visible to the other profiles. A topic with no source doesn’t show.",
       "move": "Move {{name}} (up and down arrows)",
       "hidden": "hidden",
-      "show": "Show {{name}}"
+      "show": "Show {{name}}",
+      "empty": {
+        "title": "No topics",
+        "text": "Add sources from the catalogue: their topics will show here.",
+        "open": "Open the catalogue"
+      }
     },
     "reading": {
       "appearance": "Theme",
@@ -1825,6 +1830,7 @@
       "title": "Add a plugin",
       "intro": "Send a .hodi-plugin file. Hodi shows you what is in it before installing it.",
       "choose": "Choose or drop a file",
+      "uploading": "Uploading the file… {{percent}}%",
       "reading": "Reading the file…",
       "signed": "Verified",
       "signedHint": "Signed by a key Hodi knows",
