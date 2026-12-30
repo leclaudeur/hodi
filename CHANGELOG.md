@@ -8,6 +8,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.21] - 2026-12-30
+
+Server › Accounts can suspend and reactivate an account, marks the ones nobody has used for a while, and groups the
+admins apart from the users. The server admin can change a source's topics from the catalogue, and a few small fixes
+land on the profile step, the admin's password dialog and the sidebar. Plugins built with `@hodi-app/plugin-sdk`
+1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Added
 
 - The server admin can change a source's topics from its card in the catalogue, without following it first. The change
@@ -969,7 +976,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.20...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.21...HEAD
+[1.0.0-beta.21]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.20...v1.0.0-beta.21
 [1.0.0-beta.20]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.19...v1.0.0-beta.20
 [1.0.0-beta.19]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...v1.0.0-beta.19
 [1.0.0-beta.18]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...v1.0.0-beta.18
