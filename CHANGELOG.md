@@ -8,6 +8,12 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Fixed
+
+- Opening the app behind a proxy that runs CrowdSec no longer gets the address banned: Lecture hors ligne now saves one
+  article a second instead of 40 at once, which CrowdSec read as a crawl.
+- A wrong app code when installing a plugin shows under the code field instead of « Sending failed ».
+
 ## [1.0.0-beta.17] - 2026-12-29
 
 Adding a child now goes in steps that start with its type, and Report a problem says in a blue notice that a GitHub

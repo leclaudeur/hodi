@@ -34,6 +34,8 @@ const ERRORS = [
   'not_found',
   'signed_only'
 ] as const
+// Refusals the question itself shows, under its fields.
+const PROOF_ERRORS: (string | null)[] = ['invalid_password', 'invalid_code']
 
 // The package chosen and read, its install after the questions, and the drop zone's state.
 const useAddPlugin = (
@@ -99,8 +101,8 @@ const useAddPlugin = (
         try {
           await install(plugin, proof)
         } catch (caught) {
-          // The question shows a wrong password; anything else, this dialog.
-          if (caught instanceof RequestError && caught.code === 'invalid_password') throw caught
+          // The question shows a wrong password or app code; anything else, this dialog.
+          if (caught instanceof RequestError && PROOF_ERRORS.includes(caught.code)) throw caught
           setError(failure(caught))
         }
       }
