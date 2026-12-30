@@ -8,10 +8,16 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.19] - 2026-12-30
+
+A sign-up link opened on a device that is already signed in now starts the sign-up, and the catalogue shows every
+source of Hodi's own list, its video channels included. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to
+1.0.0-beta.10 keep running.
+
 ### Fixed
 
-- A sign-up link opened on a device already signed in now starts the sign-up instead of showing Who's in, and the new
-  account joins the others on the device: in Who's in and in the account switcher.
+- A sign-up link opened on a device already signed in now starts the sign-up instead of showing Who’s in?, and the new
+  account joins the others on the device: in Who’s in? and in the account switcher.
 - The catalogue shows every source of Hodi's own list on every server: its video channels are offered too, and a
   source of that list never waits for the server admin's approval nor stays hidden by an older review. Only the sources
   that accounts add wait for that approval.
@@ -909,6 +915,7 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
 [unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...HEAD
+[1.0.0-beta.19]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...v1.0.0-beta.19
 [1.0.0-beta.18]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...v1.0.0-beta.18
 [1.0.0-beta.17]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...v1.0.0-beta.17
 [1.0.0-beta.16]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.15...v1.0.0-beta.16
