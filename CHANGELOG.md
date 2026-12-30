@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Fixed
+
+- A sign-up link opened on a device already signed in now starts the sign-up instead of showing Who's in, and the new
+  account joins the others on the device: in Who's in and in the account switcher.
+
 ## [1.0.0-beta.18] - 2026-12-30
 
 Hodi no longer gets its users banned by a proxy that runs CrowdSec when the app opens, and a wrong app code when
@@ -15,9 +20,9 @@ installing a plugin says so. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-bet
 
 ### Fixed
 
-- Opening the app behind a proxy that runs CrowdSec no longer gets the address banned: Lecture hors ligne now saves one
+- Opening the app behind a proxy that runs CrowdSec no longer gets the address banned: Offline reading now saves one
   article a second instead of 40 at once, which CrowdSec read as a crawl.
-- A wrong app code when installing a plugin shows under the code field instead of « Sending failed ».
+- A wrong app code when installing a plugin shows under the code field instead of Sending failed.
 
 ## [1.0.0-beta.17] - 2026-12-29
 

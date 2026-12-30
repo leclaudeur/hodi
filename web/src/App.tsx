@@ -16,6 +16,7 @@ import { keepAccent, showAccent, useTheme } from './lib/theme.ts'
 import { useHashRoute } from './lib/use-hash-route.ts'
 import { loadedPlugins, loadPlugins, loadPublicPlugins } from './plugins/registry.ts'
 import SignedOut from './app/SignedOut.tsx'
+import CodeLinkJoin, { useCodeLink } from './app/CodeLinkJoin.tsx'
 import Tour from './app/Tour.tsx'
 import HomePage from './pages/HomePage.tsx'
 import AccountPage from './pages/AccountPage.tsx'
@@ -194,6 +195,7 @@ const SignedInPage = ({ route, onLoggedOut }: { route: string; onLoggedOut: () =
 
 const App = () => {
   const [status, setStatus] = useState<Status>('loading')
+  const codeLink = useCodeLink()
   const { language, hourCycle, game } = usePreferences()
 
   const check = useCallback(() => {
@@ -256,6 +258,7 @@ const App = () => {
   }
   if (status === 'setup') return <SetupPage onDone={signedIn} />
   if (status === 'anonymous') return <SignedOut onLoggedIn={signedIn} />
+  if (codeLink) return <CodeLinkJoin code={codeLink} />
 
   return <SignedIn status={status} setStatus={setStatus} />
 }
