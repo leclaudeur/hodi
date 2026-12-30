@@ -4,7 +4,6 @@ import { type SharePerson, getShareSenders } from '../../../api.ts'
 import { updatePreferences, usePreferences } from '../../../lib/preferences.ts'
 import ProfileAvatar from '../../../ui/ProfileAvatar.tsx'
 import Toggle from '../../../ui/Toggle.tsx'
-import SectionPage from '../SectionPage.tsx'
 import SettingRow from '../SettingRow.tsx'
 import styles from '../Settings.module.css'
 
@@ -21,15 +20,16 @@ const useSenders = (on: boolean) => {
   return senders
 }
 
-// "Partages": sending articles to other people, and receiving theirs. Off, the feature is gone from the whole app for
-// this profile; on, each person's shares can be turned off.
-const SharingSection = ({ layout }: { layout: 'desktop' | 'phone' }) => {
+// Général's « Partage »: sending articles to other people, and receiving theirs. Off, the feature is gone from the whole
+// app for this profile; on, each person's shares can be turned off.
+const SharingRows = () => {
   const { t } = useTranslation()
   const preferences = usePreferences()
   const others = useSenders(preferences.sharing)
 
   return (
-    <SectionPage title={t('settings.nav.sharing')} intro={t('settings.sharing.intro')} layout={layout}>
+    <>
+      <h2 className={styles.label}>{t('settings.nav.sharing')}</h2>
       <div className={styles.card}>
         <SettingRow
           label={t('settings.sharing.toggle')}
@@ -71,8 +71,8 @@ const SharingSection = ({ layout }: { layout: 'desktop' | 'phone' }) => {
           })}
         </ul>
       )}
-    </SectionPage>
+    </>
   )
 }
 
-export default SharingSection
+export default SharingRows

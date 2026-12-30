@@ -13,6 +13,7 @@ import RowsSkeleton from '../SettingsSkeleton.tsx'
 import SettingRow from '../SettingRow.tsx'
 import styles from '../Settings.module.css'
 import ClearStatsRow from './ClearStatsRow.tsx'
+import SharingRows from './SharingSection.tsx'
 import { formatMinutes } from './young/format.ts'
 
 // "00:34:52": the time left, every second.
@@ -55,7 +56,7 @@ const ResetRows = ({ young }: { young: boolean }) => {
   )
 }
 
-// Réglages > Général: the guided tour and the reset. A young profile also finds its time of the day here; its name,
+// Réglages > Général: the guided tour, sharing and the reset. A young profile also finds its time of the day here; its name,
 // photo and language are in its Mon compte › Profil, as an adult's.
 const GeneralSection = ({ layout }: { layout: 'desktop' | 'phone' }) => {
   const { t } = useTranslation()
@@ -105,6 +106,8 @@ const GeneralSection = ({ layout }: { layout: 'desktop' | 'phone' }) => {
           </div>
         </>
       )}
+
+      <SharingRows />
 
       <ResetRows young={isYoung(own)} />
     </SectionPage>

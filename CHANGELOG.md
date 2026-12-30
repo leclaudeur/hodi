@@ -10,6 +10,10 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Changed
 
+- Settings are in a clearer order. Reading holds Sources, Topics, Followed subjects, Muted subjects and History. Account
+  starts with General, then My account and what opens there, then Notifications, whose line says it is for this device.
+  Sharing's switch moved into General, the keyboard shortcuts into About, and Sign out is the very last row, with a line
+  that says what it does. AI and credits is now AI & credits.
 - Every source of the catalogue that isn't in Hodi's own list and that the server admin never accepted now waits in To
   do, to be accepted or removed: sources added before the server catalogue went in unreviewed. Until then they leave
   the catalogue; those who follow them keep reading them.

@@ -39,7 +39,7 @@ interface NavGroupProps {
   group: Group
   current: string | null
   isPhone: boolean
-  // The device's group ends with « Se déconnecter », but for a young profile.
+  // The last group ends with « Se déconnecter », but for a young profile.
   logout?: () => void
 }
 
@@ -71,10 +71,11 @@ const NavGroup = ({ group, current, isPhone, logout }: NavGroupProps) => {
         {logout && (
           <li>
             <button type="button" className={`${styles.entry} ${styles.logout}`} onClick={logout}>
-              <span className={styles.icon}>
-                <LogOut size={18} aria-hidden="true" />
+              <EntryIcon icon={LogOut} />
+              <span className={styles.text}>
+                <span className={styles.label}>{t('settings.logout')}</span>
+                <span className={styles.hint}>{t('settings.hints.logout')}</span>
               </span>
-              <span className={styles.label}>{t('settings.logout')}</span>
             </button>
           </li>
         )}
@@ -131,7 +132,7 @@ const SettingsNav = ({ layout, active, activeItem, onLogout, onUnauthorized }: S
       group={group}
       current={current}
       isPhone={isPhone}
-      logout={group.id === 'device' && !young ? onLogout : undefined}
+      logout={group.id === 'about' && !young ? onLogout : undefined}
     />
   ))
 

@@ -80,6 +80,13 @@
   background: var(--control);
 }
 
+/* Leaving the account: its square in the red of a destructive button, its icon in the text colour. */
+.logout .icon {
+  border-color: var(--destructive-border);
+  background: var(--destructive);
+  color: var(--text);
+}
+
 .active .icon {
   border-color: var(--raised);
   background: var(--raised);
@@ -154,6 +161,3 @@
 }
 
 /* Leaving looks like the other lines: nothing is lost, the password brings everything back. */
-.logout {
-  color: var(--danger);
-}

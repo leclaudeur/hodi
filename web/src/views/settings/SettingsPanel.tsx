@@ -12,8 +12,6 @@ import FollowedSection from './sections/FollowedSection.tsx'
 import GeneralSection from './sections/GeneralSection.tsx'
 import MutedSection from './sections/MutedSection.tsx'
 import NotificationsSection from './sections/NotificationsSection.tsx'
-import SharingSection from './sections/SharingSection.tsx'
-import ShortcutsSection from './sections/ShortcutsSection.tsx'
 import ReportSection from './sections/ReportSection.tsx'
 import SourcesSection from './sections/SourcesSection.tsx'
 import ThemesSection from './sections/ThemesSection.tsx'
@@ -28,6 +26,8 @@ interface SettingsPanelProps {
   layout: 'desktop' | 'phone'
   onUnauthorized: () => void
 }
+
+const MOVED: Partial<Record<string, SettingsSection>> = { sharing: 'general', shortcuts: 'about' }
 
 // A section's own page, by its address. A plain function rather than a component: the panel's tree stays the same.
 const sectionContent = ({ section, item, topics, layout, onUnauthorized }: SettingsPanelProps, waiting: ReactNode) => {
@@ -46,14 +46,10 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
       return <GeneralSection layout={layout} />
     case 'plugin':
       return <PluginPage key={item ?? ''} id={item ?? ''} layout={layout} />
-    case 'sharing':
-      return <SharingSection layout={layout} />
-    case 'about':
-      return <AboutSection layout={layout} />
     case 'report':
       return <ReportSection layout={layout} />
     default:
-      return <ShortcutsSection layout={layout} />
+      return <AboutSection layout={layout} />
   }
 }
 
@@ -61,7 +57,8 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
 const SettingsPanel = ({ section: asked, item, topics, layout, onUnauthorized }: SettingsPanelProps) => {
   const { t } = useTranslation()
   const first = useFirstSection()
-  const section = asked ?? first
+  // Sharing's switch moved into Général and the shortcuts into À propos: an older link opens there.
+  const section = MOVED[asked ?? ''] ?? asked ?? first
   const moved = useSourcesMoved(section)
   // A plugin's own page: its entry where its manifest puts it, back to Réglages.
   const pagePluginId = section === 'plugin' && item ? item : null
