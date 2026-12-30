@@ -1,8 +1,11 @@
-import { GripVertical } from 'lucide-react'
+import { GripVertical, Layers, LibraryBig } from 'lucide-react'
 import { type KeyboardEvent, type PointerEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TopicInfo } from '../../../api.ts'
 import { hasShownSource, orderTopics, updatePreferences, usePreferences } from '../../../lib/preferences.ts'
+import { catalogueHref } from '../../../lib/use-hash-route.ts'
+import Button from '../../../ui/Button.tsx'
+import EmptyState from '../../../ui/EmptyState.tsx'
 import Toggle from '../../../ui/Toggle.tsx'
 import TopicIcon from '../../../ui/TopicIcon.tsx'
 import SectionPage from '../SectionPage.tsx'
@@ -135,11 +138,27 @@ const ThemesSection = ({ topics, layout }: ThemesSectionProps) => {
 
   return (
     <SectionPage title={t('settings.nav.themes')} intro={t('settings.themes.intro')} layout={layout}>
-      <ol className={styles.card}>
-        {shown.map((topic, index) => (
-          <ThemeRow key={topic.id} topic={topic} index={index} hiddenTopics={preferences.hiddenTopics} drag={drag} />
-        ))}
-      </ol>
+      {shown.length > 0 ? (
+        <ol className={styles.card}>
+          {shown.map((topic, index) => (
+            <ThemeRow key={topic.id} topic={topic} index={index} hiddenTopics={preferences.hiddenTopics} drag={drag} />
+          ))}
+        </ol>
+      ) : (
+        // No source files anything under a topic yet: the catalogue is where sources come from.
+        <EmptyState
+          icon={<Layers size={24} />}
+          title={t('settings.themes.empty.title')}
+          spaced
+          actions={
+            <Button icon={LibraryBig} href={catalogueHref()}>
+              {t('settings.themes.empty.open')}
+            </Button>
+          }
+        >
+          {t('settings.themes.empty.text')}
+        </EmptyState>
+      )}
     </SectionPage>
   )
 }

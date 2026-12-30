@@ -1191,7 +1191,12 @@
       "intro": "Les rubriques du fil, dans l’ordre du menu. Glisse-les pour changer cet ordre. Un thème masqué quitte le fil et le menu, mais reste visible pour les autres profils. Un thème sans aucune source n’apparaît pas.",
       "move": "Déplacer {{name}} (flèches haut et bas)",
       "hidden": "masqué",
-      "show": "Afficher {{name}}"
+      "show": "Afficher {{name}}",
+      "empty": {
+        "title": "Aucun thème",
+        "text": "Ajoute des sources depuis le catalogue : leurs thèmes apparaîtront ici.",
+        "open": "Ouvrir le catalogue"
+      }
     },
     "reading": {
       "appearance": "Apparence",
@@ -1825,6 +1830,7 @@
       "title": "Ajouter un plugin",
       "intro": "Envoie un fichier .hodi-plugin. Hodi te montre ce qu’il contient avant de l’installer.",
       "choose": "Choisis ou dépose un fichier",
+      "uploading": "Envoi du fichier… {{percent}} %",
       "reading": "Lecture du fichier…",
       "signed": "Vérifié",
       "signedHint": "Signé par une clé que Hodi connaît",

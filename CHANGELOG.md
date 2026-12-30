@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Added
+
+- Adding a plugin from a file shows the upload's progress, then that Hodi is reading it.
+- Settings › Topics with no topic yet says so, with a button that opens the catalogue.
+
 ## [1.0.0-beta.21] - 2026-12-30
 
 Server › Accounts can suspend and reactivate an account, marks the ones nobody has used for a while, and groups the

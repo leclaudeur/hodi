@@ -1,4 +1,4 @@
-import { FileUp, RefreshCw, ShieldAlert, ShieldCheck, Users } from 'lucide-react'
+import { FileUp, LoaderCircle, RefreshCw, ShieldAlert, ShieldCheck, Users } from 'lucide-react'
 import { type DragEvent, type RefObject, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type AdminProof, RequestError, type StagedPlugin, installPlugin, stagePlugin } from '../../../../api.ts'
@@ -45,6 +45,8 @@ const useAddPlugin = (
   const { t } = useTranslation()
   const [staged, setStaged] = useState<StagedPlugin | null>(initial ?? null)
   const [busy, setBusy] = useState(false)
+  // The share of the file sent, from 0 to 1, while it uploads.
+  const [progress, setProgress] = useState(0)
   const [over, setOver] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -64,9 +66,10 @@ const useAddPlugin = (
   const choose = async (file: File | undefined) => {
     if (!file) return
     setBusy(true)
+    setProgress(0)
     setError(null)
     try {
-      setStaged(await stagePlugin(file))
+      setStaged(await stagePlugin(file, setProgress))
     } catch (caught) {
       setError(failure(caught))
     } finally {
@@ -119,7 +122,7 @@ const useAddPlugin = (
     if (!busy) void choose(event.dataTransfer.files[0])
   }
 
-  return { staged, busy, over, error, close, choose, confirmInstall, drag, drop }
+  return { staged, busy, progress, over, error, close, choose, confirmInstall, drag, drop }
 }
 
 type AddPlugin = ReturnType<typeof useAddPlugin>
@@ -185,15 +188,17 @@ const StagedAbout = ({ staged, blocked }: { staged: StagedPlugin; blocked: boole
   )
 }
 
-const dropLabel = (busy: boolean, over: boolean) => {
-  if (busy) return 'plugins.add.reading'
+// Sent, then read by the server, which checks the signature and unpacks it.
+const dropLabel = (busy: boolean, progress: number, over: boolean) => {
+  if (busy) return progress < 1 ? 'plugins.add.uploading' : 'plugins.add.reading'
   return over ? 'plugins.add.dropHere' : 'plugins.add.choose'
 }
 
 // The zone a file is chosen in or dropped on.
 const DropZone = ({ state, onPick }: { state: AddPlugin; onPick: () => void }) => {
   const { t } = useTranslation()
-  const { busy, over, drag } = state
+  const { busy, progress, over, drag } = state
+  const percent = Math.round(progress * 100)
   return (
     <>
       <button
@@ -206,9 +211,19 @@ const DropZone = ({ state, onPick }: { state: AddPlugin; onPick: () => void }) =
         onDragLeave={event => drag(event, false)}
         onDrop={state.drop}
       >
-        <FileUp size={22} aria-hidden="true" />
-        <span className={own.dropLabel}>{t(dropLabel(busy, over))}</span>
-        <span className={own.dropHint}>{t('plugins.add.dropHint')}</span>
+        {busy ? (
+          <LoaderCircle size={22} className={own.spin} aria-hidden="true" />
+        ) : (
+          <FileUp size={22} aria-hidden="true" />
+        )}
+        <span className={own.dropLabel}>{t(dropLabel(busy, progress, over), { percent })}</span>
+        {busy ? (
+          <span className={own.bar} role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+            <span className={own.barFill} style={{ width: `${percent}%` }} />
+          </span>
+        ) : (
+          <span className={own.dropHint}>{t('plugins.add.dropHint')}</span>
+        )}
       </button>
       {state.error && <FormStatus tone="error">{state.error}</FormStatus>}
     </>
