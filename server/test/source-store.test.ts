@@ -469,7 +469,8 @@ describe('catalog_sources migration', () => {
     ).run(NOW, NOW, NOW, NOW)
     db.prepare("INSERT INTO my_sources (owner, source_id, added_at) VALUES ('a9', 'blog', ?)").run(NOW)
 
-    migrate(db)
+    // Up to the later migration that asks about every source never accepted (review-migration.test.ts).
+    migrate(db, versionBefore("SELECT source_id, 'pending', created_at FROM catalog_sources WHERE true"))
 
     assert.deepEqual(
       db
