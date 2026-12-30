@@ -107,6 +107,28 @@ describe('À traiter › sources', () => {
     assert.deepEqual([...reviews.unlisted()], ['p1-gamma'])
   })
 
+  it('counts a copy of one of Hodi’s own feeds, added from its link before, as Hodi’s own', () => {
+    const db = openDatabase(':memory:')
+    const store = new SourceStore(db)
+    const copy = {
+      id: 'p3-nautiljon',
+      name: 'Nautiljon',
+      url: 'https://www.nautiljon.com/actualite/rss.php',
+      kind: 'article' as const,
+      lang: 'fr',
+      domains: ['www.nautiljon.com'],
+      reader: true,
+      skip: [],
+      addedBy: 1
+    }
+    store.add(copy, 'topic', ['culture'], 0)
+    db.prepare("INSERT INTO source_reviews (source_id, state, asked_at) VALUES ('p3-nautiljon', 'refused', 5)").run()
+    const reviews = new SourceReviewStore(db, new Set(['nautiljon-news']), new Set([copy.url]))
+    assert.equal(reviews.isOfficial('p3-nautiljon'), true)
+    assert.deepEqual([...reviews.unlisted()], [])
+    assert.deepEqual(reviews.pending(), [])
+  })
+
   it('lists what waits without who added it, and accepts it with the topics the admin set', async () => {
     const db = openDatabase(':memory:')
     const store = new SourceStore(db)

@@ -15,7 +15,8 @@ import {
   deviceAccountOf,
   guardFor,
   isHere,
-  mountCurrentRoutes
+  mountCurrentRoutes,
+  trustedHere
 } from './profile-current-routes.ts'
 import { isParentOfYoung } from './parent-check.ts'
 import { isAccountGuard, lockOf } from './profile-guard.ts'
@@ -95,7 +96,7 @@ const profileHelpers = ({ profiles, accounts }: ProfileRoutesOptions) => {
 type ProfileHelpers = ReturnType<typeof profileHelpers>
 
 const mountListRoutes = (router: express.Router, options: ProfileRoutesOptions) => {
-  const { profiles, now, accounts, trust, onCreate } = options
+  const { profiles, now, accounts, onCreate } = options
   const guardOfProfile = guardFor(options)
   // locked: this device types something before it opens that profile, lock says what; own: the profile of the
   // account signed in here, if any.
@@ -104,7 +105,7 @@ const mountListRoutes = (router: express.Router, options: ProfileRoutesOptions) 
     response.json({
       profiles: profiles.list().map(profile => {
         const guard = guardOfProfile(profile, request)
-        const lock = lockOf(guard, isAccountGuard(guard) && trust?.trustedFor(request, guard) != null)
+        const lock = lockOf(guard, trustedHere(options, guard, request) !== null)
         // An account with no password of its own (« Se connecter avec Google »): its person opens it through the
         // plugin, which signs the device in with it.
         const loginOnly = lock === 'password' && isAccountGuard(guard) && !guard.hasPassword

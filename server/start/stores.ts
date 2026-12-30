@@ -106,7 +106,11 @@ export const openStores = (
     mailSettings: new MailSettingsStore(db),
     serverNotices: new ServerNoticeStore(db),
     serverInbox: new ServerInboxStore(db),
-    sourceReviews: new SourceReviewStore(db, new Set(allSources(file).map(source => source.id))),
+    sourceReviews: new SourceReviewStore(
+      db,
+      new Set(allSources(file).map(source => source.id)),
+      new Set(allSources(file).map(source => source.url))
+    ),
     sourceReports: new SourceReportStore(db),
     shareReports: new ShareReportStore(db),
     bugReports: new BugReportStore(db),

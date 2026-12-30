@@ -14,6 +14,22 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   starts with General, then My account and what opens there, then Notifications, whose line says it is for this device.
   Sharing's switch moved into General, the keyboard shortcuts into About, and Sign out is the very last row, with a line
   that says what it does. AI and credits is now AI & credits.
+- Every source of the catalogue that isn't in Hodi's own list and that the server admin never accepted now waits in To
+  do, to be accepted or removed: sources added before the server catalogue went in unreviewed. Until then they leave
+  the catalogue; those who follow them keep reading them.
+- The catalogue's empty pages leave more room under the page's tools, and their line of text stays on one line where
+  it fits.
+
+### Fixed
+
+- A feed of Hodi's own list that someone added from its link before the list had it now shows in the catalogue under
+  its topic, and the list's own entry no longer stays hidden behind it. A source filed under a topic that no longer
+  exists shows under the topic Hodi's list gives it.
+
+### Security
+
+- The server admin's profile asks for its password whenever another account is signed in on the same device, even on a
+  device it trusts.
 
 ## [1.0.0-beta.19] - 2026-12-30
 

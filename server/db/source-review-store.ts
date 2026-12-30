@@ -40,16 +40,21 @@ const toReview = (row: ReviewRow): SourceReview => ({
 export class SourceReviewStore {
   readonly #db: Database
   readonly #official: ReadonlySet<string>
+  readonly #officialUrls: ReadonlySet<string>
 
-  // official: sources.yml's ids. Hodi's own sources are always in the catalogue: only those accounts add wait for
-  // the admin.
-  constructor(db: Database, official: ReadonlySet<string> = new Set()) {
+  // official: sources.yml's ids, and officialUrls their feeds. Hodi's own sources are always in the catalogue: only
+  // those accounts add wait for the admin. A copy added from its link before the file had it is Hodi's own too.
+  constructor(db: Database, official: ReadonlySet<string> = new Set(), officialUrls: ReadonlySet<string> = new Set()) {
     this.#db = db
     this.#official = official
+    this.#officialUrls = officialUrls
   }
 
   isOfficial(sourceId: string): boolean {
-    return this.#official.has(sourceId)
+    if (this.#official.has(sourceId)) return true
+    if (this.#officialUrls.size === 0) return false
+    const row = this.#db.prepare('SELECT url FROM sources WHERE id = ?').get(sourceId) as { url: string } | undefined
+    return row !== undefined && this.#officialUrls.has(row.url)
   }
 
   // Serveur › Contenu's « Valider les sources »: off by default, a server for one family trusts its own.

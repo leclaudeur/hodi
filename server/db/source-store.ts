@@ -2,7 +2,8 @@ import type { Catalog, Language, Source } from '../news/catalog.ts'
 import { type Database, transaction } from './database.ts'
 import { catalogueArrivals } from './catalogue-arrivals.ts'
 import { readerCounts } from './my-sources.ts'
-import { SELECT_FOLLOWED, type SourceRow, toSource, topicsOf } from './source-rows.ts'
+import { placesIn } from './source-places.ts'
+import { SELECT_FOLLOWED, type SourceRow, toSource } from './source-rows.ts'
 import { followFileReaderOff, ownOldBaseSources, ownOldChannels, tidyOldSourceNames } from './source-upkeep.ts'
 
 // The sources' catalogue in the database, which holds them for good. sources.yml's base sources for the server's
@@ -283,22 +284,23 @@ export class SourceStore {
   }
 
   // The topics and sections of the file, with the sources the database has for each; a source in several
-  // topics is in each of them.
+  // topics is in each of them. One filed under a topic or section the file no longer has goes where the file puts it:
+  // hidden, it would never be offered again either, as the database already holds it.
   catalog(file: Catalog): Catalog {
     const rows = this.#db
       .prepare(`${SELECT_FOLLOWED} ORDER BY h.added_by IS NOT NULL, h.position, h.created_at, s.id`)
       .all() as unknown as SourceRow[]
     const sources = new Map(rows.map(row => [row.id, toSource(row)]))
+    const placeOf = placesIn(file)
+    const inTopic = (row: SourceRow, topicId: string) => placeOf(row).topics.includes(topicId)
     return {
       topics: file.topics.map(topic => ({
         ...topic,
-        sources: rows.filter(row => topicsOf(row).includes(topic.id)).map(row => sources.get(row.id)!)
+        sources: rows.filter(row => inTopic(row, topic.id)).map(row => sources.get(row.id)!)
       })),
       listen: file.listen.map(section => ({
         ...section,
-        sources: rows
-          .filter(row => row.section === 'listen' && row.section_id === section.id)
-          .map(row => sources.get(row.id)!)
+        sources: rows.filter(row => placeOf(row).listen === section.id).map(row => sources.get(row.id)!)
       }))
     }
   }
