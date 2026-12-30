@@ -32,13 +32,13 @@
 .inactiveMark {
   --tone: var(--warning);
   position: absolute;
-  bottom: -5px;
-  left: -5px;
+  bottom: -4px;
+  left: -4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
   border-radius: 50%;
   background: color-mix(in srgb, var(--tone) 18%, var(--column));
