@@ -13,6 +13,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - Adding a plugin from a file shows the upload's progress, then that Hodi is reading it.
 - Settings › Topics with no topic yet says so, with a button that opens the catalogue.
 
+### Fixed
+
+- A source from Hodi's own list no longer shows as _New_ in the catalogue when someone follows it first: only sources an
+  admin let in during the last 7 days are new.
+
 ## [1.0.0-beta.21] - 2026-12-30
 
 Server › Accounts can suspend and reactivate an account, marks the ones nobody has used for a while, and groups the

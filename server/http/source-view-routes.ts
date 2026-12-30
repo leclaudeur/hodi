@@ -25,7 +25,8 @@ interface Extras {
 }
 
 // Its readers, once there are enough of them, whether it comes from sources.yml (the catalogue's Officielles), and
-// whether it came into the catalogue lately.
+// whether it came into the catalogue lately. A sources.yml source was always offered: following it first is no arrival,
+// so only what an admin let in is new.
 const withReaders = (sources: SourceStatus[], { counts, official, arrivals, now }: Extras) =>
   sources.map(source => {
     const readers = counts?.get(source.id) ?? 0
@@ -34,7 +35,7 @@ const withReaders = (sources: SourceStatus[], { counts, official, arrivals, now 
       ...source,
       ...(readers >= READERS_SHOWN ? { readers } : {}),
       ...(official.has(source.id) ? { official: true } : {}),
-      ...(arrived !== undefined && now - arrived < NEW_FOR ? { isNew: true } : {})
+      ...(arrived !== undefined && !official.has(source.id) && now - arrived < NEW_FOR ? { isNew: true } : {})
     }
   })
 
