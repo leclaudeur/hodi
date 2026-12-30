@@ -49,6 +49,27 @@ export const mountDeletionRoutes = (
   router.delete('/accounts/:id', remove(false))
   router.post('/accounts/:id/block', remove(true))
 
+  // « Suspendre » or « Réactiver »: signed out everywhere and kept out, nothing erased. Never the server's admin.
+  router.post('/accounts/:id/suspend', async (request, response) => {
+    const account = accounts.get(idParam(request.params.id))
+    const suspended: unknown = request.body?.suspended
+    if (!account) {
+      response.status(404).json({ error: 'not_found' })
+      return
+    }
+    if (typeof suspended !== 'boolean') {
+      response.status(400).json({ error: 'bad_request' })
+      return
+    }
+    if (account.serverAdmin) {
+      response.status(403).json({ error: 'server_admin' })
+      return
+    }
+    if (!(await proven(request, response))) return
+    accounts.setSuspended(account.id, suspended ? options.now() : null)
+    response.status(204).end()
+  })
+
   // « Nommer admin du serveur »: an adult with a profile, chosen by an admin with their own password. The only way
   // one becomes it, so that the last admin can leave (account-delete-route.ts).
   router.post('/accounts/:id/server-admin', async (request, response) => {
@@ -59,7 +80,7 @@ export const mountDeletionRoutes = (
       response.status(404).json({ error: 'not_found' })
       return
     }
-    if (account.serverAdmin || profile.kind !== 'adult' || account.suspendedBy) {
+    if (account.serverAdmin || profile.kind !== 'adult' || account.suspended) {
       response.status(409).json({ error: 'not_allowed' })
       return
     }

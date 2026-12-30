@@ -54,10 +54,13 @@ const signInHelpers = ({
   now
 }: LoginRoutesOptions) => {
   // The plugins' checkSignIn, at every sign-in of an existing account but the server admin's.
-  // An account its plugin suspended is refused, with that plugin's own words when it has them.
+  // A suspended account is refused, with the words of the plugin that suspended it when it has them, else Hodi's.
   const checkSignIn: CheckSignIn = async account => {
     if (account.serverAdmin) return null
-    if (account.suspendedBy) return { plugin: account.suspendedBy, message: 'signIn.suspended' }
+    if (account.suspended)
+      return account.suspendedBy
+        ? { plugin: account.suspendedBy, message: 'signIn.suspended' }
+        : { plugin: '', message: 'login.suspended' }
     if (!plugins) return null
     return plugins.checkSignIn({ accountId: account.id })
   }

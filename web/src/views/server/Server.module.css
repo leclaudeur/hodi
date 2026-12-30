@@ -21,6 +21,46 @@
   color: var(--topic);
 }
 
+/* The initial's square, with room for a mark on its edge. */
+.markWrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* An inactive account, at its square's bottom left: the same pin as a profile's badge, in the warning's colour. */
+.inactiveMark {
+  --tone: var(--warning);
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 18%, var(--column));
+  box-shadow: 0 0 0 2px var(--column);
+  color: var(--tone);
+}
+
+.inactiveMark svg {
+  display: block;
+}
+
+/* A server admin, as the inactive mark but in the text's colour. */
+.adminMark {
+  --tone: var(--text);
+}
+
+.phoneGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 /* A household's photo fills its square, as the initial's place. */
 .markPhoto {
   width: 100%;

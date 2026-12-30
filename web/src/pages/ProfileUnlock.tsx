@@ -83,9 +83,11 @@ const PasswordForm = ({ opening, profile }: { opening: Opening; profile: Profile
         invalid={opening.wrong}
       />
       {/* On a shared device its person leaves it unticked: the next reader meets the password again. */}
-      <Checkbox checked={opening.trust} onChange={opening.setTrust} underField>
-        {t('profiles.trustDevice')}
-      </Checkbox>
+      {!profile.noTrust && (
+        <Checkbox checked={opening.trust} onChange={opening.setTrust} underField>
+          {t('profiles.trustDevice')}
+        </Checkbox>
+      )}
       {error && <FormStatus tone="error">{error}</FormStatus>}
       <div className={styles.unlockActions}>
         <BackButton opening={opening} />

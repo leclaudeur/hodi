@@ -36,6 +36,8 @@ export interface UserAccount {
   // The plugin that made it and suspended it: it signs in nowhere until that plugin resumes it. null: not suspended,
   // and always for the server's admin, whom no plugin locks out.
   suspendedBy: string | null
+  // Signs in nowhere, its data kept: suspended by the server admin (Serveur › Comptes) or by the plugin that made it.
+  suspended: boolean
 }
 
 interface UserAccountRow {
@@ -53,6 +55,7 @@ interface UserAccountRow {
   time_zone: string | null
   country: string | null
   suspended_by: string | null
+  suspended: number
 }
 
 const toAccount = (row: UserAccountRow): UserAccount => ({
@@ -69,7 +72,8 @@ const toAccount = (row: UserAccountRow): UserAccount => ({
   createdAt: row.created_at,
   timeZone: row.time_zone,
   country: row.country,
-  suspendedBy: row.suspended_by
+  suspendedBy: row.suspended_by,
+  suspended: row.suspended === 1
 })
 
 // An address as typed, trimmed and in lower case, or null when it cannot be one. The check stays loose on purpose:
@@ -82,7 +86,8 @@ export const cleanEmail = (value: unknown) => {
 
 const COLUMNS =
   'id, email, handle, password_hash, password_changed_at, has_password, session_generation, server_admin, private_profile, parental_code_hash, created_at, time_zone, country, ' +
-  'CASE WHEN suspended_at IS NOT NULL AND server_admin = 0 THEN made_by_plugin END AS suspended_by'
+  'CASE WHEN suspended_at IS NOT NULL AND server_admin = 0 THEN made_by_plugin END AS suspended_by, ' +
+  '(suspended_at IS NOT NULL AND server_admin = 0) AS suspended'
 
 export class UserAccountStore {
   readonly #db: Database
@@ -153,6 +158,13 @@ export class UserAccountStore {
   }
 
   // Serveur › Comptes › « Nommer admin du serveur »: one more account runs the server.
+  // « Suspendre » or « Réactiver » from Serveur › Comptes; never the server's admin. false when nothing changed.
+  setSuspended(id: number, at: number | null) {
+    return (
+      this.#db.prepare('UPDATE users SET suspended_at = ? WHERE id = ? AND server_admin = 0').run(at, id).changes === 1
+    )
+  }
+
   makeServerAdmin(id: number) {
     this.#db.prepare('UPDATE users SET server_admin = 1 WHERE id = ?').run(id)
   }

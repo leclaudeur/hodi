@@ -60,6 +60,8 @@ export interface Profile {
   lock?: 'password' | 'code' | 'no_account'
   // Its account has no password of its own (« Se connecter avec Google »): it opens through the plugin's button.
   loginOnly?: boolean
+  // This device may not skip its password: the server admin's, with another account signed in here.
+  noTrust?: boolean
   // « Qui lit ? » shows it on this device: its account is signed in here, or it is young. Only in the list.
   here?: boolean
   // null: no photo, the initial shows.

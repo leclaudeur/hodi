@@ -8,6 +8,24 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Added
+
+- The server admin can change a source's topics from its card in the catalogue, without following it first. The change
+  applies for everyone who reads it.
+- Server › Accounts can suspend any account but a server admin's: it is signed out everywhere and can't sign in, with
+  nothing erased, until Reactivate. Accounts a plugin suspended show there too and can be reactivated.
+- Server › Accounts marks an account with no visit for 30 days (config.yml's `accounts.inactive_after`): an orange mark
+  on its square in the list, and _Inactive since_ on its page.
+- Server › Accounts lists the admins, then the users, each under its title. A crown on the square marks a server admin,
+  in place of the words under the name.
+
+### Fixed
+
+- The colour ticked by default on _And who are you?_ now colours the steps at once, without another click.
+- The server admin's password dialog no longer offers _Don’t ask again on this device_ while another account is signed
+  in on the device: it was ignored there.
+- The sidebar no longer shows the Topics title and its line when no topic is followed.
+
 ## [1.0.0-beta.20] - 2026-12-30
 
 The server admin's profile asks for its password whenever another account is signed in on the same device, even on a
@@ -503,7 +521,7 @@ account, invited people, forgot password with a code, and the server's notificat
   profiles are made in Settings > Profiles only.
 - **Opening a profile.** In _Who's in?_, an adult profile opens at once again, unless one of two new settings says
   otherwise. _Private profile_, in Settings > My account, asks for the account's password on every device, except the
-  ones where _Don't ask again on this device_ was ticked (_Ask again_ takes them back). _Parental code_, in Settings >
+  ones where _Don’t ask again on this device_ was ticked (_Ask again_ takes them back). _Parental code_, in Settings >
   Household, asks for six digits for every adult profile that is not private; the admin sets, changes or turns it off
   with their own password (and the app's code). Accounts from before keep asking for their password: their profile is
   private until they turn it off.

@@ -519,3 +519,37 @@ describe('« Validation en deux étapes »', () => {
     }
   })
 })
+
+describe('Serveur › Comptes › « Suspendre »', () => {
+  it('keeps an account out without erasing it, until « Réactiver », never the server admin’s own', async () => {
+    const { call, admin, sam, samAccount, accounts, close } = await start()
+    try {
+      const url = `/server/accounts/${samAccount.id}/suspend`
+      assert.equal((await call(url, sam, 'POST', { password: SAM_PASSWORD, suspended: true })).status, 403)
+      assert.equal((await call(url, admin, 'POST', { suspended: true })).status, 403)
+      assert.equal((await call(url, admin, 'POST', { password: ADMIN_PASSWORD })).status, 400)
+      const own = `/server/accounts/${accounts.byEmail('antho@example.com')!.id}/suspend`
+      assert.equal((await call(own, admin, 'POST', { password: ADMIN_PASSWORD, suspended: true })).status, 403)
+
+      assert.equal((await call(url, admin, 'POST', { password: ADMIN_PASSWORD, suspended: true })).status, 204)
+      assert.equal(accounts.get(samAccount.id)?.suspended, true)
+      // Signed out everywhere, and told why at the next sign-in, in Hodi's own words.
+      assert.equal((await call('/session', sam)).status, 401)
+      const refused = await call('/login', '', 'POST', { email: 'sam@example.com', password: SAM_PASSWORD })
+      assert.deepEqual(
+        [refused.status, await refused.json()],
+        [403, { error: 'sign_in_refused', plugin: '', message: 'login.suspended' }]
+      )
+      const listed = (await (await call('/server/accounts', admin)).json()) as {
+        accounts: { id: number; suspended: boolean }[]
+      }
+      assert.equal(listed.accounts.find(account => account.id === samAccount.id)?.suspended, true)
+
+      assert.equal((await call(url, admin, 'POST', { password: ADMIN_PASSWORD, suspended: false })).status, 204)
+      const back = await call('/login', '', 'POST', { email: 'sam@example.com', password: SAM_PASSWORD })
+      assert.equal(back.status, 204)
+    } finally {
+      close()
+    }
+  })
+})

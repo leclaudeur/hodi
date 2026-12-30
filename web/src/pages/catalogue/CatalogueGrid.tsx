@@ -1,4 +1,4 @@
-import { ArrowUpDown, ExternalLink, LibraryBig, Minus, Plus, Sparkle } from 'lucide-react'
+import { ArrowUpDown, ExternalLink, LibraryBig, Minus, Plus, Sparkle, Tags } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TopicSummary } from '../../api.ts'
@@ -66,11 +66,13 @@ interface CardProps {
   busy: boolean
   onAdd: () => void
   onRemove: () => void
+  // The server admin's: change its topics, for everyone who reads it.
+  onRetopic?: () => void
 }
 
 // A source of the catalogue: its readers in the corner; once in « Mes sources », it stays in place, its border in the
 // accent and Retirer in its footer.
-const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }: CardProps) => {
+const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove, onRetopic }: CardProps) => {
   const { t } = useTranslation()
   const found = entry.topicIds.flatMap(id => topics.filter(candidate => candidate.id === id))
   const { topic, moreTopics } = cardTopicOf(found.length === 0 && entry.section ? [entry.section] : found, [current])
@@ -112,8 +114,18 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove }:
       }
       end={
         <>
-          {/* A source sources.yml offers and nobody added yet is not on the server: nothing to report. */}
-          {!entry.proposal && <ReportSourceButton source={entry} />}
+          {/* A source sources.yml offers and nobody added yet is not on the server: nothing to report or change. The
+              server admin, who would report it to themself, changes its topics in that place. */}
+          {onRetopic && !entry.proposal && entry.kind === 'article' && (
+            <RoundButton
+              size={34}
+              icon={Tags}
+              label={t('sources.changeTopicsOf', { name: entry.name })}
+              title={t('sources.changeTopics')}
+              onClick={onRetopic}
+            />
+          )}
+          {!entry.proposal && !onRetopic && <ReportSourceButton source={entry} />}
           <RoundButton
             size={34}
             icon={ExternalLink}
@@ -137,9 +149,11 @@ interface GridProps {
   busy: string | null
   onAdd: (entry: CatalogueEntry) => void
   onRemove: (entry: CatalogueEntry) => void
+  onRetopic?: (entry: CatalogueEntry) => void
 }
 
-const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, onAdd, onRemove }: GridProps) => {
+const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, ...actions }: GridProps) => {
+  const { onAdd, onRemove, onRetopic } = actions
   const { t } = useTranslation()
   if (failed) return <StatusLine tone="error">{t('sources.loadFailed')}</StatusLine>
   if (!entries) return <RowsSkeleton rows={4} end="round" />
@@ -168,6 +182,7 @@ const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, 
             busy={busy === entry.id}
             onAdd={() => onAdd(entry)}
             onRemove={() => onRemove(entry)}
+            onRetopic={onRetopic && (() => onRetopic(entry))}
           />
         ))}
       </ul>

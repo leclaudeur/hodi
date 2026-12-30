@@ -44,7 +44,8 @@
     "haveCode": "I have a code",
     "forgot": "Forgot password",
     "refused": "Your sign-in was refused. If it keeps happening, ask whoever runs the server.",
-    "blocked": "This account was blocked on this server."
+    "blocked": "This account was blocked on this server.",
+    "suspended": "This account is suspended by the server admin."
   },
   "join": {
     "code": {
@@ -2087,6 +2088,8 @@
       "accountsMeta_one": "{{count}} account",
       "accountsMeta_other": "{{count}} accounts",
       "noProfile": "No profile",
+      "admins": "Admins",
+      "users": "Users",
       "noMatchAccounts": "No account matches.",
       "backToAccounts": "Back to accounts",
       "failed": "The list could not be loaded.",
@@ -2109,7 +2112,25 @@
         "resetLabel": "Make a code",
         "resetOnRequest": "Only once the person asks for one.",
         "own": "Yours changes in Settings › My account",
-        "deleteSection": "Delete or block",
+        "deleteSection": "Suspend, delete or block",
+        "suspend": "Suspend this account",
+        "suspendHint": "Signed out everywhere, nothing erased",
+        "suspendButton": "Suspend",
+        "suspended": "Account suspended",
+        "suspendedHint": "It can no longer sign in",
+        "resumeButton": "Reactivate",
+        "suspendedFlag": "Suspended",
+        "inactive": "Inactive",
+        "inactiveSince": "Inactive since {{date}}",
+        "inactiveText": "No visit for more than {{days}}, on any device.",
+        "confirmSuspend": {
+          "title": "Suspend this account?",
+          "message": "<b>{{email}}</b> is signed out of all their devices and can no longer sign in: they read <i>This account is suspended by the server admin</i>. Nothing is erased: <i>Reactivate</i> gives everything back as it was."
+        },
+        "confirmResume": {
+          "title": "Reactivate this account?",
+          "message": "<b>{{email}}</b> can sign in again and finds everything as it was."
+        },
         "serverAdminSection": "Server admin",
         "makeServerAdmin": "Make server admin",
         "serverAdminHint": "Runs Server as you do: accounts, backups, plugins",

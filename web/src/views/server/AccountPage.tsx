@@ -1,4 +1,4 @@
-import { Ban, KeyRound, ShieldCheck, Trash2 } from 'lucide-react'
+import { Ban, KeyRound, Moon, ShieldCheck, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
@@ -10,6 +10,8 @@ import {
   makeServerAdmin
 } from '../../api.ts'
 import { askToConfirm } from '../../lib/confirm.ts'
+import { CONFIG } from '../../lib/config.ts'
+import { DAY_MS } from '../../../../shared/time.ts'
 import { contentDays } from '../../lib/content-days.ts'
 import { clockTime } from '../../lib/format.ts'
 import { useCurrentProfile } from '../../lib/profiles.ts'
@@ -20,7 +22,8 @@ import CodeDialog from '../profiles/CodeDialog.tsx'
 import SectionPage from '../settings/SectionPage.tsx'
 import SettingRow from '../settings/SettingRow.tsx'
 import styles from '../settings/Settings.module.css'
-import { dateOf, load, usePeople } from './server-people.ts'
+import SuspendRow from './SuspendRow.tsx'
+import { dateOf, inactiveSince, load, usePeople } from './server-people.ts'
 
 // What the account is: its e-mail, role, last visit, devices and age.
 const AccountFacts = ({ account, role }: { account: ServerAccount; role: string }) => {
@@ -105,6 +108,19 @@ const ServerAdminRow = ({ account, name }: { account: ServerAccount; name: strin
   )
 }
 
+// No visit for config.yml's accounts.inactive_after: since when, in the warning's colour, as its mark in the list.
+const Inactive = ({ account }: { account: ServerAccount }) => {
+  const { t } = useTranslation()
+  const since = inactiveSince(account)
+  if (since === null) return null
+  const days = Math.round(CONFIG.accounts.inactiveAfter / DAY_MS)
+  return (
+    <Notice tone="warning" icon={Moon} title={t('server.people.account.inactiveSince', { date: dateOf(since) })}>
+      {t('server.people.account.inactiveText', { days: t('count.day', { count: days }) })}
+    </Notice>
+  )
+}
+
 // « Mot de passe oublié » on a server without e-mail: the person waits for a code, until one is made.
 const CodeAsked = ({ at, name, onMake }: { at: number; name: string; onMake: () => void }) => {
   const { t } = useTranslation()
@@ -163,6 +179,7 @@ const AccountPage = ({ id, layout }: { id: string; layout: 'desktop' | 'phone' }
       intro={t('server.people.account.intro')}
       layout={layout}
     >
+      <Inactive account={account} />
       {account.codeAskedAt && account.profile && (
         <CodeAsked at={account.codeAskedAt} name={account.profile.name} onMake={() => reset(account.profile!.name)} />
       )}
@@ -192,6 +209,7 @@ const AccountPage = ({ id, layout }: { id: string; layout: 'desktop' | 'phone' }
         <>
           <h2 className={styles.label}>{t('server.people.account.deleteSection')}</h2>
           <div className={styles.card}>
+            <SuspendRow account={account} />
             <SettingRow
               label={t('server.people.account.delete')}
               hint={t('server.people.account.deleteHint')}

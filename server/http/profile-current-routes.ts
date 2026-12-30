@@ -52,16 +52,22 @@ export const guardFor =
   (profile: Profile, request: express.Request) =>
     guardOf(profile, accounts, youngHere?.(request) ?? false, (signedInHere?.(request).length ?? 0) > 1)
 
-// The device this account trusts with its profile, if any. The server admin's never is while another account is
-// signed in here too: whoever else reads on it would open Server with one click.
+// The server admin's profile is never trusted while another account is signed in here too: whoever else reads on
+// it would open Server with one click. Its dialog then has no « Ne plus demander » to tick.
+export const noTrustHere = (
+  { signedInHere }: Pick<CurrentRoutesOptions, 'signedInHere'>,
+  guard: Guard,
+  request: express.Request
+) => isAccountGuard(guard) && guard.serverAdmin && (signedInHere?.(request).length ?? 0) > 1
+
+// The device this account trusts with its profile, if any.
 export const trustedHere = (
-  { trust, signedInHere }: Pick<CurrentRoutesOptions, 'trust' | 'signedInHere'>,
+  options: Pick<CurrentRoutesOptions, 'trust' | 'signedInHere'>,
   guard: Guard,
   request: express.Request
 ) => {
-  if (!isAccountGuard(guard) || !trust) return null
-  if (guard.serverAdmin && (signedInHere?.(request).length ?? 0) > 1) return null
-  return trust.trustedFor(request, guard)
+  if (!isAccountGuard(guard) || !options.trust || noTrustHere(options, guard, request)) return null
+  return options.trust.trustedFor(request, guard)
 }
 
 // Wrong passwords and codes count per account (or household) and per device: a child guessing on its tablet blocks
@@ -158,7 +164,8 @@ export const mountCurrentRoutes = (router: express.Router, options: CurrentRoute
     const guard = guardOfProfile(profile, request)
     const trusted = trustedHere(options, guard, request)
     if (!trusted && !(await checkOpening(guard, request, response))) return
-    if (isAccountGuard(guard) && request.body?.trust === true) trust?.trustHere(request, guard)
+    const trustable = isAccountGuard(guard) && !noTrustHere(options, guard, request)
+    if (trustable && request.body?.trust === true) trust?.trustHere(request, guard)
     response.set('Set-Cookie', cookieFor(profile.id))
     response.json({ current: profile.id })
   })

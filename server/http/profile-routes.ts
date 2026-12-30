@@ -16,6 +16,7 @@ import {
   guardFor,
   isHere,
   mountCurrentRoutes,
+  noTrustHere,
   trustedHere
 } from './profile-current-routes.ts'
 import { isParentOfYoung } from './parent-check.ts'
@@ -109,13 +110,15 @@ const mountListRoutes = (router: express.Router, options: ProfileRoutesOptions) 
         // An account with no password of its own (« Se connecter avec Google »): its person opens it through the
         // plugin, which signs the device in with it.
         const loginOnly = lock === 'password' && isAccountGuard(guard) && !guard.hasPassword
+        const noTrust = lock === 'password' && noTrustHere(options, guard, request)
         // here: « Qui lit ? » shows it on this device (its account is signed in here, or it is young).
         return {
           ...profile,
           locked: lock !== null,
           here: isHere(options, profile, request),
           ...(lock ? { lock } : {}),
-          ...(loginOnly ? { loginOnly } : {})
+          ...(loginOnly ? { loginOnly } : {}),
+          ...(noTrust ? { noTrust } : {})
         }
       }),
       current: profileIdOf(response),

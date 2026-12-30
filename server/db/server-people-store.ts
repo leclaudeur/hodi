@@ -23,6 +23,8 @@ export interface ServerAccount {
   // The last request of any of its signed-in devices, and how many there are.
   lastSeenAt: number | null
   devices: number
+  // « Suspendre »: it signs in nowhere until « Réactiver ».
+  suspended: boolean
 }
 
 export class ServerPeopleStore {
@@ -37,7 +39,7 @@ export class ServerPeopleStore {
       .prepare(
         `SELECT u.id, u.email, u.server_admin, u.created_at, p.id AS profile_id, p.name AS profile_name, p.color AS profile_color, p.role, p.kind,
            CASE WHEN p.photo IS NULL THEN NULL ELSE p.photo_version END AS photo_version,
-           u.last_seen_at,
+           u.last_seen_at, (u.suspended_at IS NOT NULL AND u.server_admin = 0) AS suspended,
            (SELECT COUNT(*) FROM user_devices d WHERE d.user_id = u.id) AS devices
          FROM users u
          LEFT JOIN profiles p ON p.user_id = u.id
@@ -57,6 +59,7 @@ export class ServerPeopleStore {
       photo_version: number | null
       last_seen_at: number | null
       devices: number
+      suspended: number
     }[]
     return rows.map(row => ({
       id: row.id,
@@ -75,7 +78,8 @@ export class ServerPeopleStore {
               photoVersion: row.photo_version
             },
       lastSeenAt: row.last_seen_at,
-      devices: row.devices
+      devices: row.devices,
+      suspended: row.suspended === 1
     }))
   }
 

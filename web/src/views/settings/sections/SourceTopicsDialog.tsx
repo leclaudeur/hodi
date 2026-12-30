@@ -20,10 +20,12 @@ interface SourceTopicsDialogProps {
   editing: TopicsEdit | null
   onEditing: (editing: TopicsEdit | null) => void
   onUnauthorized: () => void
+  // After the change is saved: the catalogue reloads its cards.
+  onSaved?: () => void
 }
 
 // Changing a source's topics happens in a dialog, as every action in Réglages.
-const SourceTopicsDialog = ({ topics, editing, onEditing, onUnauthorized }: SourceTopicsDialogProps) => {
+const SourceTopicsDialog = ({ topics, editing, onEditing, onUnauthorized, onSaved }: SourceTopicsDialogProps) => {
   const { t } = useTranslation()
   const [saving, setSaving] = useState(false)
 
@@ -34,6 +36,7 @@ const SourceTopicsDialog = ({ topics, editing, onEditing, onUnauthorized }: Sour
       .then(() => {
         window.dispatchEvent(new Event(TOPICS_CHANGED))
         onEditing(null)
+        onSaved?.()
         showSaved(t('sources.topicsSaved'))
       })
       .catch((error: unknown) => {
