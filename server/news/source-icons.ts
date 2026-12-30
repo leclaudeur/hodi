@@ -33,6 +33,9 @@ export interface SourceIconsOptions {
   log?: (message: string) => void
   // The name the home page gives the site, for a source that has none yet (see nameFromSite).
   siteName?: { wanted: (source: Source) => boolean; found: (source: Source, name: string) => void }
+  // sources.yml: its sources nobody added yet show in the catalogue with their icon too. A 404 for each of them read
+  // as probing to a proxy like CrowdSec.
+  offered?: () => Catalog
 }
 
 // The type is read from the bytes, never from the site's headers: only these images are served.
@@ -106,14 +109,16 @@ export class SourceIcons {
   readonly #memory = new Map<string, StoredIcon>()
   readonly #pending = new Map<string, Promise<StoredIcon>>()
   readonly #siteName: SourceIconsOptions['siteName']
+  readonly #offered: SourceIconsOptions['offered']
   // Sources whose home page was read for a name since Hodi started: asked once each.
   readonly #named = new Set<string>()
 
   constructor(
     catalog: () => Catalog,
-    { fetchText, fetchBytes, store, now = Date.now, log = console.warn, siteName }: SourceIconsOptions
+    { fetchText, fetchBytes, store, now = Date.now, log = console.warn, siteName, offered }: SourceIconsOptions
   ) {
     this.#siteName = siteName
+    this.#offered = offered
     this.#catalog = catalog
     this.#fetchText = fetchText
     this.#fetchBytes = fetchBytes
@@ -124,7 +129,8 @@ export class SourceIcons {
 
   // undefined: no such source. null: its site has no icon.
   async get(sourceId: string): Promise<Icon | null | undefined> {
-    const source = allSources(this.#catalog()).find(candidate => candidate.id === sourceId)
+    const find = (catalog: Catalog) => allSources(catalog).find(candidate => candidate.id === sourceId)
+    const source = find(this.#catalog()) ?? (this.#offered ? find(this.#offered()) : undefined)
     if (!source) return undefined
 
     const known = this.#memory.get(sourceId) ?? this.#store?.getIcon(sourceId) ?? null
