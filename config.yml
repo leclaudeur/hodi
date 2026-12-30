@@ -735,9 +735,11 @@ app:
   # Recherche waits this long after typing, and needs this many characters.
   search_debounce: 300ms
   search_min_length: 2
-  # Lecture hors ligne: articles kept, and the wait after opening before saving them.
+  # Lecture hors ligne: articles kept, the wait after opening before saving them, and the wait between two. A proxy
+  # such as CrowdSec bans an address that asks more than 40 pages in a few seconds: one a second stays far below.
   offline_kept: 40
   offline_start_delay: 5s
+  offline_pace: 1s
   # Texts of saved articles and summaries this device keeps, and for how long a summary.
   saved_texts: 100
   summaries: 100

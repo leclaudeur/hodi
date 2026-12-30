@@ -1,6 +1,6 @@
 import { type Browser, type BrowserContext, type Page, expect, test } from '@playwright/test'
 import { Secret, TOTP } from 'otpauth'
-import { MAX_PROBING, probingWatch } from './probing.ts'
+import { MAX_CRAWL, MAX_PROBING, probingWatch } from './probing.ts'
 
 // What Hodi cannot do without, on a fresh install, one journey after the other: set it up, read, save, search, add
 // profiles and sources, sign in on other devices, share between profiles, and keep a teen to what its parents chose.
@@ -39,7 +39,8 @@ let page: Page
 let sam: Page
 let teen: Page
 
-// A proxy such as CrowdSec bans an address that gets many refusals on different paths: no journey may come near it.
+// A proxy such as CrowdSec bans an address that gets many refusals on different paths, or asks many different pages
+// in a few seconds: no journey may come near either.
 const probing = probingWatch()
 
 test.beforeAll(async ({ browser, baseURL }) => {
@@ -50,9 +51,10 @@ test.beforeAll(async ({ browser, baseURL }) => {
 // Using the app is never refused: a GET answers, or 401 once signed out, never 400, 403 or 404. A refused click
 // (a wrong password) is a single path, which the bucket holds well under a ban.
 test.afterEach(() => {
-  const { refusals, peak } = probing.take()
+  const { refusals, peak, crawlPeak } = probing.take()
   expect(refusals.filter(refusal => refusal.method === 'GET')).toEqual([])
   expect(peak, JSON.stringify(refusals)).toBeLessThanOrEqual(MAX_PROBING)
+  expect(crawlPeak).toBeLessThanOrEqual(MAX_CRAWL)
 })
 
 test.afterAll(async () => {

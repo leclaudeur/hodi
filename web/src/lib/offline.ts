@@ -6,7 +6,7 @@ import { isRead } from './read-state.ts'
 import { useSaved } from './saved.ts'
 import { CONFIG } from './config.ts'
 
-// "Lecture hors ligne": the unread articles of "Le fil" are fetched ahead, one at a time, while the app is open
+// "Lecture hors ligne": the unread articles of "Le fil" are fetched ahead, one a second, while the app is open
 // and online, so the service worker keeps their text (see public/sw.js). A setting of this device only.
 
 const STORAGE_KEY = 'hodi:offline-reading'
@@ -63,6 +63,10 @@ const afterStart = () =>
     }, wait)
   })
 
+// One article at a time, with a pause between two: a burst of different pages would look like a crawl to a proxy.
+const PACE_MS = CONFIG.app.offlinePace
+const pause = () => new Promise<void>(resolve => window.setTimeout(resolve, PACE_MS))
+
 // Called with today's articles each time "Le fil" loads them. Never while hidden or offline: it stops there and
 // carries on next time.
 export const keepForOffline = (items: SearchItem[]) => {
@@ -83,6 +87,7 @@ export const keepForOffline = (items: SearchItem[]) => {
       } catch {
         break
       }
+      await pause()
     }
     await refreshKept()
   })().finally(() => {

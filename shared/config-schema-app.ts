@@ -24,6 +24,7 @@ export const APP_SCHEMA = {
     listenStaleAfter: 'duration',
     offlineKept: 'count',
     offlineStartDelay: 'duration',
+    offlinePace: 'duration',
     savedTexts: 'count',
     summaries: 'count',
     summariesMaxAge: 'duration',
