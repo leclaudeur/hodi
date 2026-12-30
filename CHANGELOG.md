@@ -8,6 +8,12 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.22] - 2026-12-30
+
+Browsing the catalogue no longer gets anyone banned by a proxy such as CrowdSec, and only sources an admin let in show as
+new there. Adding a plugin from a file shows its progress, and an empty Topics page points to the catalogue. Plugins
+built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Added
 
 - Adding a plugin from a file shows the upload's progress, then that Hodi is reading it.
@@ -988,7 +994,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.21...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.22...HEAD
+[1.0.0-beta.22]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.21...v1.0.0-beta.22
 [1.0.0-beta.21]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.20...v1.0.0-beta.21
 [1.0.0-beta.20]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.19...v1.0.0-beta.20
 [1.0.0-beta.19]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...v1.0.0-beta.19
