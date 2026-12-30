@@ -79,8 +79,8 @@ export const catalogueOf = ({ sources, proposals, topics, hiddenSources }: Catal
       name: proposal.name,
       site: proposal.site,
       lang: proposal.lang,
-      // sources.yml's topics hold sites only.
-      kind: 'article' as const,
+      // A site, or one of sources.yml's channels, under its Videos section's topic.
+      kind: proposal.kind ?? 'article',
       official: true,
       topicIds: [proposal.topicId],
       mine: false,

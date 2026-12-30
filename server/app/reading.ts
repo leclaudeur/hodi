@@ -85,7 +85,7 @@ const visibleSource =
 const askReview = ({ options }: Wiring, sourceId: string) => {
   const reviews = options.sources?.reviews
   const source = options.news.getSourceStatuses().find(candidate => candidate.id === sourceId)
-  if (!reviews || !source) return
+  if (!reviews || !source || reviews.isOfficial(sourceId)) return
   reviews.ask(sourceId, options.now())
   options.serverInbox?.notifier
     .tell(SOURCE_REVIEW, language => sourceReviewNotice(source, language), { important: sourceReviewKey(sourceId) })
@@ -156,7 +156,8 @@ const mountSources = (api: express.Router, wiring: Wiring) => {
       // In its adder's « Mes sources » only: the others add it from the catalogue if they want it.
       onAdded: (sourceId, profileId) => {
         users?.(profileId).sources.add([sourceId], now())
-        if (reviews?.validating()) askReview(wiring, sourceId)
+        // Hodi's own sources are always in the catalogue: only the ones accounts bring wait for the admin.
+        if (reviews?.validating() && !reviews.isOfficial(sourceId)) askReview(wiring, sourceId)
         else toOthers(profileId)
       },
       // Out of its adder's « Mes sources », while the others who read it keep it.

@@ -26,7 +26,7 @@ interface SourceRoutesOptions {
   sources: SourceStore
   find: (link: string) => Promise<FindResult>
   // sources.yml's sources not in the catalogue, with their topic.
-  proposals: () => { source: Source; topicId: string }[]
+  proposals: () => { source: Source; topicId: string; section?: 'topic' | 'listen' }[]
   // Serveur › Contenu's limit, read at each request; null: no limit.
   maxSources: () => number | null
   // Turned off for the household's other profiles.
@@ -178,6 +178,7 @@ const mountProposalRoutes = (
         id: source.id,
         name: source.name,
         topicId,
+        kind: source.kind,
         lang: source.lang,
         site: siteOf(source)
       }))
@@ -194,20 +195,19 @@ const mountProposalRoutes = (
       response.status(409).json({ error: 'limit' })
       return
     }
+    // A channel goes in its topic's Videos section, which has the topic's id.
+    const listen = proposal.section === 'listen'
+    const section = listen ? 'listen' : 'topic'
+    const sectionIds = listen ? [proposal.topicId] : (topicIdsOf(request) ?? [proposal.topicId])
     // A plugin's feed has no address to look at: its plugin answers for it.
     if (isPluginFeed(proposal.source)) {
-      save(
-        { ...proposal.source, addedBy: profileIdOf(response) },
-        'topic',
-        topicIdsOf(request) ?? [proposal.topicId],
-        response
-      )
+      save({ ...proposal.source, addedBy: profileIdOf(response) }, section, sectionIds, response)
       return
     }
     // Its site looked at first, as a link pasted: the feed found and tried, so a proposal whose site changed
     // is not added broken. The file gives its id and name.
     const result = await lookUp(proposal.source.url)
-    if (result.status !== 'ok' || result.source.kind !== 'article') {
+    if (result.status !== 'ok' || (result.source.kind === 'article') === listen) {
       response.status(422).json({ error: result.status === 'ok' ? 'none' : result.status })
       return
     }
@@ -219,8 +219,8 @@ const mountProposalRoutes = (
     const site = { url, lang, domains, reader, ...(description ? { description } : {}) }
     save(
       { ...proposal.source, base: undefined, ...site, addedBy: profileIdOf(response) },
-      'topic',
-      topicIdsOf(request) ?? [proposal.topicId],
+      section,
+      sectionIds,
       response
     )
   })

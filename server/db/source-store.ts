@@ -312,12 +312,17 @@ export class SourceStore {
         }[]
       ).map(row => row.url)
     )
-    return file.topics.flatMap(topic =>
-      topic.sources
-        // The young readers' own are their parents' to turn on, never offered to the adults.
-        .filter(source => source.adults !== false && !this.has(source.id) && !urls.has(source.url))
-        .map(source => ({ source, topicId: topic.id }))
-    )
+    // The young readers' own are their parents' to turn on, never offered to the adults.
+    const offered = (source: Source) => source.adults !== false && !this.has(source.id) && !urls.has(source.url)
+    return [
+      ...file.topics.flatMap(topic =>
+        topic.sources.filter(offered).map(source => ({ source, topicId: topic.id, section: 'topic' as const }))
+      ),
+      // The channels too, under the topic their Videos section is named after.
+      ...file.listen.flatMap(listen =>
+        listen.sources.filter(offered).map(source => ({ source, topicId: listen.id, section: 'listen' as const }))
+      )
+    ]
   }
 }
 

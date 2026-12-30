@@ -39,9 +39,17 @@ const toReview = (row: ReviewRow): SourceReview => ({
 
 export class SourceReviewStore {
   readonly #db: Database
+  readonly #official: ReadonlySet<string>
 
-  constructor(db: Database) {
+  // official: sources.yml's ids. Hodi's own sources are always in the catalogue: only those accounts add wait for
+  // the admin.
+  constructor(db: Database, official: ReadonlySet<string> = new Set()) {
     this.#db = db
+    this.#official = official
+  }
+
+  isOfficial(sourceId: string): boolean {
+    return this.#official.has(sourceId)
   }
 
   // Serveur › Contenu's « Valider les sources »: off by default, a server for one family trusts its own.
@@ -63,6 +71,7 @@ export class SourceReviewStore {
 
   // A source just added waits; added again after a refusal, it waits again.
   ask(sourceId: string, now: number) {
+    if (this.isOfficial(sourceId)) return
     this.#db
       .prepare(
         `INSERT INTO source_reviews (source_id, state, asked_at) VALUES (?, 'pending', ?)
@@ -83,7 +92,9 @@ export class SourceReviewStore {
       this.#db
         .prepare("SELECT * FROM source_reviews WHERE state = 'pending' ORDER BY asked_at, source_id")
         .all() as unknown as ReviewRow[]
-    ).map(toReview)
+    )
+      .filter(row => !this.isOfficial(row.source_id))
+      .map(toReview)
   }
 
   // false: the source waits on no decision.
@@ -118,6 +129,6 @@ export class SourceReviewStore {
     const rows = this.#db.prepare("SELECT source_id FROM source_reviews WHERE state != 'accepted'").all() as {
       source_id: string
     }[]
-    return new Set(rows.map(row => row.source_id))
+    return new Set(rows.map(row => row.source_id).filter(id => !this.isOfficial(id)))
   }
 }

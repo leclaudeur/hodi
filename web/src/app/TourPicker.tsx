@@ -26,7 +26,11 @@ const TourPicker = ({ onDone, onSkip }: TourPickerProps) => {
         if (!current) return
         setChoices(
           topics
-            .map(topic => ({ topic, proposals: proposals.filter(proposal => proposal.topicId === topic.id) }))
+            // The tour offers sites: channels are added from the catalogue.
+            .map(topic => ({
+              topic,
+              proposals: proposals.filter(proposal => proposal.topicId === topic.id && proposal.kind !== 'video')
+            }))
             .filter(choice => choice.proposals.length > 0)
         )
       })

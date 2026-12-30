@@ -82,10 +82,12 @@ describe('source store', () => {
       ]
     )
     assert.deepEqual(
-      store.proposals(file(BETA)).map(({ source, topicId }) => [source.id, topicId]),
+      store.proposals(file(BETA)).map(({ source, topicId, section }) => [source.id, topicId, section]),
       [
-        ['beta', 'world'],
-        ['delta', 'tech']
+        ['beta', 'world', 'topic'],
+        ['delta', 'tech', 'topic'],
+        // sources.yml's channels are offered too, under their Videos section.
+        ['chaine', 'world', 'listen']
       ]
     )
   })
@@ -113,7 +115,7 @@ describe('source store', () => {
     // French base sources stay proposed.
     assert.deepEqual(
       store.proposals(both).map(({ source }) => source.id),
-      ['alpha', 'delta']
+      ['alpha', 'delta', 'chaine']
     )
     // Once filled, the household's later language changes keep its sources.
     assert.deepEqual(
