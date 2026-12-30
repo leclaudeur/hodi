@@ -10,12 +10,10 @@ import {
   EyeOff,
   History,
   Info,
-  Keyboard,
   Layers,
   type LucideIcon,
   Puzzle,
   Rss,
-  Send,
   Palette,
   Server
 } from 'lucide-react'
@@ -80,7 +78,7 @@ interface GroupData {
   timed: boolean
 }
 
-// What is read, and about what.
+// What is read: the sources, their topics, the subjects followed or muted, and what was read.
 const readingGroups = ({ t, sources, failing, asked, preferences, profile }: GroupData): Group[] => [
   {
     id: 'reading',
@@ -98,20 +96,6 @@ const readingGroups = ({ t, sources, failing, asked, preferences, profile }: Gro
       },
       { id: 'themes', label: t('settings.nav.themes'), hint: t('settings.hints.themes'), icon: Layers },
       {
-        id: 'history',
-        leaves: true,
-        href: HISTORY_HREF,
-        label: t('settings.reading.history'),
-        hint: t('settings.hints.history'),
-        icon: History
-      }
-    ]
-  },
-  {
-    id: 'subjects',
-    label: t('settings.groups.subjects'),
-    entries: [
-      {
         id: 'followed',
         label: t('settings.nav.followed'),
         hint: preferences.followedWords.length
@@ -126,14 +110,22 @@ const readingGroups = ({ t, sources, failing, asked, preferences, profile }: Gro
           ? t('count.word', { count: preferences.mutedWords.length })
           : t('settings.hints.none'),
         icon: EyeOff
+      },
+      {
+        id: 'history',
+        leaves: true,
+        href: HISTORY_HREF,
+        label: t('settings.reading.history'),
+        hint: t('settings.hints.history'),
+        icon: History
       }
     ]
   }
 ]
 
-// The profile's own: itself, its stats, its account and its sharing.
+// The profile's own: its settings, then its account and what opens there, then this device's notifications.
 const yourGroups = (data: GroupData): Group[] => {
-  const { t, preferences, timed } = data
+  const { t, timed } = data
   return [
     {
       id: 'you',
@@ -144,6 +136,15 @@ const yourGroups = (data: GroupData): Group[] => {
           label: t('settings.nav.general'),
           hint: timed ? t('limits.meHint') : t('settings.hints.general'),
           icon: Settings2
+        },
+        // The account and what Hodi keeps: this device's part (its session, offline reading) with the rest.
+        {
+          id: 'account',
+          label: t('settings.nav.account'),
+          hint: t('settings.hints.account'),
+          icon: CircleUser,
+          href: '#/account',
+          leaves: true
         },
         {
           id: 'display',
@@ -161,22 +162,8 @@ const yourGroups = (data: GroupData): Group[] => {
           href: accountHref('stats'),
           leaves: true
         },
-        // The account and what Hodi keeps: this device's part (its session, offline reading) with the rest.
-        {
-          id: 'account',
-          label: t('settings.nav.account'),
-          hint: t('settings.hints.account'),
-          icon: CircleUser,
-          href: '#/account',
-          leaves: true
-        },
-        {
-          id: 'sharing',
-          label: t('settings.nav.sharing'),
-          hint: t(preferences.sharing ? 'settings.hints.on' : 'settings.hints.off'),
-          icon: Send
-        },
-        aiEntry(data)
+        aiEntry(data),
+        notificationsEntry(data)
       ]
     }
   ]
@@ -200,27 +187,16 @@ const aiEntry = (data: GroupData): Entry => ({
   hidden: data.young
 })
 
-// This device, then the server and Hodi itself.
-const deviceGroups = ({ t, notifications, household }: GroupData): Group[] => [
-  {
-    id: 'device',
-    label: t('settings.groups.device'),
-    entries: [
-      {
-        id: 'notifications',
-        label: t('settings.nav.notifications'),
-        hint: t(notifications.enabled ? 'settings.hints.onPlural' : 'settings.hints.offPlural'),
-        icon: Bell
-      },
-      {
-        id: 'shortcuts',
-        label: t('settings.nav.shortcuts'),
-        hint: t('settings.hints.shortcuts'),
-        icon: Keyboard,
-        desktopOnly: true
-      }
-    ]
-  },
+// Notifications are turned on device by device, so its line says which.
+const notificationsEntry = ({ t, notifications }: GroupData): Entry => ({
+  id: 'notifications',
+  label: t('settings.nav.notifications'),
+  hint: t(notifications.enabled ? 'settings.hints.onPlural' : 'settings.hints.offPlural'),
+  icon: Bell
+})
+
+// The server and Hodi itself, then « Se déconnecter » at the very end.
+const aboutGroups = ({ t, household }: GroupData): Group[] => [
   {
     id: 'about',
     label: t('settings.groups.about'),
@@ -262,7 +238,7 @@ export const useGroups = (onUnauthorized: () => void): Group[] => {
   const { plugins, web } = usePlugins()
 
   const data = { t, preferences, notifications, sources, usage, household, profile, failing, asked, young, timed }
-  const groups = [...readingGroups(data), ...yourGroups(data), ...deviceGroups(data)]
+  const groups = [...readingGroups(data), ...yourGroups(data), ...aboutGroups(data)]
   // Plugins' own pages, where their manifests place them.
   return placePlugins(groups, menuPlugins(plugins, web), ({ id }) =>
     pluginEntry(

@@ -12,7 +12,6 @@ import FollowedSection from './sections/FollowedSection.tsx'
 import GeneralSection from './sections/GeneralSection.tsx'
 import MutedSection from './sections/MutedSection.tsx'
 import NotificationsSection from './sections/NotificationsSection.tsx'
-import SharingSection from './sections/SharingSection.tsx'
 import ShortcutsSection from './sections/ShortcutsSection.tsx'
 import ReportSection from './sections/ReportSection.tsx'
 import SourcesSection from './sections/SourcesSection.tsx'
@@ -46,8 +45,6 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
       return <GeneralSection layout={layout} />
     case 'plugin':
       return <PluginPage key={item ?? ''} id={item ?? ''} layout={layout} />
-    case 'sharing':
-      return <SharingSection layout={layout} />
     case 'about':
       return <AboutSection layout={layout} />
     case 'report':
@@ -61,7 +58,8 @@ const sectionContent = ({ section, item, topics, layout, onUnauthorized }: Setti
 const SettingsPanel = ({ section: asked, item, topics, layout, onUnauthorized }: SettingsPanelProps) => {
   const { t } = useTranslation()
   const first = useFirstSection()
-  const section = asked ?? first
+  // Sharing's switch moved into Général: an older link to it opens there.
+  const section = asked === 'sharing' ? 'general' : (asked ?? first)
   const moved = useSourcesMoved(section)
   // A plugin's own page: its entry where its manifest puts it, back to Réglages.
   const pagePluginId = section === 'plugin' && item ? item : null
