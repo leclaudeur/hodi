@@ -80,6 +80,13 @@
   background: var(--control);
 }
 
+/* Leaving the account: its square in the red of a destructive button, its icon in the text colour. */
+.logout .icon {
+  border-color: var(--destructive-border);
+  background: var(--destructive);
+  color: var(--text);
+}
+
 .active .icon {
   border-color: var(--raised);
   background: var(--raised);

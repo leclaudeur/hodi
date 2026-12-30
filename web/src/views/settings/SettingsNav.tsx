@@ -70,7 +70,7 @@ const NavGroup = ({ group, current, isPhone, logout }: NavGroupProps) => {
         {/* One click from anywhere in the settings, at the list's foot. */}
         {logout && (
           <li>
-            <button type="button" className={styles.entry} onClick={logout}>
+            <button type="button" className={`${styles.entry} ${styles.logout}`} onClick={logout}>
               <EntryIcon icon={LogOut} />
               <span className={styles.text}>
                 <span className={styles.label}>{t('settings.logout')}</span>
