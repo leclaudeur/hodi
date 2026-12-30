@@ -8,6 +8,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.20] - 2026-12-30
+
+The server admin's profile asks for its password whenever another account is signed in on the same device, even on a
+device it trusts. Feeds of Hodi's own list that were added earlier from their link show in their topic again, every
+other source never accepted waits in To do, and Settings are in a clearer order. Plugins built with
+`@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Changed
 
 - Settings are in a clearer order. Reading holds Sources, Topics, Followed subjects, Muted subjects and History. Account
@@ -944,7 +951,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.20...HEAD
+[1.0.0-beta.20]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.19...v1.0.0-beta.20
 [1.0.0-beta.19]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.18...v1.0.0-beta.19
 [1.0.0-beta.18]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.17...v1.0.0-beta.18
 [1.0.0-beta.17]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.16...v1.0.0-beta.17
