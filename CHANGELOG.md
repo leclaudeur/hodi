@@ -8,6 +8,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- Settings are in a clearer order. Reading holds Sources, Topics, Followed subjects, Muted subjects and History. Account
+  starts with General, then My account and what opens there, then Notifications, whose line says it is for this device.
+  Sharing's switch moved into General, the keyboard shortcuts into About, and Sign out is the very last row, with a line
+  that says what it does. AI and credits is now AI & credits.
+
 ## [1.0.0-beta.19] - 2026-12-30
 
 A sign-up link opened on a device that is already signed in now starts the sign-up, the catalogue shows every
