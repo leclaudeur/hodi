@@ -11,7 +11,7 @@ const PASSWORD = 'un mot de passe solide 42'
 // Sam's, once the admin's code has given a new one.
 const SAM_PASSWORD = 'une toute nouvelle phrase 7'
 const ZOE_PASSWORD = 'la phrase de Zoé 2026'
-// Alex's own Code parental, asked for Alex's profile on a device where Zoé is signed in.
+// Sam's own Code parental, asked for Sam's profile on a device where Zoé is signed in.
 const PARENTAL_CODE = '482913'
 
 // Longer than Playwright's 30 s: a sign-in may wait for the app's next code (see appCode).
@@ -386,121 +386,6 @@ test('signs Zoé’s own tablet in with her username, which opens her profile on
   await tablet.close()
 })
 
-// « Qui lit ? »: a parent opens at once, or with their own Code parental where their teen is signed in too; Sam's
-// private profile asks for Sam's password instead, except on a device Sam trusts; the teen never asks for anything.
-test('opens a parent with their Code parental, and a private profile with its password unless trusted', async ({
-  browser
-}) => {
-  // Four app codes, each in its own 30 s step: the waits for them alone can take two minutes.
-  test.setTimeout(180_000)
-  // Sam makes the profile private, with the password it will ask for.
-  const own = await browser.newPage()
-  await own.goto('/')
-  await own.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
-  await own.getByRole('textbox', { name: 'Mot de passe' }).fill(SAM_PASSWORD)
-  await own.getByRole('button', { name: 'Entrer' }).click()
-  await expect(own.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
-  await own.goto('/#/account/sign-in')
-  await own.getByRole('switch', { name: 'Profil privé' }).click()
-  const question = own.getByRole('dialog', { name: 'Rendre ce profil privé ?' })
-  await question.getByLabel('Mon mot de passe').fill(SAM_PASSWORD)
-  await question.getByRole('button', { name: 'Rendre privé' }).click()
-  await expect(own.getByRole('switch', { name: 'Profil privé' })).toHaveAttribute('aria-checked', 'true')
-
-  // Alex, Zoé's parent, sets a Code parental in Mon compte › Mes enfants.
-  await page.goto('/#/account/children')
-  await expect(page.getByText('Conseillé, pas encore choisi')).toBeVisible()
-  await page.getByRole('switch', { name: 'Code parental' }).click()
-  const choose = page.getByRole('dialog', { name: 'Le code parental' })
-  await choose.getByLabel('Nouveau code').fill(PARENTAL_CODE)
-  await choose.getByRole('button', { name: 'Enregistrer' }).click()
-  // Then Alex's own password: a profile left open does not prove who changes the code.
-  const proof = page.getByRole('dialog', { name: 'Enregistrer ce code parental ?' })
-  await proof.getByLabel('Mon mot de passe').fill(PASSWORD)
-  await proof.getByLabel('Code de l’app d’authentification').fill(await appCode())
-  await proof.getByRole('button', { name: 'Enregistrer' }).click()
-  await expect(page.getByText('Oublié ? Le mot de passe du compte le remplace')).toBeVisible()
-
-  // Alex's account on the family tablet: no young account signed in yet, Alex's profile opens at once.
-  const device = await signIn(browser, 'Zoé')
-  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Alex/ }).click()
-  await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
-  // Zoé adds her own account: Alex's profile now asks for the code, its last digit opens it.
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: 'Ajouter' }).click()
-  await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
-  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(ZOE_PASSWORD)
-  await device.getByRole('button', { name: 'Entrer' }).click()
-  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Alex/ }).click()
-  await device.getByLabel('Code parental').fill('000000')
-  await expect(device.getByText('Ce code n’est pas le bon.')).toBeVisible()
-  await device.getByLabel('Code parental').fill(PARENTAL_CODE)
-  await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
-
-  // Only the accounts signed in here show: Sam adds his with « Ajouter », which opens his profile.
-  await device.goto('/#/profiles')
-  await expect(device.getByRole('button', { name: /Sam/ })).toHaveCount(0)
-  await device.getByRole('button', { name: 'Ajouter' }).click()
-  await expect(device.getByRole('heading', { name: 'Ajouter mon compte' })).toBeVisible()
-  await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
-  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await device.getByRole('button', { name: 'Entrer' }).click()
-  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
-
-  // Sam's private profile: the code is no way in, Sam's password is, and Sam trusts this device.
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Zoé/ }).click()
-  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Sam/ }).click()
-  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await device.getByRole('checkbox', { name: 'Ne plus demander sur cet appareil' }).click()
-  await device.getByRole('button', { name: 'Ouvrir' }).click()
-  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Zoé/ }).click()
-  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Sam/ }).click()
-  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
-
-  // « Redemander », from Sam's own device: the password again everywhere.
-  await own.reload()
-  await own.getByRole('button', { name: 'Redemander' }).click()
-  await expect(own.getByText('Appareils de confiance')).toHaveCount(0)
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Zoé/ }).click()
-  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
-  await device.goto('/#/profiles')
-  await device.getByRole('button', { name: /Sam/ }).click()
-  await expect(device.getByRole('textbox', { name: 'Mot de passe', exact: true })).toBeVisible()
-
-  // A forgotten code: Alex's password opens Alex's profile instead, with Alex's app's code as Alex has two steps on.
-  await device.getByRole('button', { name: 'Retour' }).click()
-  await device.getByRole('button', { name: /Alex/ }).click()
-  await device.getByRole('button', { name: 'Code oublié ? Le mot de passe du compte' }).click()
-  await device.getByRole('textbox', { name: /mot de passe/i }).fill(PASSWORD)
-  await device.getByRole('button', { name: 'Ouvrir' }).click()
-  await device.getByLabel('Code de l’app d’authentification').fill(await appCode())
-  await device.getByRole('button', { name: 'Ouvrir' }).click()
-  await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
-
-  await own.close()
-  await device.close()
-
-  // No code any more, with Alex's password: Alex's profile opens at once again.
-  await page.getByRole('switch', { name: 'Code parental' }).click()
-  const off = page.getByRole('dialog', { name: 'Désactiver le code parental ?' })
-  await off.getByLabel('Mon mot de passe').fill(PASSWORD)
-  await off.getByLabel('Code de l’app d’authentification').fill(await appCode())
-  await off.getByRole('button', { name: 'Désactiver' }).click()
-  await expect(page.getByRole('switch', { name: 'Code parental' })).toHaveAttribute('aria-checked', 'false')
-})
-
 test('adds a source from the link of its site', async () => {
   await page.goto('/#/catalogue/mine')
   // The dashed card, first in Mes sources.
@@ -808,6 +693,131 @@ test('makes Sam Zoé’s second parent: Alex invites Sam’s username, Sam accep
   await expect(page.getByText(/^@sam · parent depuis le /)).toBeVisible()
   // Out of Réglages: it lists the teen's requests again when it opens next.
   await page.goto('/')
+})
+
+// « Qui lit ? »: a parent opens at once, or with their own Code parental where their teen is signed in too; the
+// server's admin asks for their password once another account shares the device; Sam's private profile asks for
+// Sam's password instead of the code, except on a device Sam trusts; the teen never asks for anything.
+test('opens a parent with their Code parental, the server’s admin and a private profile with a password', async ({
+  browser
+}) => {
+  // Sam, Zoé's second parent, sets a Code parental in Mon compte › Mes enfants, from Sam's own device.
+  const own = await browser.newPage()
+  await own.goto('/')
+  await own.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
+  await own.getByRole('textbox', { name: 'Mot de passe' }).fill(SAM_PASSWORD)
+  await own.getByRole('button', { name: 'Entrer' }).click()
+  await expect(own.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+  await own.goto('/#/account/children')
+  await expect(own.getByText('Conseillé, pas encore choisi')).toBeVisible()
+  await own.getByRole('switch', { name: 'Code parental' }).click()
+  const choose = own.getByRole('dialog', { name: 'Le code parental' })
+  await choose.getByLabel('Nouveau code').fill(PARENTAL_CODE)
+  await choose.getByRole('button', { name: 'Enregistrer' }).click()
+  // Then Sam's own password: a profile left open does not prove who changes the code.
+  const proof = own.getByRole('dialog', { name: 'Enregistrer ce code parental ?' })
+  await proof.getByLabel('Mon mot de passe').fill(SAM_PASSWORD)
+  await proof.getByRole('button', { name: 'Enregistrer' }).click()
+  await expect(own.getByText('Oublié ? Le mot de passe du compte le remplace')).toBeVisible()
+
+  // Alex's account on the family tablet: alone there, Alex's profile opens at once.
+  const device = await signIn(browser, 'Zoé')
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Alex/ }).click()
+  await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
+  // Zoé adds her own account: Alex runs the server, so Alex's profile now asks for Alex's password, as a private one.
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: 'Ajouter' }).click()
+  await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
+  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(ZOE_PASSWORD)
+  await device.getByRole('button', { name: 'Entrer' }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Alex/ }).click()
+  await expect(device.getByLabel('Code parental')).toHaveCount(0)
+  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(PASSWORD)
+  await device.getByRole('button', { name: 'Ouvrir' }).click()
+  await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
+
+  // Only the accounts signed in here show: Sam adds his with « Ajouter », which opens his profile.
+  await device.goto('/#/profiles')
+  await expect(device.getByRole('button', { name: /Sam/ })).toHaveCount(0)
+  await device.getByRole('button', { name: 'Ajouter' }).click()
+  await expect(device.getByRole('heading', { name: 'Ajouter mon compte' })).toBeVisible()
+  await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
+  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
+  await device.getByRole('button', { name: 'Entrer' }).click()
+  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+  // Zoé signed in here: Sam's profile asks for Sam's Code parental, its last digit opens it.
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Zoé/ }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Sam/ }).click()
+  await device.getByLabel('Code parental').fill('000000')
+  await expect(device.getByText('Ce code n’est pas le bon.')).toBeVisible()
+  await device.getByLabel('Code parental').fill(PARENTAL_CODE)
+  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+  // A forgotten code: Sam's password opens Sam's profile instead.
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Zoé/ }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Sam/ }).click()
+  await device.getByRole('button', { name: 'Code oublié ? Le mot de passe du compte' }).click()
+  await device.getByRole('textbox', { name: /mot de passe/i }).fill(SAM_PASSWORD)
+  await device.getByRole('button', { name: 'Ouvrir' }).click()
+  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+
+  // Sam makes the profile private, with the password it will ask for.
+  await own.goto('/#/account/sign-in')
+  await own.getByRole('switch', { name: 'Profil privé' }).click()
+  const question = own.getByRole('dialog', { name: 'Rendre ce profil privé ?' })
+  await question.getByLabel('Mon mot de passe').fill(SAM_PASSWORD)
+  await question.getByRole('button', { name: 'Rendre privé' }).click()
+  await expect(own.getByRole('switch', { name: 'Profil privé' })).toHaveAttribute('aria-checked', 'true')
+
+  // Sam's private profile: the code is no way in, Sam's password is, and Sam trusts this device.
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Zoé/ }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Sam/ }).click()
+  await expect(device.getByLabel('Code parental')).toHaveCount(0)
+  await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
+  await device.getByRole('checkbox', { name: 'Ne plus demander sur cet appareil' }).click()
+  await device.getByRole('button', { name: 'Ouvrir' }).click()
+  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Zoé/ }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Sam/ }).click()
+  await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
+
+  // « Redemander », from Sam's own device: the password again everywhere.
+  await own.reload()
+  await own.getByRole('button', { name: 'Redemander' }).click()
+  await expect(own.getByText('Appareils de confiance')).toHaveCount(0)
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Zoé/ }).click()
+  await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
+  await device.goto('/#/profiles')
+  await device.getByRole('button', { name: /Sam/ }).click()
+  await expect(device.getByRole('textbox', { name: 'Mot de passe', exact: true })).toBeVisible()
+  await device.close()
+
+  // Private off and no code any more, with Sam's password: Sam's profile opens at once again.
+  await own.getByRole('switch', { name: 'Profil privé' }).click()
+  await expect(own.getByRole('switch', { name: 'Profil privé' })).toHaveAttribute('aria-checked', 'false')
+  await own.goto('/#/account/children')
+  await own.getByRole('switch', { name: 'Code parental' }).click()
+  const off = own.getByRole('dialog', { name: 'Désactiver le code parental ?' })
+  await off.getByLabel('Mon mot de passe').fill(SAM_PASSWORD)
+  await off.getByRole('button', { name: 'Désactiver' }).click()
+  await expect(own.getByRole('switch', { name: 'Code parental' })).toHaveAttribute('aria-checked', 'false')
+  await own.close()
 })
 
 test('shows a teen only the sources its parents gave it', async ({ browser }) => {

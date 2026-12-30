@@ -144,7 +144,8 @@ const profileOfRequest = (
   const here = (candidate: Profile) =>
     isHere({ accounts, signedInHere: sessionsOf && (() => signedIn) }, candidate, request)
   // An adult whose account is not signed in here never opens on this device.
-  const isGuarded = (candidate: Profile) => !here(candidate) || guardOf(candidate, accounts, youngHere) !== null
+  const isGuarded = (candidate: Profile) =>
+    !here(candidate) || guardOf(candidate, accounts, youngHere, signedIn.length > 1) !== null
   const chosen = token
     ? known.find(candidate => candidate.id === token.id && here(candidate) && (token.signed || !isGuarded(candidate)))
     : undefined

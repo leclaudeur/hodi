@@ -48,9 +48,9 @@ export const deviceAccountOf = (response: express.Response) => response.locals.a
 
 // What opens a profile on the device that sent the request, with the adults' codes as they are now.
 export const guardFor =
-  ({ accounts, youngHere }: Pick<CurrentRoutesOptions, 'accounts' | 'youngHere'>) =>
+  ({ accounts, youngHere, signedInHere }: Pick<CurrentRoutesOptions, 'accounts' | 'youngHere' | 'signedInHere'>) =>
   (profile: Profile, request: express.Request) =>
-    guardOf(profile, accounts, youngHere?.(request) ?? false)
+    guardOf(profile, accounts, youngHere?.(request) ?? false, (signedInHere?.(request).length ?? 0) > 1)
 
 // Wrong passwords and codes count per account (or household) and per device: a child guessing on its tablet blocks
 // only that one there, never the parents' own devices. All devices together stop far later, which still caps a guess

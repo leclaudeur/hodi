@@ -14,11 +14,18 @@ export interface CodeGuard {
 // opens without anything: its parents open it.
 export type Guard = UserAccount | CodeGuard | 'no_account' | null
 
-export const guardOf = (profile: Profile, accounts: UserAccountStore | undefined, youngHere: boolean): Guard => {
+// sharedDevice: another account is signed in on this device too. The server admin's profile then asks its password,
+// as a private one: whoever else reads here never opens Server through it.
+export const guardOf = (
+  profile: Profile,
+  accounts: UserAccountStore | undefined,
+  youngHere: boolean,
+  sharedDevice = false
+): Guard => {
   if (isYoung(profile) || !accounts) return null
   const owner = profile.hasAccount ? accounts.ofProfile(profile.id) : null
   if (!owner) return 'no_account'
-  if (owner.privateProfile) return owner
+  if (owner.privateProfile || (owner.serverAdmin && sharedDevice)) return owner
   return youngHere && owner.parentalCode !== null ? { codeOf: owner } : null
 }
 
