@@ -114,7 +114,8 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove, o
       }
       end={
         <>
-          {/* A source sources.yml offers and nobody added yet is not on the server: nothing to report or change. */}
+          {/* A source sources.yml offers and nobody added yet is not on the server: nothing to report or change. The
+              server admin, who would report it to themself, changes its topics in that place. */}
           {onRetopic && !entry.proposal && entry.kind === 'article' && (
             <RoundButton
               size={34}
@@ -124,7 +125,7 @@ const CatalogueCard = ({ dated, entry, topics, current, busy, onAdd, onRemove, o
               onClick={onRetopic}
             />
           )}
-          {!entry.proposal && <ReportSourceButton source={entry} />}
+          {!entry.proposal && !onRetopic && <ReportSourceButton source={entry} />}
           <RoundButton
             size={34}
             icon={ExternalLink}
