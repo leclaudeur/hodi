@@ -15,14 +15,14 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 - Server › Accounts can suspend any account but a server admin's: it is signed out everywhere and can't sign in, with
   nothing erased, until Reactivate. Accounts a plugin suspended show there too and can be reactivated.
 - Server › Accounts marks an account with no visit for 30 days (config.yml's `accounts.inactive_after`): an orange mark
-  on its square in the list, and *Inactive since* on its page.
+  on its square in the list, and _Inactive since_ on its page.
 - Server › Accounts lists the admins, then the users, each under its title. A crown on the square marks a server admin,
   in place of the words under the name.
 
 ### Fixed
 
-- The colour ticked by default on *And who are you?* now colours the steps at once, without another click.
-- The server admin's password dialog no longer offers *Don’t ask again on this device* while another account is signed
+- The colour ticked by default on _And who are you?_ now colours the steps at once, without another click.
+- The server admin's password dialog no longer offers _Don’t ask again on this device_ while another account is signed
   in on the device: it was ignored there.
 - The sidebar no longer shows the Topics title and its line when no topic is followed.
 
