@@ -16,6 +16,8 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   nothing erased, until Reactivate. Accounts a plugin suspended show there too and can be reactivated.
 - Server › Accounts marks an account with no visit for 30 days (config.yml's `accounts.inactive_after`): an orange mark
   on its square in the list, and *Inactive since* on its page.
+- Server › Accounts lists the admins, then the users, each under its title. A crown on the square marks a server admin,
+  in place of the words under the name.
 
 ### Fixed
 

@@ -2088,6 +2088,8 @@
       "accountsMeta_one": "{{count}} compte",
       "accountsMeta_other": "{{count}} comptes",
       "noProfile": "Sans profil",
+      "admins": "Admins",
+      "users": "Utilisateurs",
       "noMatchAccounts": "Aucun compte ne correspond.",
       "backToAccounts": "Retour aux comptes",
       "failed": "Impossible de charger la liste.",

@@ -1,5 +1,5 @@
 import Chip from '../../ui/Chip.tsx'
-import { AlertCircle, ChevronRight, Moon, Search, SearchX, UserPlus } from 'lucide-react'
+import { AlertCircle, ChevronRight, Crown, Moon, Search, SearchX, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
@@ -32,6 +32,8 @@ interface ListRow {
   flag?: string
   // « Inactif depuis… »: no visit for config.yml's accounts.inactive_after, marked on its square.
   inactive?: string
+  // A server admin: a crown on its square, unless it is inactive, which matters more.
+  admin?: string
 }
 
 // The initial or the photo, in the profile's colour, with the inactive mark on its edge.
@@ -40,49 +42,64 @@ const RowMark = ({ row }: { row: ListRow }) => (
     <span className={`${navStyles.icon} ${serverStyles.mark}`} data-topic={row.color || undefined} aria-hidden="true">
       {row.photo ? <img className={serverStyles.markPhoto} src={row.photo} alt="" /> : row.mark}
     </span>
-    {row.inactive && (
+    {row.inactive ? (
       <span className={serverStyles.inactiveMark} title={row.inactive}>
         <Moon size={11} aria-label={row.inactive} />
       </span>
+    ) : (
+      row.admin && (
+        <span className={`${serverStyles.inactiveMark} ${serverStyles.adminMark}`} title={row.admin}>
+          <Crown size={11} aria-label={row.admin} />
+        </span>
+      )
     )}
   </span>
 )
 
-// The rows of Réglages' list, as they are: the initial, the name, one line under it; the chevron on a phone. A line
-// between rows, as between articles: on a phone across the page, as Le fil's.
+// One account's row: the initial, the e-mail, its name under it; the chevron on a phone.
+const Row = ({ row, active, phone }: { row: ListRow; active?: string; phone: boolean }) => (
+  <li>
+    <a
+      className={`${navStyles.entry} ${row.id === active ? navStyles.active : ''}`}
+      href={`${serverHref('accounts')}/${row.id}`}
+      aria-current={row.id === active ? 'page' : undefined}
+    >
+      <RowMark row={row} />
+      <span className={navStyles.text}>
+        <span className={navStyles.label}>{row.name}</span>
+        <span className={navStyles.hint}>{row.hint}</span>
+      </span>
+      {row.flag && (
+        <Chip tone="warning" size="row">
+          {row.flag}
+        </Chip>
+      )}
+      {phone && <ChevronRight size={16} aria-hidden="true" className={navStyles.chevron} />}
+    </a>
+  </li>
+)
+
+// Réglages' list, in two groups as its own: the server admins, then the others. A line between rows, as between
+// articles: on a phone across the page, as Le fil's. A group the search empties goes.
 const Rows = ({ rows, active }: { rows: ListRow[]; active?: string }) => {
+  const { t } = useTranslation()
   const phone = !useIsDesktop()
-  const list = (
-    <ul className={`${navStyles.entries} ${phone ? serverStyles.phoneList : serverStyles.lined}`}>
-      {rows.map(row => (
-        <li key={row.id}>
-          <a
-            className={`${navStyles.entry} ${row.id === active ? navStyles.active : ''}`}
-            href={`${serverHref('accounts')}/${row.id}`}
-            aria-current={row.id === active ? 'page' : undefined}
-          >
-            <RowMark row={row} />
-            <span className={navStyles.text}>
-              <span className={navStyles.label}>{row.name}</span>
-              <span className={navStyles.hint}>{row.hint}</span>
-            </span>
-            {row.flag && (
-              <Chip tone="warning" size="row">
-                {row.flag}
-              </Chip>
-            )}
-            {phone && <ChevronRight size={16} aria-hidden="true" className={navStyles.chevron} />}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-  if (phone) return list
-  return (
-    <div className={`${navStyles.nav} ${navStyles.desktop}`}>
-      <div className={navStyles.group}>{list}</div>
-    </div>
-  )
+  const groups = [
+    { id: 'admins', label: t('server.people.admins'), rows: rows.filter(row => row.admin) },
+    { id: 'users', label: t('server.people.users'), rows: rows.filter(row => !row.admin) }
+  ].filter(group => group.rows.length > 0)
+  const sections = groups.map(group => (
+    <section key={group.id} className={navStyles.group} aria-label={group.label}>
+      <h2 className={navStyles.groupLabel}>{group.label}</h2>
+      <ul className={`${navStyles.entries} ${phone ? serverStyles.phoneList : serverStyles.lined}`}>
+        {group.rows.map(row => (
+          <Row key={row.id} row={row} active={active} phone={phone} />
+        ))}
+      </ul>
+    </section>
+  ))
+  if (phone) return <div className={serverStyles.phoneGroups}>{sections}</div>
+  return <div className={`${navStyles.nav} ${navStyles.desktop}`}>{sections}</div>
 }
 
 const accountRow = (account: ServerAccount, t: TFunction): ListRow => ({
@@ -94,12 +111,9 @@ const accountRow = (account: ServerAccount, t: TFunction): ListRow => ({
       : `/api/server/accounts/photos/${account.profile.id}?v=${account.profile.photoVersion}`,
   color: account.profile?.color,
   name: account.email,
-  // Its name, then the server's admin's role when it has it: who is who at a glance.
-  hint: account.profile
-    ? [account.profile.name, account.serverAdmin ? t('server.people.account.serverAdmin') : null]
-        .filter(Boolean)
-        .join(' · ')
-    : t('server.people.noProfile'),
+  // Its name: the server admin's role is its crown and its group.
+  hint: account.profile ? account.profile.name : t('server.people.noProfile'),
+  ...(account.serverAdmin ? { admin: t('server.people.account.serverAdmin') } : {}),
   search: `${account.email} ${account.profile?.name ?? ''}`,
   ...(account.codeAskedAt ? { flag: t('server.people.account.codeAsked') } : {}),
   ...(account.suspended ? { flag: t('server.people.account.suspendedFlag') } : {}),

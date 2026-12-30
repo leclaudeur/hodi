@@ -47,6 +47,17 @@
   display: block;
 }
 
+/* A server admin, as the inactive mark but in the text's colour. */
+.adminMark {
+  background: var(--text);
+}
+
+.phoneGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 /* A household's photo fills its square, as the initial's place. */
 .markPhoto {
   width: 100%;
