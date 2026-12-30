@@ -10,11 +10,24 @@ interface EmptyStateProps {
   tone?: 'default' | 'danger'
   // Above other content (the saved articles, offline): not centred in the whole page.
   compact?: boolean
+  // In a page under its tools (the catalogue): clear of them, and its line of text on one line where it fits.
+  spaced?: boolean
 }
 
 // A list with nothing to show, or that failed to load: from the charter's "États d'erreur".
-const EmptyState = ({ icon, title, children, actions, tone = 'default', compact = false }: EmptyStateProps) => (
-  <div className={`${styles.wrap} ${compact ? styles.compact : ''}`} data-empty-state>
+const EmptyState = ({
+  icon,
+  title,
+  children,
+  actions,
+  tone = 'default',
+  compact = false,
+  spaced = false
+}: EmptyStateProps) => (
+  <div
+    className={`${styles.wrap} ${compact || spaced ? styles.compact : ''} ${spaced ? styles.spaced : ''}`}
+    data-empty-state
+  >
     <div className={styles.state} role={tone === 'danger' ? 'alert' : undefined}>
       <span className={`${styles.icon} ${styles[tone]}`} aria-hidden="true">
         {icon}

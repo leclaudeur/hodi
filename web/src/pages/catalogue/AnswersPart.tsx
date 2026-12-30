@@ -87,7 +87,7 @@ const AnswersPart = ({ item }: { item?: string }) => {
   const opened = item && /^\d+$/.test(item) ? Number(item) : null
   if (requests.length === 0)
     return (
-      <EmptyState icon={<Inbox size={24} />} title={t('catalogue.answers.empty.title')} compact>
+      <EmptyState icon={<Inbox size={24} />} title={t('catalogue.answers.empty.title')} spaced>
         {t('catalogue.answers.empty.text')}
       </EmptyState>
     )

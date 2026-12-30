@@ -57,7 +57,7 @@ const RequestsPart = () => {
         <EmptyState
           icon={<Inbox size={24} />}
           title={t('catalogue.requests.empty.title')}
-          compact
+          spaced
           actions={
             <Button icon={Send} onClick={() => setAsking(true)}>
               {t('requests.ask')}
