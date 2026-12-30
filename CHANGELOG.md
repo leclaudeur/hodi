@@ -10,8 +10,9 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [1.0.0-beta.19] - 2026-12-30
 
-A sign-up link opened on a device that is already signed in now starts the sign-up, and the catalogue shows every
-source of Hodi's own list, its video channels included. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to
+A sign-up link opened on a device that is already signed in now starts the sign-up, the catalogue shows every
+source of Hodi's own list, its video channels included, and the server admin's profile asks for its password on a
+device that other accounts share. Plugins built with `@hodi-app/plugin-sdk` 1.0.0-beta.7 to
 1.0.0-beta.10 keep running.
 
 ### Fixed
@@ -21,6 +22,12 @@ source of Hodi's own list, its video channels included. Plugins built with `@hod
 - The catalogue shows every source of Hodi's own list on every server: its video channels are offered too, and a
   source of that list never waits for the server admin's approval nor stays hidden by an older review. Only the sources
   that accounts add wait for that approval.
+
+### Security
+
+- The server admin's profile asks for its password in Who’s in? once another account is signed in on the same device,
+  as a private profile does, so nobody else who reads there opens Server through it. Alone on a device, it opens at
+  once; a device its person trusts does not ask.
 
 ## [1.0.0-beta.18] - 2026-12-30
 

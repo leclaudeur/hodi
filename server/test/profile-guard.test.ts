@@ -14,6 +14,7 @@ import { migrate, versionBefore } from '../db/migrations.ts'
 import { ProfileStore } from '../db/profile-store.ts'
 import { UserAccountStore } from '../db/user-account-store.ts'
 import { UserDeviceStore } from '../db/user-device-store.ts'
+import { guardOf } from '../http/profile-guard.ts'
 import { parseCatalog } from '../news/catalog.ts'
 import { NewsService } from '../news/news-service.ts'
 import { fakeFetch } from './helpers/news.ts'
@@ -266,5 +267,27 @@ describe('the four-digit codes, from before', () => {
       0
     )
     assert.equal((db.prepare('SELECT parental_pin_version AS v FROM accounts').get() as { v: number }).v, version + 1)
+  })
+})
+
+const NOW = Date.UTC(2026, 11, 30, 12)
+
+describe('the server admin’s profile in « Qui lit ? »', () => {
+  it('asks its password once another account is signed in on the device, and only then', () => {
+    const db = openDatabase(':memory:')
+    const profiles = new ProfileStore(db)
+    const accounts = new UserAccountStore(db)
+    const admin = accounts.createServerAdmin('admin@example.com', 'hash', NOW)!
+    accounts.linkProfile(admin.id, 1)
+    const samProfile = profiles.create('Sam', 'tech', NOW)!
+    const sam = accounts.create('sam@example.com', 'hash', NOW)!
+    accounts.linkProfile(sam.id, samProfile.id)
+    const adminProfile = profiles.find(1)!
+
+    // Alone on their own phone: it opens at once.
+    assert.equal(guardOf(adminProfile, accounts, false, false), null)
+    // Sam signed in on the same device: the admin's password, as a private profile; Sam's own opens as before.
+    assert.equal((guardOf(adminProfile, accounts, false, true) as { id: number } | null)?.id, admin.id)
+    assert.equal(guardOf(profiles.find(samProfile.id)!, accounts, false, true), null)
   })
 })

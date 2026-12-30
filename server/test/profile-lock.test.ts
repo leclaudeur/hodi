@@ -30,8 +30,8 @@ const CODE = '482913'
 const SOPHIE_CODE = '715206'
 
 // « Qui lit ? » with « Profil privé », each parent's Code parental and « Ne plus demander sur cet appareil »: the
-// Martin family: Antho the admin (his profile still named Admin), Sophie, and their son Max (8), who signs in on the
-// family tablet with his own account.
+// Martin family: Antho (his profile still named Admin, though another person runs the server), Sophie, and their son
+// Max (8), who signs in on the family tablet with his own account.
 describe('opening a profile with a private profile, a Code parental or a trusted device', () => {
   let baseUrl = ''
   let close = () => {}
@@ -94,7 +94,7 @@ describe('opening a profile with a private profile, a Code parental or a trusted
       vapid: { publicKey: 'unused', privateKey: 'unused', subject: 'mailto:test@example.com' }
     }
     new InstallStore(db).setUp({ language: 'fr', timeZone: 'UTC' }, clock)
-    const antho = accounts.createServerAdmin(ANTHO.email, await hashPassword(ANTHO.password, FAST), clock)!
+    const antho = accounts.create(ANTHO.email, await hashPassword(ANTHO.password, FAST), clock)!
     accounts.linkProfile(antho.id, 1)
     sophieId = profiles.create('Sophie', 'tech', clock)!.id
     const sophie = accounts.create(SOPHIE.email, await hashPassword(SOPHIE.password, FAST), clock)!
