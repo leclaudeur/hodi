@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- The README and the docs describe the catalogue, What's new and the requests, suspended and inactive accounts, and
+  video channels under the topics, and the banner says « News for the whole home », as the site does.
+
 ## [1.0.0-beta.22] - 2026-12-30
 
 Browsing the catalogue no longer gets anyone banned by a proxy such as CrowdSec, and only sources an admin let in show as
