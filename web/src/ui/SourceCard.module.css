@@ -203,10 +203,15 @@
   .footerSide:has(> :nth-child(4)) {
     gap: 4px;
   }
+}
 
-  /* Rounds only, five or more (an admin's own source): one even row across the card, not two clusters. */
-  .footer:has(> .footerSide > :nth-child(4)) > .footerSide {
-    display: contents;
+/* On a phone or a tablet, five rounds or more (an admin's own source) spread in one even row across a narrow card. A
+   computer keeps the main action left and the others right, as on every card. */
+@media (max-width: 1279px) {
+  @container source-card (max-width: 290px) {
+    .footer:has(> .footerSide > :nth-child(4)) > .footerSide {
+      display: contents;
+    }
   }
 }
 
