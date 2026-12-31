@@ -66,11 +66,11 @@ It brings **everything you need to keep up with the news**, and nothing that pul
 ## Screenshots
 
 <p align="center">
-  <img alt="Hodi on a computer: the videos, with one video open" src="docs/assets/screenshots/videos.png" width="100%">
+  <img alt="Hodi on a computer: a topic of the catalogue, its sources as cards to add" src="docs/assets/screenshots/catalogue.png" width="100%">
 </p>
 
 <p align="center">
-  <img alt="Hodi on a phone: the feed, an article in the reader and a video" src="docs/assets/screenshots/phones.png" width="100%">
+  <img alt="Hodi on a phone: the feed, an article in the reader and the catalogue" src="docs/assets/screenshots/phones.png" width="100%">
 </p>
 
 ## Install
