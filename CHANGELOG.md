@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- The README and the docs describe the catalogue, What's new and the requests, suspended and inactive accounts, and
+  video channels under the topics, and the banner says "News for the whole home", as the site does.
+
 ### Fixed
 
 - A source card's buttons sit left and right again on a computer, as on every card: only a phone or a tablet spreads

@@ -80,6 +80,15 @@ feed's topics, order and adder are its row of `catalog_sources`. Which of them e
 `hiddenSources`. `server/test/account-isolation.test.ts` puts two families on one server and checks, screen by screen, that
 neither ever sees what the other holds.
 
+The catalogue offers every source of `sources.yml`, followed or not: one nobody follows yet is a **proposal**
+(`/api/sources/proposals`), fetched for the whole server the first time someone adds it, and `news/source-icons.ts`
+serves its icon before then (a per-card request never answers 404, which a proxy's ban rules count). Where a database
+row shows among the file's topics is `db/source-places.ts`. With _Review sources_ on, a source an account adds waits
+in `db/source-review-store.ts` until the admin's answer in _To do_, without the name of who added it. When each
+source came into the catalogue, for _New_ and _What's new_, is `db/catalogue-arrivals.ts`: the admin's yes, else the
+day it was added; Hodi's own list is never new. The server admin's topic change from a card goes through
+`news/catalog-edits.ts`, for everyone who reads the source.
+
 ### Accounts and sign-in
 
 Personal accounts live in `users`, and `profiles.user_id` says whose profile is whose. The codes of **I have a code**
@@ -93,6 +102,10 @@ What opens a profile in _Who's in?_ is decided by `http/profile-guard.ts`: a pri
 account is or was signed in, `user_devices.young_here`; the adult's password stands in for a forgotten one) or nothing.
 `http/profile-current-routes.ts` checks it. `http/trusted-devices.ts` keeps the browsers that skip a private profile's
 password: the `hodi_trusted` cookie, checked against `user_devices.trusted`.
+
+A suspended account (`users.suspended_at`, set from _Server › Accounts_ or by the plugin that made it, never on a
+server admin) signs in nowhere and its sessions end, its data kept. `users.last_seen_at` marks the accounts with no
+visit for `accounts.inactive_after`.
 
 Every sign-in of an existing account first asks `http/sign-in-check.ts`, which runs each plugin's `checkSignIn` hook.
 The server admin's sign-in is never asked, so a broken plugin cannot lock them out.

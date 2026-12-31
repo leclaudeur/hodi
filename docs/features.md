@@ -22,6 +22,12 @@ Videos and podcasts have their own page, apart from the articles. A profile foll
 articles about them, and shares an article it liked, with a note of its own: with its family and the accounts signed in on the
 device at once, and with any other adult on the server by their @username. A teen or a child shares within its family only.
 
+## [Sources and the catalogue](features/catalogue.md)
+
+Every source is on the server once, and each person picks the ones they read from the catalogue: My sources, What's
+new, and a page per topic with its sites, YouTube channels and podcasts. Anyone adds a site by its link, which the
+server's admin can choose to review first, and teens ask their parents for theirs.
+
 ## [AI, if you like](features/ai.md)
 
 With a key from an AI provider, Hodi sums up an article, answers a question about it or writes the day's summary.
@@ -35,7 +41,8 @@ badges, and each family has a weekly challenge to read together, unless the serv
 ## [The Server space](features/server-space.md)
 
 The account that set Hodi up runs the server from a space of its own, apart from the app. It sees totals, never what
-anyone reads, and manages the accounts, the sources, how long content is kept, backups, e-mail and plugins.
+anyone reads, and manages the accounts (suspended, inactive or deleted), the requests waiting in To do, the sources,
+how long content is kept, backups, e-mail and plugins.
 
 ## [Offline and stored data](features/offline-and-data.md)
 

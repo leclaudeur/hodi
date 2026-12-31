@@ -6,8 +6,10 @@ What a profile reads, watches, follows and shares.
 
 - **Feed**: every visible topic's articles, one day at a time in the account's time zone, with **Load** for earlier
   days. Several sources on the same story within 36 hours share one card, marked **Also on…**.
-- **Topics**: some twenty, each with its own page. A profile reorders or hides them, picks its sources (_My sources_, filled from the _Catalogue_ page) and mutes
-  words in _Settings_. A topic without any source is hidden from every list and from the sidebar.
+- **Topics**: some twenty, each with its own page. A profile reorders or hides them in _Settings › Topics_, picks its
+  sources in the [catalogue](catalogue.md) and mutes words in _Settings_. A topic without any source is hidden from
+  every list and from the sidebar; with none at all, _Settings › Topics_ points to the catalogue.
+- **Phone**: the home is one list of every article of the day, newest first, with the row of topics at the top.
 - **[Reader](../reader.md)**: articles open inside Hodi. The server checks each one in the background and lists only those that open in
   the reader, with no paywall bypass. Sources marked `reader: false` show their summary and a link to the site.
 - **Reading state**: an article counts as read once 80 % of it is scrolled and at least 35 % of its reading time has
@@ -21,7 +23,8 @@ What a profile reads, watches, follows and shares.
 ## Videos
 
 The latest videos of the YouTube channels and the episodes of the podcasts the profile follows, from the last 60 days
-by default, a length the server's admin sets in _Server › Content_. YouTube Shorts are left out.
+by default, a length the server's admin sets in _Server › Content_. YouTube Shorts are left out. The page's sections are
+the topics: a channel is filed under one of them, and its logo carries a play mark in the catalogue.
 
 ## Followed and notifications
 
