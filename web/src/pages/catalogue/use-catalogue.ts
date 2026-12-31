@@ -39,6 +39,15 @@ export const useCatalogue = (onUnauthorized: () => void) => {
   )
   useEffect(() => void load(), [load])
 
+  // The sources, topics and proposals again, set in one go: sources ahead of their topics would leave a card just
+  // added with no topic, gone from its page for a moment.
+  const reload = async () => {
+    const [nextSources, nextTopics, nextProposals] = await Promise.all([getSources(), getTopics(), getProposals()])
+    replace(nextSources)
+    setTopics(nextTopics)
+    setProposals(nextProposals)
+  }
+
   const entries = sources && topics && proposals ? catalogueOf({ sources, proposals, topics, hiddenSources }) : null
 
   // sources.yml's source nobody added yet: fetched for the whole server, then in « Mes sources ».
@@ -52,8 +61,7 @@ export const useCatalogue = (onUnauthorized: () => void) => {
       }
       // Told at once: the topics' menu and the guided tour need not wait for the lists below to reload.
       window.dispatchEvent(new Event(TOPICS_CHANGED))
-      replace(await getSources())
-      await load()
+      await reload()
       showSaved(t('catalogue.added', { name: entry.name }))
     } catch (error) {
       if (error instanceof UnauthorizedError) onUnauthorized()
@@ -76,12 +84,9 @@ export const useCatalogue = (onUnauthorized: () => void) => {
 
   // After the server admin changed a source's topics: its card moves to them.
   const refresh = () =>
-    getSources()
-      .then(replace)
-      .then(load)
-      .catch((error: unknown) => {
-        if (error instanceof UnauthorizedError) onUnauthorized()
-      })
+    reload().catch((error: unknown) => {
+      if (error instanceof UnauthorizedError) onUnauthorized()
+    })
 
   return { entries, topics: topics ?? [], failed, busy, add, remove, refresh, onUnauthorized }
 }

@@ -8,6 +8,12 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Fixed
+
+- A source card's buttons sit left and right again on a computer, as on every card: only a phone or a tablet spreads
+  five of them in one even row.
+- Adding a source from the catalogue no longer makes its card vanish for a moment, which made the page jump.
+
 ## [1.0.0-beta.22] - 2026-12-30
 
 Browsing the catalogue no longer gets anyone banned by a proxy such as CrowdSec, and only sources an admin let in show as
