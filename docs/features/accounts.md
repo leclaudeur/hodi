@@ -34,13 +34,15 @@ code** gives it a new code for another 24 hours (only a hash of a code is kept),
 
 ## Families
 
-A parent makes their teens' and children's accounts in _My account › My children_. Each signs in with its username and
+A parent makes their teens' and children's accounts in _My account › My children_, in steps: the type first (Teen;
+Child is coming soon), then the name, photo and colour, then the password. Each signs in with its username and
 the password the parent chose, on any device, and opens its own profile only. **Invite a second parent** asks another
 account of the server, by its username, to share that role; two parents at most, and **Step back** gives it up.
 
 The parents run their young ones in _Settings › Teens and children_: their sources, their hours and their time a day. A
-teen asks for a source and follows its answer in the catalogue's _My requests_; its parents accept or refuse it on its card in the
-catalogue's _Requests_, which the notification on top of Settings opens, and never see another family's. A family also
+teen asks for a source and follows its answer in the catalogue's _My requests_; its parents accept or refuse it on its
+card in the catalogue's _Requests_, which the notification on top of Settings opens, and never see another family's
+(see [Sources and the catalogue](catalogue.md#teens-and-their-requests)). A family also
 shares a weekly challenge in the game.
 
 ## The server's admin
@@ -72,6 +74,9 @@ adult profile asks for there depends on two settings, both off for a new account
 verification is on. **Sign out** takes only the account whose profile is open: the others stay. When the last adult
 signs out, the young profiles leave with them and the device goes back to the sign-in page. To change profile, use the
 selector at the foot of the sidebar on a computer, or _Who's in?_ from the header's avatar on a tablet or a phone.
+
+_My account_ holds what belongs to the account: its profile, sign-in, children, region, data and **Display** (the
+theme, the text's size and hiding what was read). The profile's colour is Hodi's accent everywhere.
 
 Each profile has its own settings, saved articles, history, followed subjects and statistics, on the server: every
 device that opens the profile shares them, a phone as well as a computer.

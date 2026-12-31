@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-    <img alt="hod! Your household’s news, on your own server." src="docs/assets/banner-light.png" width="100%">
+    <img alt="hod! News for the whole home." src="docs/assets/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -42,8 +42,8 @@
 
 ## Intro
 
-**Hodi** is a news reader you host yourself, made for **your family and friends**. It gathers French and English news
-from public RSS feeds, sorts it by theme and opens every article in a _clean, ad-free reader_. Everyone gets their own
+**Hodi** is a news reader you host yourself, made for **your family and friends**. It gathers news in any language from
+public RSS feeds, sorts it by theme and opens every article in a _clean, ad-free reader_. Everyone gets their own
 account, and everything stays on **your own machine**, in one Docker container and a small SQLite database.
 
 ## Features
@@ -53,8 +53,8 @@ It brings **everything you need to keep up with the news**, and nothing that pul
 
 - Feed - _every theme’s articles, **one day at a time**, with the day’s main stories on top_
 - Reader view - _articles open inside Hodi, without ads; subscriber-only ones are hidden, **never bypassed**_
-- Themes and sources - _some twenty themes with suggested sources, and anyone can [add their own](docs/sources.md) by
-  link_
+- Catalogue - _every source of the server by theme, to pick from, and anyone can
+  [add their own](docs/features/catalogue.md) by link_
 - Videos - _the latest YouTube videos (**no Shorts**) and podcasts of the channels you follow_
 - Followed - _follow a subject (“Iran”, “GTA 6”…) and get a **notification** when a new article mentions it_
 - Accounts - _**one per person**, with its settings, history and stats; parents make their children’s_
@@ -137,8 +137,8 @@ Thanks for taking the time to make Hodi better!
 ## Sponsor
 
 Hodi is free and open source, with no ads and nothing to pay.\
-If it is useful to you, you can support its work on Patreon. The link is also in Réglages › À propos and in the
-Serveur space.
+If it is useful to you, you can support its work on Patreon. The link is also in Settings › About and in the
+Server space.
 
 [![Support Hodi on Patreon](https://img.shields.io/badge/Support%20Hodi-Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/cw/LeClaudeur)
 

@@ -13,8 +13,7 @@ after a restart.
 The database holds the server's sources, and each person reads their own list of them, **My sources**, kept with their
 account (`my_sources`). **Base sources** are the only ones a new adult starts with, in the language chosen at
 setup. They can be taken out of one's list, never deleted. Every other source is a **suggestion**: a
-person adds it from the **Catalogue** (_Settings › Sources_ opens it on _My sources_; then each theme's sources as cards,
-by name or by readers), or adds any site, feed or YouTube channel with its link, which goes into
+person adds it from the **Catalogue** (see [Sources and the catalogue](features/catalogue.md)), or adds any site, feed or YouTube channel with its link, which goes into
 their list only. A source is **New** for 7 days after it comes into the catalogue (`sources.new_for` in `config.yml`):
 the day the admin accepts it, or the day it is added when validation is off. The catalogue's _What's new_ page lists
 those, from every theme. A source someone added can be deleted by them or by the admin, for everyone. A source in the lists of
@@ -47,7 +46,7 @@ server checks the file when it starts, and names the field at fault (`topics[0].
 - **`name`** (required): the name shown on its cards.
 - **`url`** (required): its feed in `https`. A YouTube channel's is `https://www.youtube.com/feeds/videos.xml?channel_id=…`.
 - **`kind`**: `article` (the default in `topics`), `video` (the default in `listen`) or `podcast`.
-- **`lang`**: the language it writes in, `fr` (the default) or `en`.
+- **`lang`**: the language it writes in, as a two-letter code (`fr`, the default, `en`, `de`…).
 - **`domains`**: for articles, the hosts Hodi may fetch article pages from, subdomains included.
 - **`reader`**: `false` when articles never open in Hodi's reader; each one then shows its summary and a link.
 - **`skip`**: paths whose pages are not articles (`/fr/vidéo/`), left out without being fetched.
@@ -99,6 +98,6 @@ explains. A good source:
 
 - has a working RSS or Atom feed;
 - publishes articles that open without a subscription, so they show in the reader;
-- fits one of the themes, in French or English.
+- fits one of the themes, in any language.
 
 [← Back to the README](../README.md)
