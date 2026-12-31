@@ -8,6 +8,12 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+## [1.0.0-beta.23] - 2026-12-31
+
+A source card's buttons sit left and right again on a computer, and adding a source from the catalogue no longer makes
+the page jump. The README and the docs describe the catalogue and the Server space as they are now. Plugins built with
+`@hodi-app/plugin-sdk` 1.0.0-beta.7 to 1.0.0-beta.10 keep running.
+
 ### Changed
 
 - The README and the docs describe the catalogue, What's new and the requests, suspended and inactive accounts, and
@@ -1005,7 +1011,8 @@ a ready-made image for servers without a shell. The plugin API is frozen until 1
 - Hodi refuses a change sent by another website (`Sec-Fetch-Site`), including one on a sibling subdomain.
 - Wrong passwords from an IPv6 connection count for its whole /64.
 
-[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.22...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.23...HEAD
+[1.0.0-beta.23]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.22...v1.0.0-beta.23
 [1.0.0-beta.22]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.21...v1.0.0-beta.22
 [1.0.0-beta.21]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.20...v1.0.0-beta.21
 [1.0.0-beta.20]: https://github.com/leclaudeur/hodi/compare/v1.0.0-beta.19...v1.0.0-beta.20
