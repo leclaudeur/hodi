@@ -200,7 +200,7 @@ describe('source store', () => {
     assert.deepEqual(addedBy(db), { alpha: null, chaine: 1 })
   })
 
-  it('serves the icon of a source added since the start, and nothing for one outside the catalogue', async () => {
+  it('serves the icon of a source added since the start or offered by sources.yml, and nothing for any other', async () => {
     const db = openDatabase(':memory:')
     const store = new SourceStore(db)
     store.load(file(), NOW, 'fr')
@@ -213,10 +213,12 @@ describe('source store', () => {
     store.add({ ...file().topics[1]!.sources[0]!, addedBy: 1 }, 'topic', ['tech'], NOW)
     assert.equal((await icons.get('delta'))?.contentType, 'image/png')
 
-    // Unknown until it is in the catalogue.
-    assert.equal(await icons.get('beta'), undefined)
+    // In neither the catalogue nor sources.yml: not found.
+    assert.equal(await icons.get('nowhere'), undefined)
+    // Beta is offered by sources.yml before anyone adds it, and has no site to take an icon from: known, so no icon
+    // rather than not found (the catalogue's card asks for it), and the same once it is added.
+    assert.equal(await icons.get('beta'), null)
     store.add({ ...file(BETA).topics[0]!.sources[1]!, addedBy: 1 }, 'topic', ['world'], NOW)
-    // Beta has no site to take an icon from: known, so no icon rather than not found.
     assert.equal(await icons.get('beta'), null)
   })
 
