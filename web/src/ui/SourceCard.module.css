@@ -1,4 +1,4 @@
-/* Sources as cards: three across on a computer, two on a tablet, one on a phone; four in a wide catalogue. */
+/* Sources as cards: three across on a computer, two on a tablet, one on a phone. */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -8,12 +8,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@container catalogue (min-width: 860px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 1279px) {
