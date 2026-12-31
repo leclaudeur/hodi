@@ -11,7 +11,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 ### Changed
 
 - The README and the docs describe the catalogue, What's new and the requests, suspended and inactive accounts, and
-  video channels under the topics, and the banner says « News for the whole home », as the site does.
+  video channels under the topics, and the banner says "News for the whole home", as the site does.
+
+### Fixed
+
+- A source card's buttons sit left and right again on a computer, as on every card: only a phone or a tablet spreads
+  five of them in one even row.
+- Adding a source from the catalogue no longer makes its card vanish for a moment, which made the page jump.
 
 ## [1.0.0-beta.22] - 2026-12-30
 
