@@ -170,23 +170,21 @@ const CatalogueGrid = ({ dated = false, entries, topics, current, failed, busy, 
       </EmptyState>
     )
   return (
-    <div className={styles.results}>
-      <ul className={cardStyles.grid} data-tour="catalogue-grid">
-        {entries.map(entry => (
-          <CatalogueCard
-            key={entry.id}
-            dated={dated}
-            entry={entry}
-            topics={topics}
-            current={current}
-            busy={busy === entry.id}
-            onAdd={() => onAdd(entry)}
-            onRemove={() => onRemove(entry)}
-            onRetopic={onRetopic && (() => onRetopic(entry))}
-          />
-        ))}
-      </ul>
-    </div>
+    <ul className={cardStyles.grid} data-tour="catalogue-grid">
+      {entries.map(entry => (
+        <CatalogueCard
+          key={entry.id}
+          dated={dated}
+          entry={entry}
+          topics={topics}
+          current={current}
+          busy={busy === entry.id}
+          onAdd={() => onAdd(entry)}
+          onRemove={() => onRemove(entry)}
+          onRetopic={onRetopic && (() => onRetopic(entry))}
+        />
+      ))}
+    </ul>
   )
 }
 

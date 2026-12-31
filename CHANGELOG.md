@@ -8,6 +8,11 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ## [Unreleased]
 
+### Changed
+
+- A topic of the catalogue shows its sources three across on a computer, as My sources does, with more room around
+  each card.
+
 ## [1.0.0-beta.23] - 2026-12-31
 
 A source card's buttons sit left and right again on a computer, and adding a source from the catalogue no longer makes

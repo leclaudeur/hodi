@@ -1,12 +1,3 @@
-/* Four cards across once the page is wide enough, three otherwise (SourceCard.module.css). */
-main.wide {
-  max-width: 920px;
-}
-
-.results {
-  container: catalogue / inline-size;
-}
-
 /* The search on the left, the sort on the right; on a phone the sort goes under the search. */
 .toolbar {
   position: relative;
